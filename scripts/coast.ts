@@ -22,18 +22,30 @@ function run(p: Patch) {
     inflow: p.waterInput,
     lakeDeficit: p.climate.deficit,
   }
-  const modes = { channel: new CoastSurvey(m, sites, gate), instant: new CoastSurvey(m, sites, gate) }
+  const modes = {
+    channel: new CoastSurvey(m, sites, gate),
+    instant: new CoastSurvey(m, sites, gate),
+    flood: new CoastSurvey(m, sites, gate),
+  }
   let missed = 0
   for (let k = 0; k <= 32; k++) {
     if (k) p.advance()
     checkBalance(statistics(p))
     const a = transit(p)
     missed += a.segments - a.connected
-    modes.channel.observe(m, s.z, f)
+    const original = p.gradedFlats ? modes.channel : modes.flood
+    original.observe(m, s.z, f)
     route(m, s.z, s.runoff, split, 'channels', noMemory, options)
     if (Math.abs(split.input - split.output - split.lakeLoss) > 1e-9 * Math.max(1, split.input))
       throw Error('对照水量误差过大')
     modes.instant.observe(m, s.z, split)
+    // Retain the same landscape and channel history, vary *only* the
+    // equal-stage resolver. No experimental route feeds back into the state.
+    route(m, s.z, s.runoff, split, 'channels', s, { ...options, gradedFlats: !p.gradedFlats })
+    if (Math.abs(split.input - split.output - split.lakeLoss) > 1e-9 * Math.max(1, split.input))
+      throw Error('等高区对照水量误差过大')
+    const alternative = p.gradedFlats ? modes.flood : modes.channel
+    alternative.observe(m, s.z, split)
   }
   p.restore(snapshot)
   return {
@@ -45,14 +57,18 @@ function run(p: Patch) {
     missed,
     channel: modes.channel.result,
     instant: modes.instant.result,
+    flood: modes.flood.result,
   }
 }
 const rows = []
 const cases = [2026, 1297, 4718, 8801, 46, 2718, 78898, 30305, 120220, 725, 16701, 2137]
 const short = process.argv.includes('--short')
+const legacy = process.argv.includes('--flood')
 for (const seed of short ? cases.slice(0, 2) : cases) {
   const quality = seed === 2026 || seed === 1297 || seed === 4718 || seed === 8801 ? 'standard' : 'quick'
-  const world = new Planet({ ...worldDefaults, seed, quality })
+  const world = new Planet({ ...worldDefaults, seed, quality }, undefined, undefined, {
+    gradedFlats: !legacy,
+  })
   world.advance(12)
   const focus = mouth(world)
   if (!focus) throw Error('行星上未找到河口')
@@ -79,7 +95,7 @@ for (const seed of short ? cases.slice(0, 2) : cases) {
 const summary = []
 for (const level of [2, 3])
   for (const quality of ['standard', 'quick', 'all'])
-    for (const mode of ['channel', 'instant'] as const) {
+    for (const mode of ['channel', 'instant', 'flood'] as const) {
       const group = rows.filter((x) => x.level === level && (quality === 'all' || x.quality === quality))
       const sum = tally()
       for (const x of group)
@@ -96,6 +112,6 @@ for (const level of [2, 3])
 console.table(summary.filter((x) => x.quality === 'all'))
 if (!short)
   writeFileSync(
-    'validation/coast.json',
+    legacy ? 'validation/coast-flood.json' : 'validation/coast.json',
     JSON.stringify({ startStep: SPINUP, steps: 32, summary, rows }, null, 2) + '\n',
   )

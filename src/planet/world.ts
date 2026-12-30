@@ -11,6 +11,7 @@ import { makeSphere, type Sphere } from './sphere.ts'
 import { worldDefaults, checkConfig, levels, WORLD_DT, type WorldConfig } from './settings.ts'
 
 export interface Landscape {
+  readonly gradedFlats?: boolean
   config: WorldConfig
   mesh: Mesh
   state: State
@@ -25,8 +26,9 @@ export function balance() {
   return { fluvial: 0, creep: 0, supply: 0, recycled: 0, marine: 0, initial: 0 }
 }
 export type Balance = ReturnType<typeof balance>
-export function routingScale(spacing: number): RoutingOptions {
+export function routingScale(spacing: number, gradedFlats = true): RoutingOptions {
   return {
+    gradedFlats,
     activation: Math.max(0.00008 * YEAR, 0.118 * spacing * spacing),
     depth: Math.min(25, Math.max(0.32, Math.sqrt(spacing / 660))),
   }
@@ -125,6 +127,7 @@ export function checkBalance(v: Statistics) {
 }
 export class Planet implements Landscape {
   readonly level = 0
+  readonly gradedFlats: boolean
   readonly projection = undefined
   config: WorldConfig
   mesh: Sphere
@@ -140,7 +143,13 @@ export class Planet implements Landscape {
   private work: ReturnType<typeof scratch>
   private slope: ReturnType<typeof slopeWork>
   private routing: RoutingOptions
-  constructor(settings = worldDefaults, n?: number, dt = WORLD_DT) {
+  constructor(
+    settings = worldDefaults,
+    n?: number,
+    dt = WORLD_DT,
+    options: Pick<RoutingOptions, 'gradedFlats'> = {},
+  ) {
+    this.gradedFlats = options.gradedFlats ?? true
     checkConfig(settings)
     if (!(Number.isFinite(dt) && dt > 0)) throw Error('地质步长必须为正')
     this.config = { ...settings }
@@ -154,7 +163,7 @@ export class Planet implements Landscape {
     this.climate = this.air.state
     this.work = scratch(m.n)
     this.slope = slopeWork(m)
-    this.routing = { ...routingScale(this.spacing), lakeDeficit: this.climate.deficit }
+    this.routing = { ...routingScale(this.spacing, this.gradedFlats), lakeDeficit: this.climate.deficit }
     this.params = surfaceParams(this.config, this.spacing)
     this.tectonics.start(this.state)
     this.refresh()

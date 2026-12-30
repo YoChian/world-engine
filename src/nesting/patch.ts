@@ -21,6 +21,7 @@ export const SPINUP = 16
 export const MAX_LOCAL_STEP = 64
 
 export class Patch implements Domain {
+  readonly gradedFlats: boolean
   config: WorldConfig
   projection: Projection
   window: WindowPlan
@@ -53,6 +54,7 @@ export class Patch implements Domain {
     return this.channelCache
   }
   constructor(parent: Domain, where: Place, n?: number) {
+    this.gradedFlats = parent.gradedFlats ?? true
     this.parentChannel = parent.channel
     const win = (this.window = plan(parent, where, parent.projection?.spec.radius ?? EARTH))
     this.level = win.level
@@ -100,7 +102,7 @@ export class Patch implements Domain {
     this.sedimentInput = this.boundary.sediment
     this.waterInput = this.boundary.inflow
     this.routing = {
-      ...routingScale(spacing),
+      ...routingScale(spacing, this.gradedFlats),
       guide: this.boundary,
       stage: this.preparation.stage,
       terminal: this.boundary.terminal,

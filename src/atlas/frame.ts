@@ -11,6 +11,7 @@ import { type Vec, basis, cross, dot, minus, place, unit, vec } from '../planet/
 import { statistics, type Planet } from '../planet/world.ts'
 import { YEAR } from '../engine/fields.ts'
 import { velocity } from '../planet/plates.ts'
+import type { Trace } from './tracing.ts'
 
 export type MapImage = ReturnType<Texture['draw']>
 export type Frame = ReturnType<typeof frame>
@@ -66,7 +67,10 @@ function channels(p: Model, gate: number) {
       { i, j, t, primary } = item
     q[a] = item.q
     flags[a] =
-      (primary ? 1 : 0) | (p.flow.lakeFraction[i] > 0.5 ? 2 : 0) | (p.flow.guided[i] && primary ? 4 : 0)
+      (primary ? 1 : 0) |
+      (p.flow.lakeFraction[i] > 0.5 ? 2 : 0) |
+      (p.flow.guided[i] && primary ? 4 : 0) |
+      (item.linked ? 8 : 0)
     if (!p.level) {
       const [x, y] = segmentEnds(p, item)
       points.set(uv(x), 4 * a)
@@ -89,6 +93,7 @@ export function frame(
   layer: Layer,
   density: number,
   relief: boolean,
+  trace: Trace | null = null,
 ) {
   const { mesh: m, flow: f, state: s, climate: c, level } = model
   const summary = statistics(model)
@@ -144,6 +149,7 @@ export function frame(
   return {
     recipe,
     map,
+    trace,
     layer,
     relief,
     level,

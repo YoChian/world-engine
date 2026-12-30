@@ -57,6 +57,29 @@ function through(): Domain {
     config: worldDefaults,
   }
 }
+test('A subgrid estuary keeps the marine outlet at its merged anchor for every time step', () => {
+  const parent = through()
+  const { state: s, mesh: m, flow: f } = parent
+  s.bed[5] = 0.0000069
+  s.bed[6] = -2900
+  surface(s)
+  route(m, s.z, s.runoff, f, 'channels', s, { inflow: parent.waterInput })
+  assert.equal(f.receiver[5], 6)
+  const p = new Patch(parent, place(nodePosition(parent, 5)), 1600)
+  const mouth = p.reaches.find((r) => r.collapsedMouth)!
+  assert.ok(mouth && mouth.a.site === mouth.b.site && !mouth.trunk)
+  assert.equal(p.mesh.boundary[mouth.a.site], 1)
+  assert.ok(transit(p).segments > 0)
+  for (let k = 0; k <= 64; k++) {
+    if (k) p.advance()
+    const result = transit(p)
+    assert.equal(result.connected, result.segments)
+    assert.ok(result.traces.every((t) => t.arrived))
+    assert.equal(p.flow.ocean[mouth.a.site], 1)
+    assert.equal(p.audit().drop, 0)
+    checkBalance(statistics(p))
+  }
+})
 test('Directed clipping, dateline window and shelf model preserve endpoints', () => {
   assert.deepEqual(clip(15, 3, -5, 3, 10, 10), [0.25, 0.75])
   assert.deepEqual(clip(-2, -2, 2, 2, 10, 10), [0.5, 1])

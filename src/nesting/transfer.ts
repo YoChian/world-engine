@@ -26,6 +26,10 @@ export interface Reach {
   q: number
   sediment: number
   trunk: boolean
+  /** Last point coincides with the parent shoreline. */
+  marine?: boolean
+  /** The projected estuary is shorter than the anchor merge tolerance. */
+  collapsedMouth?: boolean
   submerged?: boolean
   /** Parent basin consumes the incoming flux before it can cross a sill. */
   terminal?: boolean
@@ -144,7 +148,8 @@ export function crossings(parent: Domain, win: WindowPlan) {
       const end = z < 0 ? (parent.projection ? h / (h - z) : shoreline(h, z)) : 1
       const coast = (end * d[j]) / ((1 - end) * d[i] + end * d[j])
       const b = Math.min(coast, to)
-      if (b - a < 1e-9) continue
+      const marine = !!f.ocean[j] && b === coast
+      if (b - a < 1e-9 && !(marine && a === 0 && b > 0)) continue
       const incoming = a > 1e-9,
         outgoing = b < coast - 1e-9
       const trunk = e === f.primaryEdge[i] && !!selected[i] && h > z
@@ -156,7 +161,10 @@ export function crossings(parent: Domain, win: WindowPlan) {
         const value = {
           x: clamp(x + t * (u - x), 0, width),
           y: clamp(y + t * (v - y), 0, height),
-          z: Math.max(0, z < 0 && !parent.projection ? littoral(h, z, time) : h + (z - h) * time),
+          z:
+            marine && t === b
+              ? 0
+              : Math.max(0, z < 0 && !parent.projection ? littoral(h, z, time) : h + (z - h) * time),
           site: -1,
           source,
         }
@@ -172,6 +180,7 @@ export function crossings(parent: Domain, win: WindowPlan) {
         q,
         sediment: incoming ? rates![i] * w : 0,
         trunk,
+        marine,
         submerged: h > s.z[i] + 1e-7 || (!f.ocean[j] && z > s.z[j] + 1e-7),
         terminal: b === 1 && f.absorbed[j] > 0 && f.discharge[j] === 0,
         edge: e,
@@ -199,6 +208,14 @@ export function sketch(reaches: Reach[], width: number, height: number, spacing:
     const dx = b.x - a.x,
       dy = b.y - a.y,
       len = Math.hypot(dx, dy)
+    // The segment may be too short to represent, but the marine outlet is
+    // topological. Transfer it to the shared upstream anchor in that case.
+    if (r.marine && len < 0.016 * spacing) {
+      r.collapsedMouth = true
+      r.trunk = false
+      if (!r.incoming) a.z = 0
+      continue
+    }
     if (len < 1e-5 * spacing) {
       r.trunk = false
       continue

@@ -1,6 +1,6 @@
 import { margins } from '../cartography/colors.ts'
 import { section } from '../cartography/rivers.ts'
-import { clamp } from '../planet/geo.ts'
+import { clamp, smooth } from '../planet/geo.ts'
 import type { Frame, MapImage } from './frame.ts'
 export type Overlays = {
   rivers: boolean
@@ -69,7 +69,10 @@ function streams(ctx: Ctx, f: Frame, w: number, h: number) {
     const simulated = scale * section(q).width
     const width = Math.max(normal, Math.min(simulated, 5.5 * factor))
     const band = Math.max(1, Math.round(4 * width))
-    const key = band * 4 + ((primary ? 1 : 0) + (order >= 1.65 ? 2 : 0))
+    // Only headwaters and non-dominant branches fade near the threshold.
+    // Keep reaches that continue mapped channels legible, even below it.
+    const fade = r.flags[i] & 8 ? 5 : Math.round(5 * smooth(1, 1.6, q / r.gate))
+    const key = band * 32 + ((primary ? 1 : 0) + (order >= 1.65 ? 2 : 0)) + (fade << 2)
     if (!groups.has(key)) groups.set(key, [])
     groups.get(key)!.push(i * 4)
   }
@@ -80,14 +83,16 @@ function streams(ctx: Ctx, f: Frame, w: number, h: number) {
   const hydro = layer === 'natural' || layer === 'height' || layer === 'biome'
   for (let pass = 0; pass < 2; pass++)
     for (const key of sorted) {
-      const px = Math.floor(key / 4) * 0.25,
+      const px = Math.floor(key / 32) * 0.25,
         major = !!(key & 2),
         primary = !!(key & 1)
       if (!pass && (!primary || !major)) continue
       ctx.beginPath()
       for (const i of groups.get(key)!) strokeUV(ctx, r.points, i, w, h, !level)
       ctx.lineWidth = px + (pass ? 0 : 1.35 * factor)
-      ctx.globalAlpha = !pass ? 0.39 : primary ? (major ? 0.98 : 0.76) : major ? 0.72 : 0.47
+      ctx.globalAlpha =
+        (0.15 + 0.17 * ((key >> 2) & 7)) *
+        (!pass ? 0.39 : primary ? (major ? 0.98 : 0.76) : major ? 0.72 : 0.47)
       ctx.strokeStyle = !pass
         ? '#143948'
         : px > factor * 7
@@ -176,7 +181,56 @@ function graticule(ctx: Ctx, f: Frame, w: number, h: number) {
   }
   ctx.restore()
 }
-export function compose(f: Frame, overlays: Overlays, map: MapImage = f.map) {
+function watershed(ctx: Ctx, f: Frame, w: number, h: number, mask: Uint8ClampedArray) {
+  const { trace: t } = f
+  if (!t) return
+  if (mask.length !== w * h) throw Error('汇水范围与地图像素不一致')
+  const ink = document.createElement('canvas')
+  ink.width = w
+  ink.height = h
+  const brush = ink.getContext('2d')!,
+    image = brush.createImageData(w, h)
+  const data = image.data
+  for (let k = 0; k < mask.length; k++) {
+    const amount = mask[k]
+    if (amount) {
+      data[4 * k] = 255
+      data[4 * k + 1] = 181
+      data[4 * k + 2] = 51
+      data[4 * k + 3] = Math.round(143 * Math.sqrt(amount / 255))
+    }
+  }
+  brush.putImageData(image, 0, 0)
+  ctx.drawImage(ink, 0, 0)
+  ctx.save()
+  const { points, selected } = t
+  ctx.lineCap = 'round'
+  ctx.lineJoin = 'round'
+  const size = w / (f.level ? 1536 : 2048)
+  for (const under of [true, false])
+    for (const before of [true, false]) {
+      ctx.beginPath()
+      for (let k = before ? 0 : selected * 4; k < (before ? selected * 4 : points.length); k += 4)
+        strokeUV(ctx, points, k, w, h, !f.level)
+      ctx.lineWidth = (under ? 8 : 4.5) * size
+      ctx.strokeStyle = under ? '#102832' : before ? '#fff4b8' : '#63fcff'
+      ctx.stroke()
+    }
+  ctx.beginPath()
+  ctx.arc(w * f.positions[2 * t.gauge], h * f.positions[2 * t.gauge + 1], 5.5 * size, 0, Math.PI * 2)
+  ctx.fillStyle = '#fff9dd'
+  ctx.fill()
+  ctx.strokeStyle = '#153340'
+  ctx.lineWidth = 2 * size
+  ctx.stroke()
+  ctx.restore()
+}
+export function compose(
+  f: Frame,
+  overlays: Overlays,
+  map: MapImage = f.map,
+  mask: Uint8ClampedArray | undefined = f.trace?.mask,
+) {
   const canvas = document.createElement('canvas')
   const { width: w, height: h, rgb } = map
   canvas.width = w
@@ -195,5 +249,6 @@ export function compose(f: Frame, overlays: Overlays, map: MapImage = f.map) {
   if (overlays.borders) plates(ctx, f, w, h)
   if (overlays.velocity) vectors(ctx, f, w, h, true)
   if (overlays.wind) vectors(ctx, f, w, h, false)
+  if (mask) watershed(ctx, f, w, h, mask)
   return canvas
 }

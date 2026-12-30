@@ -1,9 +1,12 @@
 import type { Mesh } from './mesh.ts'
 import { reservoirs } from './lakes.ts'
+import { gradeFlats } from './flats.ts'
 import type { Routing, State } from './fields.ts'
 import { planChannels, partition, channelThreshold, channelDepth } from './channels.ts'
 
 export interface RoutingOptions {
+  /** Resolve flats with virtual drainage gradients instead of flood insertion order. */
+  gradedFlats?: boolean
   /** Downhill trunk and inherited component of discharge on that trunk. */
   guide?: { to: Int32Array; carried: Float64Array }
   /** Exogenous supply at each receiving node, m³/yr. */
@@ -152,7 +155,7 @@ export function route(
     }
     if (edge < 0) throw Error('陆地节点缺少下游邻点')
     if (routing === 'single' || best === 0) {
-      // Preserve the flood tree on an exactly flat spill surface, even in multi-flow mode.
+      // Initial flood tree. Optional flat grading below resolves equal-height ties.
       weights[edge] = 1
     } else {
       // Qin-style adaptive exponent with goSPL's drop^p / distance on irregular edges.
@@ -172,6 +175,7 @@ export function route(
     length[i] = lengths[edge]
     f.primaryEdge[i] = edge
   }
+  if (options.gradedFlats) gradeFlats(m, z, f, routing !== 'single')
   if (routing === 'channels') {
     if (!state) throw Error('河道模式需要历史状态')
     planChannels(m, state, f, options.guide)

@@ -191,6 +191,10 @@ export function valleys(
     if (r.trunk) {
       if (r.outgoing || r.terminal) m.boundary[r.b.site] = 1
       if (r.terminal) terminal[r.b.site] = 1
+    } else if (r.collapsedMouth) {
+      const i = r.a.site
+      m.boundary[i] = reserved[i] = lock[i] = fixed[i] = 1
+      reference[i] = rim[i] ? s.z[i] : 0
     }
   // Reserve the largest discharge first, always building the downstream
   // continuation before an upstream tributary joins it.

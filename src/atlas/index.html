@@ -145,7 +145,12 @@
           </div>
         </div>
         <div id="metrics"></div>
-        <button id="more" class="more" data-end="right">查看详细数据</button>
+        <div id="inspect-actions">
+          <button id="more" class="more" data-end="right"><span>详细数据</span></button>
+          <button id="trace" class="more" data-icon="river" aria-pressed="false">
+            <span>追踪水系</span>
+          </button>
+        </div>
         <section class="jumps">
           <div class="caption">快速前往</div>
           <div id="sites">
@@ -321,6 +326,31 @@
       </div>
       <div class="dialog-body" id="data"></div>
     </dialog>
+    <dialog id="profile-dialog">
+      <div class="dialog-head">
+        <h2>流域与纵剖面</h2>
+        <button class="icon-btn dismiss" data-icon="close" aria-label="关闭"></button>
+      </div>
+      <div class="dialog-body">
+        <div id="basin-stats"></div>
+        <div class="profile-bar">
+          <strong>沿河主支</strong>
+          <select id="profile-field" aria-label="剖面指标">
+            <option value="terrain">地形高程 · m</option>
+            <option value="surface">求解高程 · m</option>
+            <option value="flux">节点流量 · m³/s</option>
+          </select>
+        </div>
+        <div id="long-profile"></div>
+        <input type="range" id="station" min="0" step="1" aria-label="剖面上的位置" />
+        <div id="station-value" aria-live="polite"></div>
+        <p class="note" id="trace-note"></p>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" id="save-trace" class="bare" data-icon="download">流域 JSON</button>
+        <button type="button" id="go-station" class="primary">定位剖面点</button>
+      </div>
+    </dialog>
     <dialog id="guide">
       <div class="dialog-head">
         <h2>探索你的世界</h2>
@@ -344,6 +374,9 @@
         <h3>怎样读图</h3>
         <p>
           高度相对当前海平面。自然地貌根据水热条件和地势着色。河网线按年均流量筛选，密度只影响显示和河网导出。进入子图后，宽度接近或超过网格间距的河段会重建河床，河宽与水深是经验估计。自然图的河道水面着色可单独关闭。用「河岸」定位水陆交界，点底部概览检查水量、泥沙与跨界河道。
+        </p>
+        <p>
+          点「追踪水系」会标出选点对应网格节点的汇水范围和上下游主支。再点「纵剖面」可以查看沿途高程和流量，也能定位到剖面上的一点。分析按实际汇流节点进行。河岸处的节点流量可能远小于覆盖该点的整条河流量。小窗口不包含图外汇水面积，跨界贡献会单列。
         </p>
         <p>
           这里是过程驱动的虚构地形生成模型。板块采用给定欧拉极，气候为简化的季节水汽输送，局部地形包含程序化细节。时间轴和河道变化不能用于预测真实地质事件或洪水。

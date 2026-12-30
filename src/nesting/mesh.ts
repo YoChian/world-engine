@@ -64,6 +64,11 @@ export function patchMesh(
       if (r.a.site < 0) pin(r.a, 0.016)
       if (r.b.site < 0) pin(r.b, 0.016)
     }
+  for (const r of reaches)
+    if (r.collapsedMouth) {
+      if (r.a.site < 0) pin(r.a, 0.016)
+      r.b.site = r.a.site
+    }
   // Give consecutive branches distinct approaches at a crowded junction or inlet.
   for (const r of reaches)
     if (r.trunk) {

@@ -6,6 +6,8 @@ import { biomes } from '../planet/climate.ts'
 import { MAX_LEVEL, scaleNames, widths } from '../nesting/window.ts'
 import { section, supported } from '../nesting/section.ts'
 import { margins } from '../cartography/colors.ts'
+import { YEAR } from '../engine/fields.ts'
+import { destinations, shortArea } from './profile.ts'
 import { coord, dialog, distance, duration, format, get, label, precise } from './dom.ts'
 
 export const patterns = { continents: '多大陆', islands: '群岛', supercontinent: '超大陆' }
@@ -29,22 +31,32 @@ export function inspector(view: View) {
   get('elevation').innerHTML = height + ' <small>m</small>'
   const habitat = p.river ? '河道' : biomes[p.bi]
   label('habitat', habitat)
-  const list = [
-    ['年均气温', format(p.temperature, 1), '°C'],
-    ['年降水量', format(p.rain), 'mm'],
-    ...(p.marine || p.river || p.lake
-      ? [[p.river ? '水深估值' : '水深', precise(p.depth), 'm']]
-      : [
-          [
-            '节点流量',
-            p.q > 0 && p.q < 0.1 ? precise(1000 * p.q) : precise(p.q),
-            p.q > 0 && p.q < 0.1 ? 'L/s' : 'm³/s',
-          ],
-        ]),
-    p.river ? ['断面流量', precise(p.channelQ), 'm³/s'] : ['沉积厚度', precise(p.sediment), 'm'],
-    [level ? '累计剥蚀' : '构造板块', level ? precise(p.eroded) : '#' + p.plate, level ? 'm' : ''],
-    ['构造抬升', format(p.uplift, 3), 'mm/年'],
-  ]
+  const t = f.trace
+  const list = t
+    ? [
+        ['加权汇水面积', shortArea(t.area), ''],
+        ['节点流量', qLabel(t.measured / YEAR), ''],
+        ['本地贡献', qLabel(t.local / YEAR), ''],
+        ['跨界贡献', qLabel(t.external / YEAR), ''],
+        ['主支去向', destinations[t.destination], ''],
+        ['下游距离', distance(t.downstream), ''],
+      ]
+    : [
+        ['年均气温', format(p.temperature, 1), '°C'],
+        ['年降水量', format(p.rain), 'mm'],
+        ...(p.marine || p.river || p.lake
+          ? [[p.river ? '水深估值' : '水深', precise(p.depth), 'm']]
+          : [
+              [
+                '节点流量',
+                p.q > 0 && p.q < 0.1 ? precise(1000 * p.q) : precise(p.q),
+                p.q > 0 && p.q < 0.1 ? 'L/s' : 'm³/s',
+              ],
+            ]),
+        p.river ? ['断面流量', precise(p.channelQ), 'm³/s'] : ['沉积厚度', precise(p.sediment), 'm'],
+        [level ? '累计剥蚀' : '构造板块', level ? precise(p.eroded) : '#' + p.plate, level ? 'm' : ''],
+        ['构造抬升', format(p.uplift, 3), 'mm/年'],
+      ]
   get('metrics').innerHTML = list
     .map(
       ([key, value, unit]) =>
@@ -52,6 +64,9 @@ export function inspector(view: View) {
     )
     .join('')
   const action = level === MAX_LEVEL ? '导出地块' : '进入' + scaleNames[level + 1]
+  get('more').querySelector('span')!.textContent = t ? '纵剖面' : '详细数据'
+  get('trace').setAttribute('aria-pressed', String(!!t))
+  get('trace').querySelector('span')!.textContent = t ? '结束追踪' : '追踪水系'
   get('enter').querySelector('span')!.textContent = action
   get('enter').querySelector('small')!.textContent =
     level < MAX_LEVEL ? extent(level + 1) : '间距约 ' + distance(f.spacing)
@@ -205,6 +220,11 @@ export function legend(view: View) {
   box.hidden = false
   const key = (label: string, color: string) =>
     '<span class="key"><i style="background:' + color + '"></i>' + label + '</span>'
+  if (f.trace) {
+    box.innerHTML =
+      key('汇入比例 · 越亮越高', '#f7b347') + key('上游主支', '#fff4b8') + key('下游主支', '#63fcff')
+    return
+  }
   if (f.layer === 'plates' || (view.overlays.borders && !f.level)) {
     box.innerHTML = Object.values(margins)
       .map(([n, c]) => key(n, c))

@@ -13,6 +13,8 @@ export interface Segment {
   q: number
   rank: number
   primary: boolean
+  /** A rendered branch upstream already flows into this node. */
+  linked?: boolean
   /** Fraction of the last edge onshore. */
   t: number
 }
@@ -46,7 +48,17 @@ export function rivers(domain: Domain, cutoff = gates[domain.level ?? 0]) {
             ? f.level[i] / (f.level[i] - s.z[j])
             : shoreline(f.level[i], s.z[j])
           : 1
-      if (t > 0) lines.push({ i, j, edge: e, q, primary, t, rank: primary ? order : 0 })
+      if (t > 0)
+        lines.push({
+          i,
+          j,
+          edge: e,
+          q,
+          primary,
+          t,
+          rank: primary ? order : 0,
+          linked: !!downstream[i] && primary,
+        })
     }
   }
   return lines

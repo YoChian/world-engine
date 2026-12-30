@@ -9,6 +9,7 @@ import { type Frame } from './frame.ts'
 import { type Mode } from './camera.ts'
 import { compose } from './overlays.ts'
 import { View } from './view.ts'
+import { openProfile } from './profile.ts'
 import { icon, decorate } from './icons.ts'
 import { inspector, legend, detailReport, summaryReport } from './details.ts'
 import { makeLayers, modes, names, scaleBar, hover, syncOptions, time, timeScale, trail } from './ui.ts'
@@ -41,6 +42,7 @@ let busy: Job | undefined, worker: Worker | undefined
 let reset = false,
   target: Place | undefined
 let cinematic = false
+let tracing = false
 const mode = () => (frame().level ? MAX_LOCAL_STEP : LAST_STEP)
 const current = () => currentStep(frame().recipe)
 
@@ -52,7 +54,8 @@ function refresh() {
     button(id).disabled = locked
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-layer],#trail button'))
     b.disabled = locked
-  for (const id of ['summary', 'more', 'goto']) button(id).disabled = !ready
+  for (const id of ['summary', 'more', 'goto', 'trace']) button(id).disabled = !ready || !!busy
+  if (ready && !busy && !tracing && view.probe?.marine) button('trace').disabled = true
   button('previous').disabled = locked || !current()
   button('next').disabled = locked || current() === mode()
   slider.disabled = !ready || (!!busy && !playing)
@@ -92,6 +95,7 @@ function fail(e: unknown) {
   worker = undefined
   busy = undefined
   if (view.frame) {
+    tracing = !!frame().trace
     syncOptions(view)
     timeScale(frame())
     toast(msg, 6000)
@@ -135,6 +139,7 @@ function nextFrame() {
 }
 function ready(f: Frame, job: Job) {
   const entered = reset
+  if (entered) tracing = false
   cinematic = job.kind === 'render' && job.preview
   if (f.level) {
     view.overlays.borders = false
@@ -155,8 +160,12 @@ function ready(f: Frame, job: Job) {
     toast('部分上层河道没有接通，可在概览查看。', 6800)
   else if (entered && f.level === MAX_LEVEL && f.terrain.area > f.summary.total * 0.9)
     toast('这片地块大多在河中。返回局部选「河岸」，或切到三维关闭水面看河床。', 7200)
+  continueRender()
+}
+function continueRender() {
   if (playing) nextFrame()
-  else if (cinematic) render(f.recipe)
+  else if (cinematic) render(frame().recipe)
+  else if (tracing && view.probe && frame().trace?.gauge !== view.probe.i) requestTrace()
 }
 async function receive(msg: Result) {
   if (busy?.id !== msg.id) return
@@ -169,6 +178,16 @@ async function receive(msg: Result) {
         return fail(msg.message)
       case 'ready':
         return ready(msg.frame, busy)
+      case 'trace':
+        if (tracing && view.probe?.i === msg.trace.gauge) {
+          frame().trace = msg.trace
+          view.redraw()
+          inspector(view)
+          legend(view)
+        }
+        complete()
+        continueRender()
+        return
       case 'file':
         download(msg.file, filename() + msg.suffix)
         complete()
@@ -176,7 +195,7 @@ async function receive(msg: Result) {
         return
       case 'image': {
         const id = busy.id,
-          blob = await canvasFile(compose(frame(), view.overlays, msg.map))
+          blob = await canvasFile(compose(frame(), view.overlays, msg.map, msg.mask))
         if (busy?.id !== id) return
         download(blob, filename() + '-' + frame().layer + '.png')
         complete()
@@ -192,7 +211,7 @@ function submit(job: Job) {
   if (busy) return
   busy = job
   get('pending').querySelector('span')!.textContent =
-    job.kind === 'export' ? '正在导出文件' : '正在生成地形'
+    job.kind === 'export' ? '正在导出文件' : job.kind === 'trace' ? '追踪各支流贡献' : '正在生成地形'
   refresh()
   try {
     if (!worker) {
@@ -221,7 +240,13 @@ function render(r: Recipe, recenter = false, site?: Place, preview = false, l?: 
   if (busy) return
   reset = recenter
   target = site
-  submit({ kind: 'render', id: ++counter, ...settings(r, l), preview })
+  submit({
+    kind: 'render',
+    id: ++counter,
+    ...settings(r, l),
+    preview,
+    gauge: tracing && !recenter ? view.probe?.i : undefined,
+  })
 }
 function goBack(level: number) {
   if (busy || playing) return
@@ -271,6 +296,7 @@ async function save(format: Format, width: number) {
     id: ++counter,
     format,
     width,
+    gauge: f.trace?.gauge,
     recipe: f.recipe,
     layer: f.layer,
     density: f.density,
@@ -317,7 +343,45 @@ for (const b of document.querySelectorAll<HTMLButtonElement>('[data-site]')) {
     }
   }
 }
-view.onPick = () => inspector(view)
+function requestTrace() {
+  const p = view.probe
+  if (!p || busy || playing || !tracing || frame().trace?.gauge === p.i) return
+  submit({
+    kind: 'trace',
+    id: ++counter,
+    ...settings(frame().recipe),
+    gauge: p.i,
+    width: frame().map.width,
+  })
+}
+view.onPick = () => {
+  if (!view.frame || !view.probe) return
+  if (tracing && frame().trace && frame().trace?.gauge !== view.probe.i) {
+    frame().trace = null
+    view.redraw()
+    legend(view)
+  }
+  inspector(view)
+  if (!busy) button('trace').disabled = !tracing && view.probe.marine
+  requestTrace()
+}
+button('trace').onclick = () => {
+  if (busy || !view.probe) return
+  halt(false)
+  tracing = !tracing
+  if (tracing) {
+    fold()
+    if (cinematic) render(frame().recipe)
+    else requestTrace()
+  } else {
+    frame().trace = null
+    view.redraw()
+    legend(view)
+    inspector(view)
+    if (cinematic) render(frame().recipe)
+    else refresh()
+  }
+}
 view.onMove = () => {
   scaleBar(view)
   if (view.tile && input('height-factor').valueAsNumber !== view.camera.vertical) modes(view)
@@ -354,7 +418,8 @@ button('summary').onclick = () => {
 }
 button('more').onclick = () => {
   halt()
-  if (view.probe && view.selected) detailReport(frame(), view.probe, view.selected)
+  if (frame().trace) openProfile(view, filename())
+  else if (view.probe && view.selected) detailReport(frame(), view.probe, view.selected)
 }
 button('enter').onclick = button('mobile-enter').onclick = enterPlace
 button('export').onclick = () => openExport(frame())

@@ -1,6 +1,7 @@
 import { type Job, type Result } from './protocol.ts'
 import { Atlas } from './session.ts'
 import { frame } from './frame.ts'
+import { traceAt, traceMask } from './tracing.ts'
 import { Grid } from '../cartography/grid.ts'
 import { Texture } from '../cartography/texture.ts'
 import { layers, vertexColors } from '../cartography/colors.ts'
@@ -28,12 +29,18 @@ async function run(job: Job) {
   const p = sim.model,
     r = sim.active!
   if (cache?.grid.mesh !== p.mesh) cache = undefined
+  if (job.kind === 'trace') {
+    if (!cache || cache.grid.width !== job.width) cache = new Texture(new Grid(p.mesh, job.width))
+    send({ id, kind: 'trace', trace: traceAt(p, cache.grid, job.gauge) })
+    return
+  }
   send({ kind: 'drawing', id })
   if (job.kind === 'render') {
     const width = job.preview ? (p.level ? 896 : 1280) : p.level ? 1536 : 2048
     if (!cache || cache.grid.width !== width) cache = new Texture(new Grid(p.mesh, width))
     const map = cache.draw(p, layer, relief)
-    send({ id, kind: 'ready', frame: frame(p, r, map, layer, density, relief) })
+    const trace = job.gauge === undefined ? null : traceAt(p, cache.grid, job.gauge)
+    send({ id, kind: 'ready', frame: frame(p, r, map, layer, density, relief, trace) })
     return
   }
   const { width, format } = job
@@ -52,7 +59,13 @@ async function run(job: Job) {
       '-rivers.geojson',
     )
   const t = cache?.grid.width === width ? cache : new Texture(new Grid(p.mesh, width))
-  if (format === 'map') return send({ id, kind: 'image', map: t.draw(p, layer, relief) })
+  if (format === 'map')
+    return send({
+      id,
+      kind: 'image',
+      map: t.draw(p, layer, relief),
+      mask: job.gauge === undefined ? undefined : traceMask(p, t.grid, job.gauge),
+    })
   const elevation = { values: t.sample(p), width, height: t.grid.height, window: p.projection?.spec }
   if (format === 'tiff') return file(geotiff(elevation), 'image/tiff', '-elevation.tif')
   if (format !== 'png16') throw Error('不支持的文件格式')
