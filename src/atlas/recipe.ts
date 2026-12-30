@@ -19,6 +19,15 @@ export function recipe(config: WorldConfig = worldDefaults, worldStep = 12): Rec
 export function currentStep(r: Recipe) {
   return r.windows.at(-1)?.step ?? r.worldStep
 }
+export function filename(r: Recipe) {
+  return (
+    'world-' +
+    r.config.seed +
+    '-t' +
+    r.worldStep +
+    r.windows.map((w, i) => '-L' + (i + 1) + 's' + w.step).join('')
+  )
+}
 export function seek(r: Recipe, step: number) {
   const result = structuredClone(r)
   if (result.windows.length) result.windows.at(-1)!.step = step

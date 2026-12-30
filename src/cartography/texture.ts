@@ -1,3 +1,4 @@
+import * as portable from '../planet/math.ts'
 import { prng } from '../engine/mesh.ts'
 import type { Domain } from '../nesting/window.ts'
 import type { Planet } from '../planet/world.ts'
@@ -27,7 +28,7 @@ function pigment(w: number, h: number, seed: number, sphere: boolean) {
     for (let j = 0, k = 0; j < h; j++) {
       const y = (j + 0.5) * f + dy
       const v = smooth(0, 1, y % 1),
-        g = gain * (sphere ? smooth(0, 0.14, Math.sin((Math.PI * (j + 0.5)) / h)) : 1)
+        g = gain * (sphere ? smooth(0, 0.14, portable.sin((Math.PI * (j + 0.5)) / h)) : 1)
       const a = (Math.floor(y) & 255) * 256,
         b = (a + 256) & 65535
       for (let i = 0; i < w; i++, k++) {
@@ -91,7 +92,7 @@ export class Texture {
       layer === 'height' ||
       layer === 'sediment'
     for (let y = 0, k = 0; y < h; y++) {
-      const lat = globe ? Math.max(0.065, Math.sin((Math.PI * (y + 0.5)) / h)) : 1
+      const lat = globe ? Math.max(0.065, portable.sin((Math.PI * (y + 0.5)) / h)) : 1
       const ny = y === 0 ? 0 : w,
         sy = y === h - 1 ? 0 : w
       const up = Math.min(d, y) * w,

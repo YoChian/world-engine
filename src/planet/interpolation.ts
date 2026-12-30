@@ -1,3 +1,4 @@
+import * as portable from './math.ts'
 import type { Blend } from './sphere.ts'
 
 /** Interpolate a coarse cell that straddles a continental margin in bounded
@@ -6,15 +7,15 @@ import type { Blend } from './sphere.ts'
 export function shoreline(land: number, sea: number) {
   if (land <= 0) return 0
   if (sea >= 0) return 1
-  const above = Math.atan(land / 94),
-    below = Math.atan(-sea / 260)
+  const above = portable.atan(land / 94),
+    below = portable.atan(-sea / 260)
   return above / (above + below)
 }
 export function littoral(land: number, sea: number, wet: number) {
   const coast = shoreline(land, sea)
   if (wet <= 0) return land
   if (wet >= 1) return sea
-  if (wet < coast) return land * (1 - wet / coast) ** 1.35
+  if (wet < coast) return land * portable.pow(1 - wet / coast, 1.35)
   // The continental slope flattens into the deep basin. A simple power
   // law is steepest exactly on the opposite edge, drawing a false scarp
   // along each coarse triangle wherever the third vertex is dry.

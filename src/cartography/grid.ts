@@ -1,3 +1,4 @@
+import * as portable from '../planet/math.ts'
 import type { Mesh } from '../engine/mesh.ts'
 import { type Vec, TAU } from '../planet/geo.ts'
 import { type Blend, type Sphere, blend, locate, closest } from '../planet/sphere.ts'
@@ -30,14 +31,14 @@ export class Grid {
         y = new Float64Array(w)
       for (let i = 0; i < w; i++) {
         const lon = TAU * ((i + 0.5) / w - 0.5)
-        x[i] = Math.cos(lon)
-        y[i] = Math.sin(lon)
+        x[i] = portable.cos(lon)
+        y[i] = portable.sin(lon)
       }
       let hint = -1
       for (let j = 0, k = 0; j < h; j++) {
         const lat = Math.PI * (0.5 - (j + 0.5) / h),
-          r = Math.cos(lat)
-        point[2] = Math.sin(lat)
+          r = portable.cos(lat)
+        point[2] = portable.sin(lat)
         for (let i = 0; i < w; i++, k++) {
           point[0] = x[i] * r
           point[1] = y[i] * r
@@ -93,12 +94,12 @@ export class Grid {
     const { width: w, height: h, mesh: m, face } = this
     const ids = new Uint32Array(w * h),
       p: Vec = [0, 0, 0]
-    const x = Float64Array.from({ length: w }, (_, i) => Math.cos(TAU * ((i + 0.5) / w - 0.5)))
-    const y = Float64Array.from({ length: w }, (_, i) => Math.sin(TAU * ((i + 0.5) / w - 0.5)))
+    const x = Float64Array.from({ length: w }, (_, i) => portable.cos(TAU * ((i + 0.5) / w - 0.5)))
+    const y = Float64Array.from({ length: w }, (_, i) => portable.sin(TAU * ((i + 0.5) / w - 0.5)))
     for (let row = 0, k = 0; row < h; row++) {
       const lat = Math.PI * (0.5 - (row + 0.5) / h),
-        r = Math.cos(lat)
-      p[2] = Math.sin(lat)
+        r = portable.cos(lat)
+      p[2] = portable.sin(lat)
       for (let col = 0; col < w; col++, k++) {
         p[0] = x[col] * r
         p[1] = y[col] * r

@@ -1,3 +1,4 @@
+import * as portable from './math.ts'
 import { type Vec, clamp, cross, dot, minus, norm, plus, scale, unit, vec } from './geo.ts'
 import { type Plate, type Crust, relative } from './plates.ts'
 import type { Sphere } from './sphere.ts'
@@ -159,7 +160,7 @@ export function stresses(m: Sphere, g: Crust, list: Contact[], f: Forces) {
         }
       }
       if (id !== c.a && id !== c.b) continue
-      const w = line * Math.exp(sq * inv)
+      const w = line * portable.exp(sq * inv)
       const v = c.convergence
       f.shear[i] += Math.abs(c.shear) * w
       if (c.kind === 'subduction') {
@@ -168,7 +169,7 @@ export function stresses(m: Sphere, g: Crust, list: Contact[], f: Forces) {
         if (id === c.lower) {
           f.flexure[i] -= w * clamp(v / 58) * 2950
         } else {
-          const arc = Math.exp((sq + arcOffset * (arcOffset - 2 * inland)) * inv) * line
+          const arc = portable.exp((sq + arcOffset * (arcOffset - 2 * inland)) * inv) * line
           f.arc[i] += v * arc
           f.flexure[i] -= w * clamp(v / 60) * 790
         }

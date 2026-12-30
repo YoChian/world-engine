@@ -1,5 +1,14 @@
 import { type Result, type Job, type Settings } from './protocol.ts'
-import { type Recipe, recipe, enter, back, decode, currentStep, seek } from './recipe.ts'
+import {
+  type Recipe,
+  recipe,
+  enter,
+  back,
+  decode,
+  currentStep,
+  seek,
+  filename as recipeName,
+} from './recipe.ts'
 import { type Place } from '../planet/geo.ts'
 import { type Layer, globalOnly } from '../cartography/colors.ts'
 import { LAST_STEP } from '../planet/settings.ts'
@@ -289,14 +298,7 @@ function enterPlace() {
   render(enter(frame().recipe, view.selected), true, view.selected)
 }
 function filename() {
-  const r = frame().recipe
-  return (
-    'world-' +
-    r.config.seed +
-    '-t' +
-    r.worldStep +
-    r.windows.map((w, i) => '-L' + (i + 1) + 's' + w.step).join('')
-  )
+  return recipeName(frame().recipe)
 }
 async function save(format: Format, width: number) {
   if (busy || !view.frame) return

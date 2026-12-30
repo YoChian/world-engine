@@ -3,8 +3,9 @@ import type { Recipe } from './recipe.ts'
 import type { Frame, MapImage } from './frame.ts'
 import type { Progress } from './session.ts'
 import type { Trace } from './tracing.ts'
+import type { Asset } from '../export/files.ts'
 
-export type FileFormat = 'map' | 'png16' | 'tiff' | 'glb' | 'rivers' | 'fields'
+export type FileFormat = 'map' | Asset
 export type Settings = { recipe: Recipe; layer: Layer; relief: boolean; density: number; gauge?: number }
 export type Job = { id: number } & Settings &
   (

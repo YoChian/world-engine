@@ -163,29 +163,62 @@ export async function pngHeight(input: Elevation) {
       raw[2 * k + y + 1] = v >>> 8
       raw[2 * k + y + 2] = v & 255
     }
+  const data = await encode(width, height, raw, 16, 0, {
+    unit: 'metre',
+    min,
+    max,
+    metresPerUnit: step,
+    projection: input.window ?? 'lon-lat',
+  })
+  return { data, min, max, step }
+}
+
+/** A complete opaque colour texture for headless export. Subtracting the
+ * preceding pixel (PNG filter 1) keeps broad gradients compact. */
+export function pngTexture(
+  { width, height, rgb }: { width: number; height: number; rgb: Uint8ClampedArray },
+  description: object,
+) {
+  if (
+    !Number.isInteger(width) ||
+    !Number.isInteger(height) ||
+    width < 1 ||
+    height < 1 ||
+    4 * width * height !== rgb.length
+  )
+    throw Error('彩色纹理尺寸无效')
+  const raw = new Uint8Array((width * 3 + 1) * height)
+  for (let y = 0, i = 0, k = 0; y < height; y++) {
+    raw[k++] = 1
+    for (let x = 0; x < width; x++, i += 4) {
+      for (let c = 0; c < 3; c++) raw[k++] = rgb[i + c] - (x ? rgb[i + c - 4] : 0)
+    }
+  }
+  return encode(width, height, raw, 8, 2, description)
+}
+
+async function encode(
+  width: number,
+  height: number,
+  raw: Uint8Array<ArrayBuffer>,
+  depth: number,
+  type: number,
+  description: object,
+) {
   const hdr = new Uint8Array(13),
     view = new DataView(hdr.buffer)
   view.setUint32(0, width)
   view.setUint32(4, height)
-  hdr[8] = 16
+  hdr[8] = depth
+  hdr[9] = type
   const stream = new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate'))
   const packed = new Uint8Array(await new Response(stream).arrayBuffer())
-  const info = encoder.encode(
-    'Description\0' +
-      JSON.stringify({
-        unit: 'metre',
-        min,
-        max,
-        metresPerUnit: step,
-        projection: input.window ?? 'lon-lat',
-      }),
-  )
-  const data = join([
+  const info = encoder.encode('Description\0' + JSON.stringify(description))
+  return join([
     Uint8Array.of(137, 80, 78, 71, 13, 10, 26, 10),
     chunk('IHDR', hdr),
     chunk('tEXt', info),
     chunk('IDAT', packed),
     chunk('IEND', new Uint8Array()),
   ])
-  return { data, min, max, step }
 }

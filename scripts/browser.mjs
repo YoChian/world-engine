@@ -1,6 +1,9 @@
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
-import { mkdir, readFile, stat } from 'node:fs/promises'
+import { mkdir, readFile, stat, readdir } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { inflateSync } from 'node:zlib'
 import { resolve, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
@@ -233,6 +236,7 @@ async function check({ mobile = false, cpu = false } = {}) {
     const recipe = await save('recipe', 'tile')
     const raster = await save('tiff', 'tile')
     await save('png16', 'tile')
+    await save('texture', 'tile')
     await save('map', 'tile', '2048')
     await save('rivers', 'tile')
     await save('glb', 'tile')
@@ -293,6 +297,59 @@ async function check({ mobile = false, cpu = false } = {}) {
     await browser.close()
   }
 }
+// A PNG's deflate stream depends on the runtime. Compare its header,
+// metadata and uncompressed scanlines. Both encoders use fixed filters.
+function pngBytes(bytes) {
+  const header = [],
+    compressed = []
+  for (let i = 8; i < bytes.length; ) {
+    const length = bytes.readUInt32BE(i)
+    const data = bytes.subarray(i + 8, i + 8 + length)
+    if (bytes.toString('ascii', i + 4, i + 8) === 'IDAT') compressed.push(data)
+    else header.push(data)
+    i += 12 + length
+  }
+  return Buffer.concat([...header, inflateSync(Buffer.concat(compressed))])
+}
+async function compareCLI() {
+  const file = (await readdir(output)).find((x) => x.startsWith('tile-') && x.endsWith('.world.json'))
+  assert.ok(file)
+  const dest = join(output, 'cli')
+  execFileSync(
+    process.execPath,
+    [
+      join(target, 'world-engine.mjs'),
+      '--recipe',
+      join(output, file),
+      '--out',
+      dest,
+      '--width',
+      '1024',
+      '--formats',
+      'all',
+    ],
+    { stdio: 'inherit' },
+  )
+  const read = async (p) => JSON.parse(await readFile(p, 'utf8'))
+  const manifest = await read(join(dest, 'manifest.json'))
+  const { version, decode, filename } = await import(url('world-engine.mjs'))
+  assert.equal(manifest.version, version)
+  assert.equal('tile-' + filename(decode(manifest.recipe)) + '.world.json', file)
+  assert.deepEqual(manifest.recipe, await read(join(output, file)))
+  assert.equal(manifest.files.length, 7)
+  for (const item of manifest.files) {
+    const [a, b] = await Promise.all([
+      readFile(join(dest, item.name)),
+      readFile(join(output, 'tile-' + item.name)),
+    ])
+    assert.equal(item.bytes, a.length)
+    assert.equal(item.sha256, createHash('sha256').update(a).digest('hex'))
+    const matches = item.name.endsWith('.png') ? pngBytes(a).equals(pngBytes(b)) : a.equals(b)
+    assert.ok(matches, 'Node and browser differ for ' + item.name)
+  }
+  console.log('The CLI reproduced all seven browser exports')
+}
 await check()
 await check({ mobile: true, cpu: true })
+await compareCLI()
 console.log('Offline atlas checks passed')

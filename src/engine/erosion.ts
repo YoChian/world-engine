@@ -8,6 +8,7 @@ export function scratch(n: number) {
 }
 
 export interface SedimentOptions {
+  exp?: typeof Math.exp
   /** Solid volume carried across a parent window edge, m³/yr. */
   source?: Float64Array
   /** Settle a portion of the river plume into shallow receiving water. */
@@ -30,6 +31,7 @@ export function erode(
   options: SedimentOptions = {},
 ) {
   const { load, cutSurface } = work
+  const exp = options.exp ?? Math.exp
   const { z, bed, sediment, eroded, resistance } = s
   const { order, discharge, receiver, length, level, weights } = f
   const { offsets, neighbors, lengths } = m
@@ -94,7 +96,7 @@ export function erode(
       if (options.shelf && f.ocean[i] && load[i] > 0 && !options.locked?.[i]) {
         // The rest of the plume leaves the resolved near-shore system. No vertical
         // spike can rise through sea level in a single step.
-        const rate = 1 - Math.exp((-1.5 * p.settling) / (1 + Math.abs(z[i]) / 280))
+        const rate = 1 - exp((-1.5 * p.settling) / (1 + Math.abs(z[i]) / 280))
         const space = Math.min(Math.max(0, -z[i]), dt * 0.0008)
         settled = Math.min(space * m.area[i], load[i] * rate)
         sediment[i] += settled / m.area[i]
@@ -117,13 +119,12 @@ export function erode(
       }
     }
     let fraction =
-      1 -
-      Math.exp((-p.settling * 0.35) / (1 + (slope / 0.025) ** 2) / (1 + Math.sqrt(discharge[i] / 15e6)))
+      1 - exp((-p.settling * 0.35) / (1 + (slope / 0.025) ** 2) / (1 + Math.sqrt(discharge[i] / 15e6)))
     if (f.lakeDepth[i] > 0) {
       // Fraction settling in the impoundment, from effective settling velocity
       // times inundated area divided by throughflow. A filled basin can overspill.
       const settling = 2.4 * p.settling * f.lakeFraction[i] * m.area[i]
-      fraction = 1 - (1 - fraction) * Math.exp(-settling / Math.max(1, discharge[i]))
+      fraction = 1 - (1 - fraction) * exp(-settling / Math.max(1, discharge[i]))
     }
     if (f.absorbed[i] > 0 && discharge[i] === 0) fraction = 1
     const capacity = options.grade ? Math.max(0, options.grade.ceiling[i] - cutSurface[i]) : Infinity

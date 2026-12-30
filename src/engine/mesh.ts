@@ -27,7 +27,12 @@ export function prng(seed: number) {
   }
 }
 
-function triangulate(xy: Float64Array, width: number, height: number): Mesh {
+function triangulate(
+  xy: Float64Array,
+  width: number,
+  height: number,
+  hypot: (x: number, y: number) => number = Math.hypot,
+): Mesh {
   const n = xy.length / 2
   const { triangles, halfedges } = new Delaunator(xy)
   const offsets = new Uint32Array(n + 1)
@@ -50,7 +55,7 @@ function triangulate(xy: Float64Array, width: number, height: number): Mesh {
         q = cursor[b]++
       neighbors[p] = b
       neighbors[q] = a
-      lengths[p] = lengths[q] = Math.hypot(xy[2 * a] - xy[2 * b], xy[2 * a + 1] - xy[2 * b + 1])
+      lengths[p] = lengths[q] = hypot(xy[2 * a] - xy[2 * b], xy[2 * a + 1] - xy[2 * b + 1])
     }
   return {
     n,
@@ -142,7 +147,13 @@ export function makeMesh(seed: number, n = 24576, width = 120000, height = 90000
 }
 
 /** Build a metric graph from sites with variable density. Relaxation removes near-coincident pairs. */
-export function relaxMesh(sites: Float64Array, width: number, height: number, passes = 2): Mesh {
+export function relaxMesh(
+  sites: Float64Array,
+  width: number,
+  height: number,
+  passes = 2,
+  hypot?: (x: number, y: number) => number,
+): Mesh {
   let xy: Float64Array = sites
   const n = xy.length / 2
   if (!Number.isInteger(n) || n < 3 || !(width > 0 && height > 0)) throw Error('无效的采样点')
@@ -151,7 +162,7 @@ export function relaxMesh(sites: Float64Array, width: number, height: number, pa
     cells(triangulate(xy, width, height), next)
     xy = next
   }
-  const mesh = triangulate(xy, width, height)
+  const mesh = triangulate(xy, width, height, hypot)
   cells(mesh)
   return mesh
 }

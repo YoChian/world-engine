@@ -1,3 +1,4 @@
+import * as portable from '../planet/math.ts'
 import { type State, surface } from '../engine/fields.ts'
 import { type Flow, route } from '../engine/hydrology.ts'
 import type { Mesh } from '../engine/mesh.ts'
@@ -111,7 +112,7 @@ export function condition(m: Mesh, s: State, f: Flow, base: Inherited, b: Valley
     if (keep(i) || f.level[i] <= z[i] || f.receiver[i] < 0) continue
     // Keep genuine deep closed basins. The height budget scales with the
     // unresolved band rather than imposing the same metre threshold at all levels.
-    const maxRise = 1.6 * (spacing / 10) ** 0.655 * (1 + base.exposure[i])
+    const maxRise = 1.6 * portable.pow(spacing / 10, 0.655) * (1 + base.exposure[i])
     if (f.level[i] - base.height[i] > maxRise) continue
     const parent = f.receiver[i]
     const eps = f.length[i] * 0.000038

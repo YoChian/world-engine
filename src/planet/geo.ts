@@ -1,3 +1,4 @@
+import * as portable from './math.ts'
 /** Cartesian X points at longitude zero, Y at +90°, Z at the north pole. */
 export type Vec = [number, number, number]
 export interface Place {
@@ -28,19 +29,19 @@ export function unit(a: Vec): Vec {
   if (!(l > 0)) throw Error('方向向量不可为零')
   return scale(a, 1 / l)
 }
-export const arc = (a: Vec, b: Vec) => Math.atan2(norm(cross(a, b)), dot(a, b))
+export const arc = (a: Vec, b: Vec) => portable.atan2(norm(cross(a, b)), dot(a, b))
 export const wrap = (lon: number) => lon - 360 * Math.floor((lon + 180) / 360)
 export function direction({ lon, lat }: Place): Vec {
-  const h = Math.cos(lat * RAD)
-  return [h * Math.cos(lon * RAD), h * Math.sin(lon * RAD), Math.sin(lat * RAD)]
+  const h = portable.cos(lat * RAD)
+  return [h * portable.cos(lon * RAD), h * portable.sin(lon * RAD), portable.sin(lat * RAD)]
 }
 export const place = ([x, y, z]: Vec): Place => ({
-  lon: wrap(Math.atan2(y, x) / RAD),
-  lat: Math.atan2(z, Math.hypot(x, y)) / RAD,
+  lon: wrap(portable.atan2(y, x) / RAD),
+  lat: portable.atan2(z, portable.hypot(x, y)) / RAD,
 })
 export function basis(center: Place) {
   const up = direction(center)
-  const east: Vec = [-Math.sin(center.lon * RAD), Math.cos(center.lon * RAD), 0]
+  const east: Vec = [-portable.sin(center.lon * RAD), portable.cos(center.lon * RAD), 0]
   return { up, east, north: cross(up, east) }
 }
 export type Basis = ReturnType<typeof basis>
@@ -48,13 +49,13 @@ export function randomUnit(random: () => number): Vec {
   const z = 2 * random() - 1,
     l = TAU * random(),
     r = Math.sqrt(Math.max(0, 1 - z * z))
-  return [r * Math.cos(l), r * Math.sin(l), z]
+  return [r * portable.cos(l), r * portable.sin(l), z]
 }
 /** Row-major rotation matrix for a finite right-handed rotation in radians. */
 export function rotation(axis: Vec, angle: number): Float64Array {
   const [x, y, z] = unit(axis),
-    c = Math.cos(angle),
-    s = Math.sin(angle),
+    c = portable.cos(angle),
+    s = portable.sin(angle),
     d = 1 - c
   return Float64Array.of(
     c + d * x * x,

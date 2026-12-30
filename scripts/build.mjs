@@ -21,17 +21,22 @@ const credits = await Promise.all(
     async (pkg) => pkg + '\n' + (await read('node_modules/' + pkg + '/LICENSE')),
   ),
 )
+const allLicenses = [
+  ...credits,
+  '@pocketrts/determinism\n' + (await read('node_modules/@pocketrts/determinism/LICENSE')),
+]
 async function offline(dir, destination) {
+  const licenses = dir === 'src/atlas' ? allLicenses : credits
   const worker = await bundle(dir + '/worker.ts')
   const main = await bundle(dir + '/app.ts', { WORKER_JS: JSON.stringify(worker) })
   const css = await read(dir + '/style.css')
   const html = (await read(dir + '/index.html'))
     .replace('/*STYLE*/', () => css)
     .replace('/*SCRIPT*/', () => main.replace(/<\/script/gi, '<\\/script'))
-    .replace('<!--CREDITS-->', () => '<!--\n' + credits.join('\n') + '\n-->')
+    .replace('<!--CREDITS-->', () => '<!--\n' + licenses.join('\n') + '\n-->')
   if (
     !html.includes(css) ||
-    !credits.every((text) => html.includes(text)) ||
+    !licenses.every((text) => html.includes(text)) ||
     !html.includes('new Worker(')
   )
     throw Error('Missing inline assets in ' + destination)
@@ -40,3 +45,22 @@ async function offline(dir, destination) {
 }
 await offline('src', 'region.html')
 await offline('src/atlas', 'index.html')
+
+const { outputFiles, metafile } = await build({
+  entryPoints: ['scripts/generate.ts'],
+  format: 'esm',
+  platform: 'node',
+  target: 'node22',
+  bundle: true,
+  write: false,
+  banner: { js: '/*!\n' + allLicenses.join('\n') + '\n*/' },
+  charset: 'utf8',
+  minify: true,
+  metafile: true,
+})
+const command = outputFiles[0].text
+if (!allLicenses.every((t) => command.includes(t))) throw Error('Missing runtime credits')
+if (Object.values(metafile.outputs).some((o) => o.imports.some((i) => !i.path.startsWith('node:'))))
+  throw Error('Unexpected external module')
+await writeFile('world-engine.mjs', command)
+console.log('Offline world-engine.mjs built, ' + Math.round(Buffer.byteLength(command) / 1024) + ' KiB')

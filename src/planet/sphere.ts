@@ -1,3 +1,4 @@
+import * as portable from './math.ts'
 import Delaunator from 'delaunator'
 import { prng, type Mesh } from '../engine/mesh.ts'
 import {
@@ -101,7 +102,10 @@ function connect(xyz: Float64Array) {
 export function angleArea(p: Vec, a: Vec, b: Vec) {
   return (
     2 *
-    Math.atan2(Math.abs(dot(p, cross(minus(a, p), minus(b, p)))), 1 + dot(p, a) + dot(a, b) + dot(b, p))
+    portable.atan2(
+      Math.abs(dot(p, cross(minus(a, p), minus(b, p)))),
+      1 + dot(p, a) + dot(a, b) + dot(b, p),
+    )
   )
 }
 
@@ -149,7 +153,7 @@ export function makeSphere(seed: number, n = 24576, radius = EARTH, passes = 2):
             b = vec(centers, left[e])
           const normal = cross(a, b),
             l = norm(normal),
-            k = l > 0 ? Math.atan2(l, dot(a, b)) / l : 1
+            k = l > 0 ? portable.atan2(l, dot(a, b)) / l : 1
           for (let j = 0; j < 3; j++) sum[j] += normal[j] * k
         }
         next.set(unit(sum), 3 * i)
@@ -165,8 +169,8 @@ export function makeSphere(seed: number, n = 24576, radius = EARTH, passes = 2):
     for (let i = 0; i < n; i++) {
       const v = vec(xyz, i)
       const { east, north } = basis(place(v))
-      xy[i * 2] = radius * (Math.PI + Math.atan2(v[1], v[0]))
-      xy[i * 2 + 1] = radius * Math.acos(Math.min(1, Math.max(-1, v[2])))
+      xy[i * 2] = radius * (Math.PI + portable.atan2(v[1], v[0]))
+      xy[i * 2 + 1] = radius * portable.acos(Math.min(1, Math.max(-1, v[2])))
       for (let e = offsets[i]; e < offsets[i + 1]; e++) {
         const a = vec(centers, across[opposite[e]]),
           b = vec(centers, left[e])

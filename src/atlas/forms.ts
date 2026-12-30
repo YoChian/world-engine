@@ -92,6 +92,7 @@ const formats: Record<Format, [string, string, string]> = {
   recipe: ['file', '世界配方 · JSON', '记录参数、路径、演化时间与最后选点，可重新导入'],
   map: ['map', '整幅地图 · PNG', '平面投影，包含所选图层和叠加线，无界面标记'],
   screenshot: ['image', '当前视角 · PNG', '保留相机方向、缩放与背景，隐藏选点框和界面'],
+  texture: ['layers', '地表贴图 · PNG', '整幅底图，保留所选地形阴影，不叠加河流线或河道水面'],
   tiff: ['layers', '浮点高程 · GeoTIFF', '32 位，含坐标系和以米计的真实模型高程'],
   png16: ['peak', '灰度高度图 · PNG', '16 位，米制范围写入文件名和描述块'],
   rivers: ['river', '河流线网 · GeoJSON', '有向河段、分流量、河序与河宽估值'],

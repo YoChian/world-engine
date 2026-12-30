@@ -1,3 +1,4 @@
+import * as portable from '../planet/math.ts'
 import { YEAR } from '../engine/fields.ts'
 import type { Patch } from './patch.ts'
 import type { Anchor, Reach } from './transfer.ts'
@@ -11,12 +12,12 @@ export function riverSite(p: Domain) {
     id = -1
   for (let i = 0; i < m.n; i++) {
     if (m.boundary[i] || f.receiver[i] < 0 || s.z[i] <= 0 || f.lakeFraction[i] > 0.5) continue
-    let score = Math.log1p(f.discharge[i] / f.activation)
+    let score = portable.log1p(f.discharge[i] / f.activation)
     if (p.projection) {
       const x = m.xy[2 * i] / m.width,
         y = m.xy[2 * i + 1] / m.height
       const edge = Math.min(x, 1 - x, y, 1 - y)
-      score *= Math.min(1, edge / 0.19) * Math.max(0.1, 1 - 1.3 * Math.hypot(x - 0.5, y - 0.5))
+      score *= Math.min(1, edge / 0.19) * Math.max(0.1, 1 - 1.3 * portable.hypot(x - 0.5, y - 0.5))
     }
     if (score > best) {
       best = score
@@ -40,7 +41,7 @@ export function bankSite(p: Domain) {
       y = m.xy[2 * i + 1] / m.height
     const edge = Math.min(x, y, 1 - x, 1 - y)
     const score =
-      Math.sqrt(flux[i]) * Math.min(1, edge / 0.13) * (1 - 0.82 * Math.hypot(x - 0.5, y - 0.5))
+      Math.sqrt(flux[i]) * Math.min(1, edge / 0.13) * (1 - 0.82 * portable.hypot(x - 0.5, y - 0.5))
     if (score <= best) continue
     for (let a = m.offsets[i]; a < m.offsets[i + 1]; a++) {
       const j = m.neighbors[a]

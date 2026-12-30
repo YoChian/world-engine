@@ -1,3 +1,4 @@
+import * as portable from './math.ts'
 import type { State } from '../engine/fields.ts'
 import { type Vec, basis, clamp, place, plus, scale, smooth, unit, vec } from './geo.ts'
 import { type Sphere, locate, blend } from './sphere.ts'
@@ -40,13 +41,17 @@ export type Climate = ReturnType<typeof climateState>
 export function runoff(rain: number, demand: number, omega = 2.45) {
   if (rain <= 0) return 0
   if (demand <= 0) return rain
-  return clamp(Math.pow(rain ** omega + demand ** omega, 1 / omega) - demand, 0, rain)
+  return clamp(
+    portable.pow(portable.pow(rain, omega) + portable.pow(demand, omega), 1 / omega) - demand,
+    0,
+    rain,
+  )
 }
 
 export function diagnose(s: State, w: Climate, i: number, marine: boolean) {
   const temp = w.temp[i],
     rain = s.rainfall[i]
-  const demand = (w.pet[i] = clamp(825 * Math.exp(0.047 * (temp - 12)), 58, 2650))
+  const demand = (w.pet[i] = clamp(825 * portable.exp(0.047 * (temp - 12)), 58, 2650))
   const out = marine ? 0 : runoff(rain, demand)
   s.runoff[i] = out / 1000
   w.evap[i] = marine ? demand : rain - out
@@ -69,11 +74,11 @@ export function diagnose(s: State, w: Climate, i: number, marine: boolean) {
 export function circulation(lat: number, season: number, distortion = 0) {
   const l = lat - season * 6.5 - distortion * 12
   const a = Math.abs(l),
-    itcz = Math.exp(-((a / 12) ** 2)),
-    front = Math.exp(-(((a - 51) / 14.5) ** 2))
+    itcz = portable.exp(-((a / 12) ** 2)),
+    front = portable.exp(-(((a - 51) / 14.5) ** 2))
   const westerly = smooth(23, 39, a) * (1 - smooth(54, 70, a))
   const e = -3.95 + 9.4 * westerly + 1.35 * distortion
-  const north = Math.tanh(l / 8) * (-1.77 + 3.73 * westerly) + 1.2 * distortion
+  const north = portable.tanh(l / 8) * (-1.77 + 3.73 * westerly) + 1.2 * distortion
   // Base fraction of the atmospheric column condensed in a 1.35 day step.
   const wet = 0.035 + itcz * 0.211 + front * 0.242 + 0.058 * smooth(61, 77, a)
   return { e, north, wet }
@@ -213,11 +218,11 @@ export class Atmosphere {
         const height = Math.max(s.z[i], 0)
         const t = mean[i] + amplitude[i] * (sea[i] ? 0.38 : 1) - lapse * height
         w.temp[i] += 0.5 * t
-        const capacityHere = (capacity[i] = 38 * Math.exp(0.055 * (t - 27)))
+        const capacityHere = (capacity[i] = 38 * portable.exp(0.055 * (t - 27)))
         let prev = 0
         for (let j = 6 * i; j < 6 * i + 6; j++) prev += weights[j] * Math.max(0, s.z[ids[j]])
         // Orographic condensation removes water on ascent. Descent does not restore it.
-        remain[i] = (1 - wet[i]) * Math.exp(-Math.max(height - prev, 0) / 2110)
+        remain[i] = (1 - wet[i]) * portable.exp(-Math.max(height - prev, 0) / 2110)
         const refill = sea[i] ? 0.43 : 0.022
         recharge[i] = 1 - refill
         source[i] = capacityHere * refill * (sea[i] ? 0.88 : 0.45)

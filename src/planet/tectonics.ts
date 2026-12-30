@@ -1,3 +1,4 @@
+import * as portable from './math.ts'
 import { type State, surface } from '../engine/fields.ts'
 import { rotate, vec, clamp } from './geo.ts'
 import { type Crust, PlateAtlas, crustState, turn } from './plates.ts'
@@ -53,7 +54,7 @@ export class Tectonics {
     const { crust, forces } = this
     for (let i = 0; i < this.m.n; i++) {
       s.lithology[i] = crust.rock[i]
-      s.resistance[i] = Math.exp(0.9 * crust.rock[i])
+      s.resistance[i] = portable.exp(0.9 * crust.rock[i])
       s.forcing[i] = forces.uplift[i] / 1000
     }
     surface(s)
@@ -125,7 +126,7 @@ export class Tectonics {
       // The relief approaches its equilibrium limit as convergence shortens the crust.
       const rate = f.uplift[i]
       const target = rate >= 0 ? f.limit[i] : -1350
-      const root = target + (oldRoot - target) * Math.exp(-Math.abs(rate / target) * dtMyr)
+      const root = target + (oldRoot - target) * portable.exp(-Math.abs(rate / target) * dtMyr)
       const prior = total > 0.01 ? combine(s.bed) : g.base[i]
       t.root[i] = root
       t.eroded[i] = cut

@@ -1,3 +1,4 @@
+import * as portable from '../planet/math.ts'
 import { type Domain } from '../nesting/window.ts'
 import type { Planet } from '../planet/world.ts'
 import { smooth } from '../planet/geo.ts'
@@ -159,7 +160,10 @@ export function palette(p: Domain, layer: Layer): Legend {
     case 'erosion':
     case 'sediment': {
       const [, max] = range(layer === 'erosion' ? s.eroded : s.sediment)
-      const top = Math.max(0.001, 10 ** (Math.ceil(Math.log10(max || 0.001) * 2) / 2))
+      const top = Math.max(
+        0.001,
+        portable.pow(10, Math.ceil((portable.log(max || 0.001) / Math.LN10) * 2) / 2),
+      )
       return ramp(
         layer,
         'm',
@@ -310,7 +314,7 @@ export function paint(p: Domain, l: Layer, legend = palette(p, l)) {
 
 const linear = Uint8Array.from({ length: 256 }, (_, i) => {
   const v = i / 255
-  return Math.round(255 * (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+  return Math.round(255 * (v <= 0.04045 ? v / 12.92 : portable.pow((v + 0.055) / 1.055, 2.4)))
 })
 export function vertexColors(p: Domain, l: Layer) {
   const field = fieldFor(p, l),

@@ -1,3 +1,4 @@
+import * as portable from '../planet/math.ts'
 import { erode, scratch } from '../engine/erosion.ts'
 import { YEAR } from '../engine/fields.ts'
 import { clamp, dot, vec } from '../planet/geo.ts'
@@ -45,6 +46,7 @@ export function sedimentRates(parent: Domain) {
   const t = { ...s, bed: s.bed.slice(), eroded: s.eroded.slice(), sediment: s.sediment.slice() }
   const work = scratch(mesh.n)
   erode(mesh, t, params, flow, dt, work, {
+    exp: portable.exp,
     source: sedimentInput,
     shelf: true,
     locked,
@@ -207,7 +209,7 @@ export function sketch(reaches: Reach[], width: number, height: number, spacing:
     const { a, b } = r
     const dx = b.x - a.x,
       dy = b.y - a.y,
-      len = Math.hypot(dx, dy)
+      len = portable.hypot(dx, dy)
     // The segment may be too short to represent, but the marine outlet is
     // topological. Transfer it to the shared upstream anchor in that case.
     if (r.marine && len < 0.016 * spacing) {
@@ -222,7 +224,7 @@ export function sketch(reaches: Reach[], width: number, height: number, spacing:
     }
     const count = Math.max(3, Math.ceil(len / (spacing * 0.35)))
     const samples = (r.bends = new Float64Array(count + 1))
-    const phase = Math.sin((r.edge + 1) * 0.3824 + seed * 0.0073) * 6
+    const phase = portable.phaseSin((r.edge + 1) * 0.3824 + seed * 0.0073) * 6
     const size =
       Math.min(len * 0.104, width * 0.025) / Math.sqrt(1 + Math.max(0, (a.z - b.z) / len) * 155)
     for (let i = 0; i <= count; i++) {
@@ -230,10 +232,10 @@ export function sketch(reaches: Reach[], width: number, height: number, spacing:
         x = a.x + t * dx,
         y = a.y + t * dy
       const bend =
-        Math.sin(t * 8 + phase) * 0.72 +
-        0.48 * Math.sin(t * 17 - 1.7 * phase) +
-        0.23 * Math.sin(31 * t + phase)
-      const envelope = Math.sin(Math.PI * t)
+        portable.sin(t * 8 + phase) * 0.72 +
+        0.48 * portable.sin(t * 17 - 1.7 * phase) +
+        0.23 * portable.sin(31 * t + phase)
+      const envelope = portable.sin(Math.PI * t)
       const margin = Math.max(0, Math.min(x, y, width - x, height - y))
       const offset = (samples[i] = clamp(bend * size * envelope, -0.74 * margin, 0.74 * margin))
       guides.push(x - (offset * dy) / len, y + (offset * dx) / len)

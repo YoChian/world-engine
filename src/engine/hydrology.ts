@@ -5,6 +5,8 @@ import type { Routing, State } from './fields.ts'
 import { planChannels, partition, channelThreshold, channelDepth } from './channels.ts'
 
 export interface RoutingOptions {
+  /** The atlas shares one numerical implementation with the CLI. */
+  pow?: typeof Math.pow
   /** Resolve flats with virtual drainage gradients instead of flood insertion order. */
   gradedFlats?: boolean
   /** Downhill trunk and inherited component of discharge on that trunk. */
@@ -67,6 +69,7 @@ export function route(
   f.activation = options.activation ?? channelThreshold
   f.depth = options.depth ?? channelDepth
   const incoming = options.inflow
+  const pow = options.pow ?? Math.pow
   if (!(f.activation > 0 && f.depth > 0) || (incoming && incoming.length !== n))
     throw Error('无效的汇流边界条件')
   if (f.weights.length !== neighbors.length) f.weights = new Float64Array(neighbors.length)
@@ -164,7 +167,7 @@ export function route(
       for (let k = offsets[i]; k < offsets[i + 1]; k++) {
         const drop = level[i] - level[neighbors[k]]
         if (drop <= 0) continue
-        const raw = drop ** exponent / lengths[k]
+        const raw = pow(drop, exponent) / lengths[k]
         weights[k] = raw
         sum += raw
         if (raw > weights[edge] || (raw === weights[edge] && neighbors[k] < neighbors[edge])) edge = k

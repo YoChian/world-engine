@@ -1,3 +1,4 @@
+import * as portable from '../planet/math.ts'
 import { type Mesh } from '../engine/mesh.ts'
 import { type State, surface } from '../engine/fields.ts'
 import { clamp, smooth } from '../planet/geo.ts'
@@ -35,7 +36,7 @@ function pathfinder(
       goal = b.site,
       dx = b.x - a.x,
       dy = b.y - a.y,
-      len = Math.hypot(dx, dy)
+      len = portable.hypot(dx, dy)
     if (start === goal || !len) return []
     token++
     queue.clear()
@@ -57,7 +58,7 @@ function pathfinder(
           y = xy[2 * j + 1]
         const t = clamp(((x - a.x) * dx + (y - a.y) * dy) / (len * len))
         const bend = atBend(line, t) * (constrained ? 0.16 : 1)
-        const crossTrack = Math.hypot(
+        const crossTrack = portable.hypot(
           x - a.x - t * dx + (bend * dy) / len,
           y - a.y - t * dy - (bend * dx) / len,
         )
@@ -80,7 +81,7 @@ function pathfinder(
         visits[j] = token
         dist[j] = next
         previous[j] = i
-        queue.push(j, next + Math.hypot(xy[2 * goal] - x, xy[2 * goal + 1] - y))
+        queue.push(j, next + portable.hypot(xy[2 * goal] - x, xy[2 * goal + 1] - y))
       }
     }
     return []
@@ -258,7 +259,7 @@ export function valleys(
       const i = path[k - 1],
         j = path[k]
       distance[k] =
-        distance[k - 1] + Math.hypot(m.xy[2 * j] - m.xy[2 * i], m.xy[2 * j + 1] - m.xy[2 * i + 1])
+        distance[k - 1] + portable.hypot(m.xy[2 * j] - m.xy[2 * i], m.xy[2 * j + 1] - m.xy[2 * i + 1])
     }
     const length = distance[path.length - 1]
     for (let k = 0; k < path.length; k++) {

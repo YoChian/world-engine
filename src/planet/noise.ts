@@ -1,3 +1,4 @@
+import * as portable from './math.ts'
 import { prng } from '../engine/mesh.ts'
 import { type Vec, randomUnit, rotation, TAU } from './geo.ts'
 
@@ -53,7 +54,7 @@ export function noise(seed: number): Noise {
  * keep all levels of detail in phase, even at a pole or longitude wrap. */
 export function bands(seed: number, n: number, gain = 0.52, lacunarity = 2.07) {
   const sources = Array.from({ length: n }, (_, i) => noise(seed + Math.imul(0x119de1f3, i)))
-  const total = sources.reduce((s, _, i) => s + gain ** i, 0)
+  const total = sources.reduce((s, _, i) => s + portable.pow(gain, i), 0)
   return (v: Vec, frequency: number) => {
     let result = 0,
       weight = 1

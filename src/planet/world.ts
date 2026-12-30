@@ -1,3 +1,4 @@
+import * as portable from './math.ts'
 import { defaults, initialState, surface, type Params, type State, YEAR } from '../engine/fields.ts'
 import { type Mesh } from '../engine/mesh.ts'
 import { flowState, route, type Flow, type RoutingOptions } from '../engine/hydrology.ts'
@@ -29,6 +30,7 @@ export type Balance = ReturnType<typeof balance>
 export function routingScale(spacing: number, gradedFlats = true): RoutingOptions {
   return {
     gradedFlats,
+    pow: portable.pow,
     activation: Math.max(0.00008 * YEAR, 0.118 * spacing * spacing),
     depth: Math.min(25, Math.max(0.32, Math.sqrt(spacing / 660))),
   }
@@ -180,7 +182,7 @@ export class Planet implements Landscape {
     const { mesh: m, state: s, params, dt, work, flow: f, balance: b } = this
     for (let k = 0; k < steps; k++) {
       rememberChannels(m, s, f)
-      erode(m, s, params, f, dt, work, { shelf: true })
+      erode(m, s, params, f, dt, work, { shelf: true, exp: portable.exp })
       b.fluvial += work.rock
       b.marine += work.marine
       surface(s)

@@ -9,6 +9,7 @@
     "check": "tsc --noEmit",
     "verify": "npm run check && npm test && npm run build",
     "browser": "node scripts/browser.mjs",
+    "generate": "node --experimental-strip-types scripts/generate.ts",
     "verify:all": "npm run verify && npm run validate:alsea",
     "experiment": "node --experimental-strip-types scripts/experiment.ts",
     "scale": "node --experimental-strip-types scripts/scale.ts",
@@ -17,6 +18,7 @@
     "planet": "node --experimental-strip-types scripts/planet.ts",
     "nesting": "node --experimental-strip-types scripts/nesting.ts",
     "coast": "node --experimental-strip-types scripts/coast.ts",
+    "orientation": "node --experimental-strip-types scripts/orientation.ts",
     "compare": "node --experimental-strip-types scripts/compare.ts",
     "stability": "node --experimental-strip-types scripts/stability.ts",
     "validate:alsea": "node --experimental-strip-types scripts/validate.ts && npm run build:alsea",
@@ -27,6 +29,7 @@
     "node": ">=22.18.0"
   },
   "dependencies": {
+    "@pocketrts/determinism": "0.3.0",
     "delaunator": "5.0.1"
   },
   "devDependencies": {

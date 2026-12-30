@@ -1,3 +1,4 @@
+import * as portable from '../planet/math.ts'
 import { makeMesh, relaxMesh } from '../engine/mesh.ts'
 import { refineNear } from '../engine/refine.ts'
 import { type Anchor, type Reach, sketch } from './transfer.ts'
@@ -74,7 +75,7 @@ export function patchMesh(
     if (r.trunk) {
       const dx = r.b.x - r.a.x,
         dy = r.b.y - r.a.y
-      const t = Math.min(0.3, (0.48 * spacing) / Math.hypot(dx, dy))
+      const t = Math.min(0.3, (0.48 * spacing) / portable.hypot(dx, dy))
       for (const u of [t, 1 - t]) {
         const x = r.a.x + u * dx,
           y = r.a.y + u * dy
@@ -86,7 +87,7 @@ export function patchMesh(
   for (const r of corridors) {
     const dx = r.b.x - r.a.x,
       dy = r.b.y - r.a.y,
-      len = Math.hypot(dx, dy)
+      len = portable.hypot(dx, dy)
     const count = Math.max(2, Math.ceil(len / (0.25 * spacing)))
     for (let i = 1; i < count; i++)
       for (const lane of [-1, 0, 1]) {
@@ -107,7 +108,7 @@ export function patchMesh(
       y = interior.xy[2 * i + 1]
     if (Math.min(x, y, width - x, height - y) > 0.34 * spacing) mark(x, y, 0.2)
   }
-  const m = relaxMesh(Float64Array.from(xy), width, height, 0)
+  const m = relaxMesh(Float64Array.from(xy), width, height, 0, portable.hypot)
   const rim = new Uint8Array(m.n)
   rim.fill(1, 0, perimeter)
   m.boundary.set(rim)

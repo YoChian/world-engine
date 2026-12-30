@@ -1,3 +1,4 @@
+import * as portable from '../planet/math.ts'
 import { YEAR } from '../engine/fields.ts'
 import type { Mesh } from '../engine/mesh.ts'
 import { clamp, smooth } from '../planet/geo.ts'
@@ -11,10 +12,10 @@ export const widthExponent = 0.506641077920582
 export const supported = (q: number) => q >= 0.00043 && q <= 20402.14615
 export function section(q: number) {
   if (!(q > 0)) return { width: 0, depth: 0 }
-  return { width: widthScale * q ** widthExponent, depth: 0.39 * q ** 0.36 }
+  return { width: widthScale * portable.pow(q, widthExponent), depth: 0.39 * portable.pow(q, 0.36) }
 }
 /** Unit area in the transverse mean. At the water edge r = ±1. */
-export const profile = (r: number) => 1.25 * Math.max(0, 1 - r ** 4)
+export const profile = (r: number) => 1.25 * Math.max(0, 1 - r * r * (r * r))
 export interface ChannelLine {
   x: number
   y: number
@@ -40,7 +41,7 @@ function segments(p: Domain) {
   const lines: ChannelLine[] = []
   // Also retain the corridors needed by a finer tile whose river centre is
   // just outside its bounds. This limit does not depend on the display gate.
-  const minimum = YEAR * ((0.038 * p.spacing) / widthScale) ** (1 / widthExponent)
+  const minimum = YEAR * portable.pow((0.038 * p.spacing) / widthScale, 1 / widthExponent)
   for (let i = 0; i < m.n; i++) {
     if (f.discharge[i] < minimum || f.receiver[i] < 0) continue
     for (let e = m.offsets[i]; e < m.offsets[i + 1]; e++) {

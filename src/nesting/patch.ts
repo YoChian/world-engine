@@ -1,3 +1,4 @@
+import * as portable from '../planet/math.ts'
 import { initialState, surface, type Params, type State } from '../engine/fields.ts'
 import type { Mesh } from '../engine/mesh.ts'
 import { erode, scratch } from '../engine/erosion.ts'
@@ -138,6 +139,7 @@ export class Patch implements Domain {
     for (let k = 0; k < steps; k++) {
       rememberChannels(m, s, f)
       erode(m, s, this.params, f, dt, work, {
+        exp: portable.exp,
         source: this.sedimentInput,
         shelf: true,
         locked: this.locked,

@@ -4,12 +4,8 @@ import { frame } from './frame.ts'
 import { traceAt, traceMask } from './tracing.ts'
 import { Grid } from '../cartography/grid.ts'
 import { Texture } from '../cartography/texture.ts'
-import { layers, vertexColors } from '../cartography/colors.ts'
-import { riverCollection } from '../cartography/rivers.ts'
-import { gates } from '../nesting/transfer.ts'
-import { records } from '../export/records.ts'
-import { terrainGLB } from '../export/mesh.ts'
-import { pngHeight, geotiff } from '../export/elevation.ts'
+import { layers } from '../cartography/colors.ts'
+import { Files } from '../export/files.ts'
 
 const sim = new Atlas()
 let cache: Texture | undefined
@@ -45,32 +41,19 @@ async function run(job: Job) {
   }
   const { width, format } = job
   if (![1024, 2048, 3072, 4096].includes(width)) throw Error('导出尺寸无效')
-  const file = (contents: Uint8Array | string, type: string, suffix: string) => {
-    const part = typeof contents === 'string' ? contents : (contents as Uint8Array<ArrayBuffer>)
-    send({ id, kind: 'file', suffix, file: new Blob([part], { type }) })
-  }
-  if (format === 'glb')
-    return file(terrainGLB(p, vertexColors(p, layer)), 'model/gltf-binary', '-terrain.glb')
-  if (format === 'fields') return file(records(p, r), 'application/json', '-mesh.json')
-  if (format === 'rivers')
-    return file(
-      JSON.stringify(riverCollection(p, gates[p.level] * density)),
-      'application/geo+json',
-      '-rivers.geojson',
-    )
-  const t = cache?.grid.width === width ? cache : new Texture(new Grid(p.mesh, width))
-  if (format === 'map')
+  const files = new Files(p, r, { width, layer, density, relief }, cache)
+  if (format === 'map') {
+    const t = files.texture
     return send({
       id,
       kind: 'image',
       map: t.draw(p, layer, relief),
       mask: job.gauge === undefined ? undefined : traceMask(p, t.grid, job.gauge),
     })
-  const elevation = { values: t.sample(p), width, height: t.grid.height, window: p.projection?.spec }
-  if (format === 'tiff') return file(geotiff(elevation), 'image/tiff', '-elevation.tif')
-  if (format !== 'png16') throw Error('不支持的文件格式')
-  const { min, max, data } = await pngHeight(elevation)
-  file(data, 'image/png', '-h16_' + min.toFixed(3) + '_' + max.toFixed(3) + 'm.png')
+  }
+  const { contents, type, suffix } = await files.encode(format)
+  const part = typeof contents === 'string' ? contents : (contents as Uint8Array<ArrayBuffer>)
+  send({ id, kind: 'file', suffix, file: new Blob([part], { type }) })
 }
 self.onmessage = ({ data }: MessageEvent<Job>) => {
   run(data).catch((e) =>

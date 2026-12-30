@@ -1,3 +1,4 @@
+import * as portable from './math.ts'
 import { prng } from '../engine/mesh.ts'
 import {
   type Vec,
@@ -67,7 +68,7 @@ export function relative(a: Plate, b: Plate, position: Vec, towardB: Vec) {
 
 /** Depth in metres, using a square-root cooling regime with an asymptote for old crust. */
 export function oceanDepth(age: number) {
-  return age < 70 ? 2500 + 350 * Math.sqrt(Math.max(0, age)) : 6400 - 970 * Math.exp(-(age - 70) / 62)
+  return age < 70 ? 2500 + 350 * Math.sqrt(Math.max(0, age)) : 6400 - 970 * portable.exp(-(age - 70) / 62)
 }
 export function materialGrid(m: Sphere, c: WorldConfig, ps: Plate[]) {
   const { n, xyz, radius } = m
@@ -105,7 +106,7 @@ export function materialGrid(m: Sphere, c: WorldConfig, ps: Plate[]) {
       owner = -1,
       runner = -1
     for (const p of ps) {
-      const d = Math.acos(clamp(dot(p.origin, w), -1, 1)) - p.bias
+      const d = portable.acos(clamp(dot(p.origin, w), -1, 1)) - p.bias
       dist[p.id] = d
       if (d < first) {
         second = first
@@ -200,7 +201,7 @@ export class PlateAtlas {
         if (this.input.support[p.id][i] >= -1300) {
           this.bounds[p.id] = Math.min(this.bounds[p.id], dot(p.origin, vec(m.xyz, i)))
         }
-      this.bounds[p.id] = Math.cos(Math.min(Math.PI, Math.acos(this.bounds[p.id]) + 0.11))
+      this.bounds[p.id] = portable.cos(Math.min(Math.PI, portable.acos(this.bounds[p.id]) + 0.11))
     }
   }
   evaluate(myr: number, g: Crust) {
