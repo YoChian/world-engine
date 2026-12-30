@@ -6,7 +6,12 @@ import { globeHeight } from '../planet/interpolation.ts'
 
 /** Locate a point in the actual mesh. Continuous values are interpolated,
  * channel and plate attributes always refer to one named site. */
-export function locateFrame(frame: Frame, camera: Camera, site: Place): Blend | null {
+export function locateFrame(
+  frame: Frame,
+  camera: Camera,
+  site: Place,
+): (Blend & { nearest?: number }) | null {
+  if (!(Math.abs(site.lon) <= 180 && Math.abs(site.lat) <= 90)) return null
   const t = frame.triangles
   if (frame.xyz) {
     const p = direction(site),
@@ -34,7 +39,7 @@ export function locateFrame(frame: Frame, camera: Camera, site: Place): Blend | 
           c = dot(p, cross(u, v))
         if (Math.min(a, b, c) < -1e-12) continue
         const sum = a + b + c
-        if (sum > 1e-12) return { i, j, k, a: a / sum, b: b / sum, c: c / sum }
+        if (sum > 1e-12) return { i, j, k, a: a / sum, b: b / sum, c: c / sum, nearest: near }
       }
     return null
   }
@@ -66,6 +71,7 @@ export function readSite(f: Frame, c: Camera, site: Place) {
   const w = locateFrame(f, c, site)
   if (!w) return null
   const i = dominant(w),
+    cell = w.nearest ?? i,
     s = f.fields,
     t = f.tectonics
   const z = f.xyz ? globeHeight(w, s.z) : mix(w, s.z)
@@ -111,9 +117,9 @@ export function readSite(f: Frame, c: Camera, site: Place) {
     sediment: mix(w, s.sediment),
     uplift: mix(w, s.uplift),
     wind: Math.hypot(f.wind[2 * i], f.wind[2 * i + 1]),
-    plate: t ? t.plate[i] + 1 : null,
+    plate: t ? t.plate[cell] + 1 : null,
     age: t && mix(w, t.continental) < 0.5 ? mix(w, t.age) : null,
-    speed: t ? Math.hypot(t.motion[2 * i], t.motion[2 * i + 1]) : null,
+    speed: t ? Math.hypot(t.motion[2 * cell], t.motion[2 * cell + 1]) : null,
   }
 }
 export type Sample = NonNullable<ReturnType<typeof readSite>>

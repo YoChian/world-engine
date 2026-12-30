@@ -2,6 +2,7 @@ import { type Frame } from './frame.ts'
 import {
   type Place,
   type Projection,
+  RAD,
   basis,
   clamp,
   direction,
@@ -107,10 +108,24 @@ export class Camera {
     const next = this.scene()
     if (!around) return
     if (this.mode === 'globe') {
-      const after = this.pick(around)
-      if (anchor && after) {
-        this.center.lon = wrap(this.center.lon + wrap(anchor.lon - after.lon))
-        this.center.lat = clamp(this.center.lat + anchor.lat - after.lat, -90, 90)
+      // Express the anchor in the new orthographic camera basis. Solve for
+      // its latitude first, taking the solution closest to the old centre.
+      const x = (2 * (around.x - next.cx)) / next.size
+      const y = (2 * (next.cy - around.y)) / next.size
+      const z2 = 1 - x * x - y * y
+      if (anchor && z2 > 1e-12) {
+        const z = Math.sqrt(z2),
+          angle = Math.atan2(y, z)
+        const a = Math.asin(clamp(Math.sin(anchor.lat * RAD) / Math.hypot(y, z), -1, 1))
+        const first = (a - angle) / RAD
+        const second = wrap((Math.PI - a - angle) / RAD)
+        const valid =
+          Math.abs(second) <= 90 && Math.abs(second - this.center.lat) < Math.abs(first - this.center.lat)
+        this.center.lat = clamp(valid ? second : first, -90, 90)
+        const theta = this.center.lat * RAD
+        this.center.lon = wrap(
+          anchor.lon - Math.atan2(x, z * Math.cos(theta) - y * Math.sin(theta)) / RAD,
+        )
       }
     } else
       this.pan(
@@ -145,7 +160,7 @@ export class Camera {
     }
     if (!mesh) return null
     const hit = meshHit(mesh, x, y)
-    return hit ? this.at(hit.x, hit.y) : null
+    return hit ? this.at(clamp(hit.x), clamp(hit.y)) : null
   }
   screen(p: Place): Screen | null {
     const { cx, cy, size, aspect } = this.scene()
@@ -160,8 +175,8 @@ export class Camera {
   }
 }
 
-/** One vertex per simulated site. The optional surface only covers ocean
- * and lake vertices; terrain data and downloaded heights are unchanged. */
+/** One vertex per simulated site. Include optional ocean, river or lake
+ * water without changing the terrain or downloaded heights. */
 export function buildTile(f: Frame, water: boolean): Tile {
   const { positions: uv, fields: s } = f
   if (!f.extent) throw Error('三维地形需要一个局部窗口')

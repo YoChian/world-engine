@@ -89,7 +89,7 @@ export function editor(onGenerate: (config: WorldConfig) => void) {
 }
 export type Format = FileFormat | 'recipe' | 'screenshot'
 const formats: Record<Format, [string, string, string]> = {
-  recipe: ['file', '世界配方 · JSON', '记录种子、参数、层级路径与演化时间，可重新导入'],
+  recipe: ['file', '世界配方 · JSON', '记录参数、路径、演化时间与最后选点，可重新导入'],
   map: ['map', '整幅地图 · PNG', '平面投影，包含所选图层和叠加线，无界面标记'],
   screenshot: ['image', '当前视角 · PNG', '保留相机方向、缩放与背景，隐藏选点框和界面'],
   tiff: ['layers', '浮点高程 · GeoTIFF', '32 位，含坐标系和以米计的真实模型高程'],

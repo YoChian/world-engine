@@ -71,6 +71,7 @@ export class Texture {
       natural = layer === 'natural',
       categorical = layer === 'biome' || layer === 'plates'
     const cont = layer === 'age' ? (p as Planet).tectonics.crust.continental : null
+    const nearest = layer === 'plates' ? g.voronoi() : null
     if (natural && !this.grain) this.grain = pigment(w, h, p.config.seed, globe)
     const noise = this.grain
     const rgb = new Uint8ClampedArray(w * h * 4)
@@ -116,7 +117,7 @@ export class Texture {
           f.lakeFraction[i] * o + f.lakeFraction[j] * r + f.lakeFraction[l] * q > 0.5
         let val
         if (categorical) {
-          val = field[o >= r && o >= q ? i : r >= q ? j : l]
+          val = field[nearest ? nearest[k] : o >= r && o >= q ? i : r >= q ? j : l]
           if (layer === 'biome') {
             if (sea) val = 0
             else if (lake) val = 12
@@ -132,9 +133,17 @@ export class Texture {
           ex = x === w - 1 ? (globe ? 1 - w : 0) : 1
         const w2 = x >= d ? d : globe ? d - w : x,
           e2 = x + d < w ? d : globe ? d - w : w - x - 1
+        // An abyss across the shoreline must not light the land as a cliff.
+        // Keep the cross-coast derivative within its own height domain.
+        const coastal = globe && wet > 0 && wet < 1
+        const elevAt = (id: number) => (!coastal ? z[id] : sea ? Math.min(0, z[id]) : Math.max(0, z[id]))
+        const farE = elevAt(k + e2),
+          farW = elevAt(k - w2),
+          farS = elevAt(k + down),
+          farN = elevAt(k - up)
         const dx =
-          (((z[k + ex] - z[k - nx]) * 0.72 + (z[k + e2] - z[k - w2]) * (0.28 / d)) * 0.5) / (px * lat)
-        const dy = (((z[k + sy] - z[k - ny]) * 0.72 + (z[k + down] - z[k - up]) * (0.28 / d)) * 0.5) / px
+          (((elevAt(k + ex) - elevAt(k - nx)) * 0.72 + (farE - farW) * (0.28 / d)) * 0.5) / (px * lat)
+        const dy = (((elevAt(k + sy) - elevAt(k - ny)) * 0.72 + (farS - farN) * (0.28 / d)) * 0.5) / px
         const gain = power * (sea ? 0.52 : 1)
         const slope = gain * gain * (dx * dx + dy * dy),
           rough = slope / (slope + 0.055)
@@ -154,7 +163,7 @@ export class Texture {
         // Directional illumination from the north-west with a second, longer
         // baseline for ridge enhancement. Keep lakes calm and deposits readable.
         const diffuse = (0.71 + (0.54 * dx + 0.45 * dy) * gain) / Math.sqrt(1 + slope)
-        const curvature = ((4 * elev - z[k + e2] - z[k - w2] - z[k + down] - z[k - up]) * gain) / (px * d)
+        const curvature = ((4 * elev - farE - farW - farS - farN) * gain) / (px * d)
         const ridge = clamp(curvature * 0.24, -0.25, 0.24)
         const texture = sea ? 0.014 * grain : 0.044 * grain + (0.03 + 0.095 * rough) * small
         const strength = natural && lake ? 0.12 : sea ? 0.55 : 1
@@ -166,7 +175,7 @@ export class Texture {
           z[k + sy] < 0 !== elev < 0
         if (shoreline && wet > 0) {
           if (coast) color = tint(color, 0x112735, sea ? 0.49 : 0.19)
-          if (natural && sea) color = tint(color, 0xa5e5d8, 0.68)
+          if (natural && sea) color = tint(color, 0x90d4c3, globe ? 0.43 : 0.58)
         }
         const highlight = Math.max(light, 0)
         const shadow = Math.max(-light, 0)

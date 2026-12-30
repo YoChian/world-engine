@@ -45,6 +45,23 @@ test('Portable recipes whitelist all budgets, coordinates, descendants and versi
   assert.equal(currentStep(back(a, 0)), 12)
   assert.throws(() => back(s, -1))
 })
+test('The final selection stays distinct from the generation anchor, and is bounded', () => {
+  const a = enter(recipe(), { lon: 179.9, lat: 8 })
+  const focus = { lon: -179.9, lat: 8.1 }
+  assert.deepEqual(decode({ ...a, focus: { ...focus, extra: true } }).focus, focus)
+  assert.deepEqual(decode(a), a)
+  for (const pos of [
+    null,
+    false,
+    { lat: 0, lon: 0 },
+    { lat: '8', lon: 179.9 },
+    { lat: 91, lon: 179.9 },
+    { lat: 8, lon: Infinity },
+  ])
+    assert.throws(() => decode({ ...a, focus: pos }))
+  const b = enter({ ...a, focus }, { lon: 178, lat: 6 })
+  assert.deepEqual(decode(b).focus, { lon: 178, lat: 6 })
+})
 test('Checkpoints reproduce globe and child, and invalidate changed ancestors', () => {
   const atlas = new Atlas()
   const root = recipe({ ...worldDefaults, quality: 'quick' }, 6)

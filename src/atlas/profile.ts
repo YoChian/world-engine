@@ -194,7 +194,9 @@ export function openProfile(view: View, name: string) {
   }
   button('save-trace').onclick = () =>
     download(
-      new Blob([JSON.stringify(traceRecord(t, f.recipe))], { type: 'application/json' }),
+      new Blob([JSON.stringify(traceRecord(t, { ...f.recipe, focus: view.selected }))], {
+        type: 'application/json',
+      }),
       name + '-basin-' + t.gauge + '.json',
     )
   button('go-station').onclick = () => {

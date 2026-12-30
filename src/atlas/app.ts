@@ -43,6 +43,9 @@ let reset = false,
   target: Place | undefined
 let cinematic = false
 let tracing = false
+let overlayBackup: Pick<View['overlays'], 'rivers' | 'borders' | 'velocity' | 'wind'> | undefined
+let pendingStep: number | undefined,
+  scrubbing = false
 const mode = () => (frame().level ? MAX_LOCAL_STEP : LAST_STEP)
 const current = () => currentStep(frame().recipe)
 
@@ -58,7 +61,7 @@ function refresh() {
   if (ready && !busy && !tracing && view.probe?.marine) button('trace').disabled = true
   button('previous').disabled = locked || !current()
   button('next').disabled = locked || current() === mode()
-  slider.disabled = !ready || (!!busy && !playing)
+  slider.disabled = !ready || (!!busy && (busy.kind !== 'render' || reset))
   select('density').disabled = locked
   input('o-relief').disabled = locked
   button('play').disabled = !ready || (!!busy && !playing)
@@ -90,6 +93,10 @@ function complete() {
 function fail(e: unknown) {
   const msg = e instanceof Error ? e.message : String(e)
   playing = false
+  pendingStep = undefined
+  scrubbing = false
+  reset = false
+  target = undefined
   clearTimeout(timer)
   worker?.terminate()
   worker = undefined
@@ -141,9 +148,16 @@ function ready(f: Frame, job: Job) {
   const entered = reset
   if (entered) tracing = false
   cinematic = job.kind === 'render' && job.preview
-  if (f.level) {
-    view.overlays.borders = false
-    view.overlays.velocity = false
+  // Automatic plate styling lives only on the two global plate layers.
+  // Apply it on success so cancellation never alters the displayed map.
+  if (globalOnly(f.layer) && !overlayBackup) {
+    const { rivers, borders, velocity, wind } = view.overlays
+    overlayBackup = { rivers, borders, velocity, wind }
+    view.overlays.borders = true
+    view.overlays.rivers = false
+  } else if (!globalOnly(f.layer) && overlayBackup) {
+    Object.assign(view.overlays, overlayBackup)
+    overlayBackup = undefined
   }
   view.show(f, reset, target)
   target = undefined
@@ -151,7 +165,7 @@ function ready(f: Frame, job: Job) {
   trail(f, goBack)
   syncOptions(view)
   names(f)
-  timeScale(f)
+  if (!scrubbing && pendingStep === undefined) timeScale(f)
   legend(view)
   modes(view)
   hover(view)
@@ -163,6 +177,16 @@ function ready(f: Frame, job: Job) {
   continueRender()
 }
 function continueRender() {
+  if (scrubbing) return
+  if (pendingStep !== undefined) {
+    const step = pendingStep
+    pendingStep = undefined
+    if (step !== current() || cinematic) {
+      render(seek(frame().recipe, step))
+      return
+    }
+    timeScale(frame())
+  }
   if (playing) nextFrame()
   else if (cinematic) render(frame().recipe)
   else if (tracing && view.probe && frame().trace?.gauge !== view.probe.i) requestTrace()
@@ -277,9 +301,10 @@ function filename() {
 async function save(format: Format, width: number) {
   if (busy || !view.frame) return
   const f = frame()
+  const saved = decode({ ...f.recipe, focus: view.selected })
   if (format === 'recipe') {
     download(
-      new Blob([JSON.stringify(f.recipe, null, 2)], { type: 'application/json' }),
+      new Blob([JSON.stringify(saved, null, 2)], { type: 'application/json' }),
       filename() + '.world.json',
     )
     toast('世界配方已生成')
@@ -297,7 +322,7 @@ async function save(format: Format, width: number) {
     format,
     width,
     gauge: f.trace?.gauge,
-    recipe: f.recipe,
+    recipe: saved,
     layer: f.layer,
     density: f.density,
     relief: f.relief,
@@ -313,14 +338,6 @@ function changeLayer(l: Layer) {
   fold()
   const old = frame().layer
   if (l === old) return
-  if (l === 'plates' || l === 'age') {
-    view.overlays.borders = true
-    view.overlays.rivers = false
-  } else if (globalOnly(old)) {
-    view.overlays.borders = false
-    view.overlays.velocity = false
-    view.overlays.rivers = true
-  }
   render(frame().recipe, false, undefined, false, l)
 }
 makeLayers(view, changeLayer, () => {
@@ -432,7 +449,7 @@ input('file').onchange = async () => {
     if (file.size > 65000) throw Error('请选择导出的世界配方，原始网格文件无法作为配方导入')
     const r = decode(JSON.parse(await file.text()))
     fold()
-    render(r, true, undefined, false, 'natural')
+    render(r, true, r.focus ?? r.windows.at(-1), false, 'natural')
   } catch (e) {
     toast(e instanceof SyntaxError ? '文件不是有效的 JSON 配方' : (e as Error).message, 5700)
   }
@@ -493,13 +510,21 @@ button('play').onclick = () => {
 }
 slider.oninput = () => {
   if (!view.frame) return
+  scrubbing = true
+  pendingStep = undefined
   if (playing) halt(false)
   time(frame(), slider.valueAsNumber)
 }
-slider.onchange = () => {
-  if (!view.frame || busy) return
-  const step = slider.valueAsNumber
-  if (step !== current() || cinematic) render(seek(frame().recipe, step))
+function finishSeek() {
+  if (!scrubbing || !view.frame) return
+  scrubbing = false
+  pendingStep = slider.valueAsNumber
+  if (!busy) continueRender()
+}
+slider.onchange = slider.onpointercancel = slider.onblur = finishSeek
+slider.onpointerup = () => {
+  // A drag back to the original value need not dispatch change.
+  setTimeout(finishSeek, 0)
 }
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && playing) halt()

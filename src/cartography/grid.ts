@@ -1,6 +1,6 @@
 import type { Mesh } from '../engine/mesh.ts'
 import { type Vec, TAU } from '../planet/geo.ts'
-import { type Blend, type Sphere, blend, locate } from '../planet/sphere.ts'
+import { type Blend, type Sphere, blend, locate, closest } from '../planet/sphere.ts'
 import { globeHeight } from '../planet/interpolation.ts'
 
 /** Shared numerical sampling for map textures, scalar inspection and file exports.
@@ -13,6 +13,7 @@ export class Grid {
   face: Uint32Array
   u: Float32Array
   v: Float32Array
+  private cells?: Uint32Array
   constructor(m: Mesh, width: number) {
     this.globe = 'xyz' in m
     this.mesh = m
@@ -83,6 +84,29 @@ export class Grid {
       }
       if (face.includes(0xffffffff)) throw Error('局部地形没有覆盖整个输出范围')
     }
+  }
+  /** Nearest spherical Voronoi cell. Largest interpolation weight and
+   * Euclidean-nearest generator need not select the same plate at a margin. */
+  voronoi() {
+    if (!this.globe) throw Error('需要球面网格')
+    if (this.cells) return this.cells
+    const { width: w, height: h, mesh: m, face } = this
+    const ids = new Uint32Array(w * h),
+      p: Vec = [0, 0, 0]
+    const x = Float64Array.from({ length: w }, (_, i) => Math.cos(TAU * ((i + 0.5) / w - 0.5)))
+    const y = Float64Array.from({ length: w }, (_, i) => Math.sin(TAU * ((i + 0.5) / w - 0.5)))
+    for (let row = 0, k = 0; row < h; row++) {
+      const lat = Math.PI * (0.5 - (row + 0.5) / h),
+        r = Math.cos(lat)
+      p[2] = Math.sin(lat)
+      for (let col = 0; col < w; col++, k++) {
+        p[0] = x[col] * r
+        p[1] = y[col] * r
+        ids[k] = closest(m as Sphere, p, m.triangles[face[k]])
+      }
+    }
+    this.cells = ids
+    return ids
   }
   coordinates(k: number, w: Blend) {
     const t = this.mesh.triangles,

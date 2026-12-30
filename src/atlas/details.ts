@@ -225,7 +225,7 @@ export function legend(view: View) {
       key('汇入比例 · 越亮越高', '#f7b347') + key('上游主支', '#fff4b8') + key('下游主支', '#63fcff')
     return
   }
-  if (f.layer === 'plates' || (view.overlays.borders && !f.level)) {
+  if (view.overlays.borders && !f.level) {
     box.innerHTML = Object.values(margins)
       .map(([n, c]) => key(n, c))
       .join('')

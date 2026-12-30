@@ -19,15 +19,16 @@ export function marker(
   }
   const center = tile ? transform(location, probe.w) : c.screen(location)
   if (!center) return
+  let hidden = false
   if (geometry && 'inv' in center) {
     const hit = meshHit(geometry, center.x, center.y)
-    if (hit && hit.inv > Number(center.inv) + 0.0001) return
+    hidden = !!hit && hit.inv > Number(center.inv) + 0.0001
   }
   const { size } = c.scene()
   ctx.save()
   ctx.strokeStyle = 'rgba(6,20,30,.89)'
   ctx.lineWidth = 3
-  if (frame.level < MAX_LEVEL) {
+  if (frame.level < MAX_LEVEL && !hidden) {
     const { projection: p, spec: s } = plan({ projection: c.plane, level: frame.level }, location, EARTH)
     const steps = c.mode === 'terrain' ? 6 : 12
     let prev: Screen | null = null
@@ -53,6 +54,10 @@ export function marker(
     ctx.setLineDash([])
   }
   const { x, y } = center
+  if (hidden) {
+    ctx.setLineDash([3.5, 2.5])
+    ctx.globalAlpha = 0.76
+  }
   ctx.beginPath()
   ctx.arc(x, y, 7, 0, Math.PI * 2)
   ctx.lineWidth = 4.3
