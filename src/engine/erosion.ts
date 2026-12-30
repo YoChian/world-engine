@@ -14,6 +14,7 @@ export interface SedimentOptions {
   shelf?: boolean
   /** Preserve externally prescribed rim heights. */
   locked?: Uint8Array
+  grade?: { floor: Float64Array; ceiling: Float64Array }
 }
 
 /** Implicit stream power, slope exponent 1. Dissolved load and porosity are omitted.
@@ -71,11 +72,12 @@ export function erode(
       fall /= r
     }
     if (fall <= 0) continue
-    const loose = Math.min(sediment[i], (fall * r) / (1 + r))
+    const allowance = options.grade ? Math.max(0, z[i] - options.grade.floor[i]) : Infinity
+    const loose = Math.min(sediment[i], (fall * r) / (1 + r), allowance)
     // Spend only the remaining fraction of the timestep on exposed bedrock.
     const used = loose === 0 ? 0 : loose / Math.max(1e-12, (fall - loose) * r)
     const b = (r * Math.max(0, 1 - used)) / resistance[i]
-    const rock = loose < sediment[i] ? 0 : ((fall - loose) * b) / (1 + b)
+    const rock = loose < sediment[i] ? 0 : Math.min(allowance - loose, ((fall - loose) * b) / (1 + b))
     bed[i] -= rock
     eroded[i] += rock
     sediment[i] -= loose
@@ -124,7 +126,8 @@ export function erode(
       fraction = 1 - (1 - fraction) * Math.exp(-settling / Math.max(1, discharge[i]))
     }
     if (f.absorbed[i] > 0 && discharge[i] === 0) fraction = 1
-    const space = Math.max(0, level[i] - z[i]) + Math.min(20, dt * 0.004)
+    const capacity = options.grade ? Math.max(0, options.grade.ceiling[i] - cutSurface[i]) : Infinity
+    const space = Math.min(capacity, Math.max(0, level[i] - z[i]) + Math.min(20, dt * 0.004))
     const trapped = options.locked?.[i] ? 0 : Math.min(load[i] * fraction, space * m.area[i])
     sediment[i] += trapped / m.area[i]
     const outbound = load[i] - trapped

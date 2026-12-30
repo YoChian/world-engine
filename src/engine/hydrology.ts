@@ -4,10 +4,15 @@ import type { Routing, State } from './fields.ts'
 import { planChannels, partition, channelThreshold, channelDepth } from './channels.ts'
 
 export interface RoutingOptions {
+  /** Downhill trunk and inherited component of discharge on that trunk. */
+  guide?: { to: Int32Array; carried: Float64Array }
   /** Exogenous supply at each receiving node, m³/yr. */
   inflow?: Float64Array
   /** Additional evaporation demand of open water over actual land ET, m/yr. */
   lakeDeficit?: Float64Array
+  /** Prescribed water levels in inherited lakes, including throughflow paths. */
+  stage?: Float64Array
+  terminal?: Uint8Array
   activation?: number
   depth?: number
 }
@@ -29,7 +34,9 @@ export function flowState(n: number, edges = 0) {
     lakeFraction: new Float64Array(n),
     lakeDepth: new Float64Array(n),
     absorbed: new Float64Array(n),
+    guided: new Float64Array(n),
     lakeLoss: 0,
+    terminalLoss: 0,
     heap: new Int32Array(n),
     visited: new Uint8Array(n),
     input: 0,
@@ -65,6 +72,7 @@ export function route(
   f.primaryEdge.fill(-1)
   f.channelEdge.fill(-1)
   f.avulsed.fill(0)
+  f.guided.fill(0)
   const { heap, receiver, length, order, level, discharge, ocean, visited } = f
   let size = 0
   const push = (i: number) => {
@@ -97,7 +105,7 @@ export function route(
   for (let i = 0; i < n; i++)
     if (boundary[i]) {
       visited[i] = 1
-      level[i] = Math.max(0, z[i])
+      level[i] = Math.max(0, z[i], options.stage?.[i] ?? 0)
       push(i)
     }
   let count = 0
@@ -110,7 +118,7 @@ export function route(
       visited[j] = 1
       receiver[j] = i
       length[j] = lengths[k]
-      level[j] = Math.max(z[j], level[i])
+      level[j] = Math.max(z[j], level[i], options.stage?.[j] ?? 0)
       push(j)
     }
   }
@@ -166,18 +174,32 @@ export function route(
   }
   if (routing === 'channels') {
     if (!state) throw Error('河道模式需要历史状态')
-    planChannels(m, state, f)
+    planChannels(m, state, f, options.guide)
   }
   f.output = 0
   f.lakeLoss = 0
+  f.terminalLoss = 0
   f.lakeDepth.fill(0)
   f.lakeFraction.fill(0)
+  if (options.stage)
+    for (let i = 0; i < n; i++)
+      if (options.stage[i] > 0 && options.stage[i] > z[i] && !ocean[i]) {
+        f.lakeDepth[i] = options.stage[i] - z[i]
+        f.lakeFraction[i] = 1
+      }
   f.absorbed.fill(0)
   const solve = options.lakeDeficit ? reservoirs(m, f, z, options.lakeDeficit) : undefined
   for (let p = n - 1; p >= 0; p--) {
     const i = order[p]
     if (solve && level[i] > z[i] && !ocean[i]) solve(i)
-    if (receiver[i] < 0) f.output += discharge[i]
+    if (receiver[i] < 0 && options.terminal?.[i]) {
+      // The parent solution already closes this basin. Transfer the flux to
+      // that unresolved lake budget rather than inventing a new outlet.
+      f.terminalLoss += discharge[i]
+      f.lakeLoss += discharge[i]
+      f.absorbed[i] = discharge[i]
+      discharge[i] = 0
+    } else if (receiver[i] < 0) f.output += discharge[i]
     else {
       if (routing === 'channels') partition(m, f, i)
       for (let k = offsets[i]; k < offsets[i + 1]; k++) {

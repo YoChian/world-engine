@@ -16,7 +16,7 @@ export function reservoirs(m: Mesh, f: Flow, z: Float64Array, deficit: Float64Ar
   const rim = new Float64Array(m.n)
   const { level, receiver, ocean } = f
   for (const i of f.order) {
-    if (ocean[i] || level[i] <= z[i] || receiver[i] < 0) continue
+    if (ocean[i] || level[i] <= z[i] || receiver[i] < 0 || f.lakeDepth[i] > 0) continue
     const j = receiver[i]
     root[i] = root[j] >= 0 && level[j] === level[i] ? root[j] : i
     if (root[i] === i) table.set(i, { cells: [], floor: z[i], spill: level[i], demand: 0 })

@@ -76,17 +76,24 @@ export interface WindowSpec extends Place {
   width: number
   height: number
   radius: number
+  offsetX?: number
+  offsetY?: number
 }
 export function windowProjection(spec: WindowSpec) {
-  const { width, height, radius } = spec
+  const { width, height, radius, offsetX = 0, offsetY = 0 } = spec
   const { up, east, north } = basis(spec)
   const fromXY = (x: number, y: number): Vec =>
-    unit(plus(scale(up, radius), plus(scale(east, x - width / 2), scale(north, height / 2 - y))))
+    unit(
+      plus(
+        scale(up, radius),
+        plus(scale(east, x - width / 2 + offsetX), scale(north, height / 2 - y - offsetY)),
+      ),
+    )
   const toXY = (p: Vec): [number, number] => {
     const d = dot(up, p)
     if (d <= 0) return [Infinity, Infinity]
     const k = radius / d
-    return [width / 2 + dot(p, east) * k, height / 2 - dot(p, north) * k]
+    return [width / 2 + dot(p, east) * k - offsetX, height / 2 - dot(p, north) * k - offsetY]
   }
   return { spec, up, east, north, toXY, fromXY }
 }

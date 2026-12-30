@@ -1,5 +1,5 @@
 import type { Mesh } from './mesh.ts'
-import type { Flow } from './hydrology.ts'
+import type { Flow, RoutingOptions } from './hydrology.ts'
 import { YEAR, type State } from './fields.ts'
 
 // Regional-scale closure, not measured bankfull hydraulics. Qc in m³/yr, depth in metres.
@@ -29,7 +29,7 @@ function aboveFloodplain(m: Mesh, s: State, f: Flow, i: number, old: number) {
 
 // Estimate alternative path lengths through downstream preferred routes. These are not straight-line
 // distances. All choices must already be on the acyclic flood graph. No changes to physical state here.
-export function planChannels(m: Mesh, s: State, f: Flow) {
+export function planChannels(m: Mesh, s: State, f: Flow, guide?: RoutingOptions['guide']) {
   const { offsets, neighbors, lengths } = m
   const { order, channelEdge, distance, weights, receiver } = f
   for (let p = 0; p < m.n; p++) {
@@ -59,18 +59,30 @@ export function planChannels(m: Mesh, s: State, f: Flow) {
         } else chosen = old
       }
     }
+    if (guide && guide.to[i] >= 0) {
+      // A valley constraint is eligible only when already downhill in the flood DAG.
+      for (let e = offsets[i]; e < offsets[i + 1]; e++)
+        if (neighbors[e] === guide.to[i] && weights[e] > 0) {
+          f.guided[i] = guide.carried[i]
+          f.avulsed[i] = 0
+          chosen = e
+          break
+        }
+    }
     channelEdge[i] = chosen
     distance[i] = lengths[chosen] + distance[neighbors[chosen]]
   }
 }
 
 // Smooth transition from diffuse hillslope runoff to a dominant channel as discharge increases.
-// Always retain a non-zero fraction on every downhill edge. Small flows have no channel memory.
+// Local runoff retains a non-zero fraction on every downhill edge. An imposed
+// upstream discharge is kept in its channel while that edge is physically open.
 export function partition(m: Mesh, f: Flow, i: number) {
   const q = f.discharge[i]
-  const edge = q < f.activation ? f.primaryEdge[i] : f.channelEdge[i]
+  const edge = q < f.activation && !f.guided[i] ? f.primaryEdge[i] : f.channelEdge[i]
   if (q < f.activation) f.avulsed[i] = 0
-  const capture = q / (q + f.activation)
+  const carried = q > 0 ? Math.min(1, f.guided[i] / q) : 0
+  const capture = carried + (1 - carried) * (q / (q + f.activation))
   for (let e = m.offsets[i]; e < m.offsets[i + 1]; e++) f.weights[e] *= 1 - capture
   f.weights[edge] += capture
   f.primaryEdge[i] = edge

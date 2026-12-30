@@ -105,6 +105,7 @@ export function statistics(l: Landscape) {
     external: f.external,
     output: f.output,
     lakeLoss: f.lakeLoss,
+    terminalLoss: f.terminalLoss,
     waterError: f.input - f.output - f.lakeLoss,
     ...b,
     rock,
@@ -123,6 +124,8 @@ export function checkBalance(v: Statistics) {
     throw Error('泥沙体积平衡超限')
 }
 export class Planet implements Landscape {
+  readonly level = 0
+  readonly projection = undefined
   config: WorldConfig
   mesh: Sphere
   state: State
