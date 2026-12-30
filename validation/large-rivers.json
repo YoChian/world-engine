@@ -1,0 +1,409 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.2582500",
+  "trainingContinents": [
+    "AF",
+    "AU",
+    "EU",
+    "NA"
+  ],
+  "heldContinents": [
+    "AS",
+    "SA"
+  ],
+  "trainMax": 52900.9688,
+  "cv": {
+    "old": 0.9043673237543621,
+    "hyg": 0.9129400627864012,
+    "hybrid": 0.8471676344280622
+  },
+  "selected": true,
+  "coefficients": {
+    "scale": 53.81778815991074,
+    "exponent": 0.25440771595412404
+  },
+  "review": [
+    {
+      "continent": "AF",
+      "n": 303,
+      "meanders": 21180,
+      "qMedian": 2245.06958,
+      "widthMedian": 429.633333,
+      "waveToWidth": 4.507497372960574,
+      "sinuosity": 1.021089,
+      "old": {
+        "logRMSE": 0.8784687840390105,
+        "medianFactor": 1.955383791972579,
+        "ratio": 0.6889527632165344
+      },
+      "hyg": {
+        "logRMSE": 0.8045008294370085,
+        "medianFactor": 1.6499747784442076,
+        "ratio": 1.124417489907498
+      },
+      "hybrid": {
+        "logRMSE": 0.8464916969231898,
+        "medianFactor": 1.6733454083579589,
+        "ratio": 0.8639862985162956
+      }
+    },
+    {
+      "continent": "AU",
+      "n": 9,
+      "meanders": 603,
+      "qMedian": 7654.19309,
+      "widthMedian": 150.386364,
+      "waveToWidth": 9.828543630458412,
+      "sinuosity": 1.154356,
+      "old": {
+        "logRMSE": 1.2502600294860249,
+        "medianFactor": 3.2641415287020727,
+        "ratio": 3.427013743544948
+      },
+      "hyg": {
+        "logRMSE": 1.7406754176045995,
+        "medianFactor": 5.3587497750085085,
+        "ratio": 5.625912014906741
+      },
+      "hybrid": {
+        "logRMSE": 1.3411810953333312,
+        "medianFactor": 3.574627222734593,
+        "ratio": 3.7583309102677105
+      }
+    },
+    {
+      "continent": "EU",
+      "n": 157,
+      "meanders": 5289,
+      "qMedian": 5796.80123,
+      "widthMedian": 372.964932,
+      "waveToWidth": 6.47425510791435,
+      "sinuosity": 1.019274,
+      "old": {
+        "logRMSE": 0.8876921962261398,
+        "medianFactor": 1.7376652165128146,
+        "ratio": 1.008031209657415
+      },
+      "hyg": {
+        "logRMSE": 1.0226772000595032,
+        "medianFactor": 1.605940790541908,
+        "ratio": 1.6521400811228073
+      },
+      "hybrid": {
+        "logRMSE": 0.8477101084606283,
+        "medianFactor": 1.732627565858278,
+        "ratio": 1.2168486622463837
+      }
+    },
+    {
+      "continent": "NA",
+      "n": 178,
+      "meanders": 7300,
+      "qMedian": 2416.8735349999997,
+      "widthMedian": 483.7565215,
+      "waveToWidth": 4.846866985037986,
+      "sinuosity": 1.0177205,
+      "old": {
+        "logRMSE": 0.9408257000808911,
+        "medianFactor": 2.098371902225604,
+        "ratio": 0.751733886225544
+      },
+      "hyg": {
+        "logRMSE": 0.9230788033984312,
+        "medianFactor": 1.9973282499084397,
+        "ratio": 1.227892709358389
+      },
+      "hybrid": {
+        "logRMSE": 0.8149661097837491,
+        "medianFactor": 1.8792418057799303,
+        "ratio": 0.978180423301864
+      }
+    }
+  ],
+  "raw": {
+    "n": 3282,
+    "meanders": 107195,
+    "qMedian": 2653.08118,
+    "widthMedian": 344.434436,
+    "waveToWidth": 6.758829395295497,
+    "sinuosity": 1.0284275,
+    "old": {
+      "logRMSE": 1.4117805894472106,
+      "medianFactor": 2.4972575169773394,
+      "ratio": 1.0590180540258602
+    },
+    "hyg": {
+      "logRMSE": 1.514170493907558,
+      "medianFactor": 2.231184364099408,
+      "ratio": 1.729102918811243
+    },
+    "hybrid": {
+      "logRMSE": 1.4322549665970727,
+      "medianFactor": 2.3908372587924407,
+      "ratio": 1.3864554546280996
+    }
+  },
+  "sensitivity": {
+    "n": 2439,
+    "meanders": 68495,
+    "qMedian": 2644.66333,
+    "widthMedian": 337.220238,
+    "waveToWidth": 6.908958876562476,
+    "sinuosity": 1.030772,
+    "old": {
+      "logRMSE": 1.4253399127917368,
+      "medianFactor": 2.565843634204671,
+      "ratio": 1.0373477703467762
+    },
+    "hyg": {
+      "logRMSE": 1.5197554650565843,
+      "medianFactor": 2.2419964302700164,
+      "ratio": 1.6930707479339522
+    },
+    "hybrid": {
+      "logRMSE": 1.453198127212436,
+      "medianFactor": 2.4571838812156983,
+      "ratio": 1.377319490993864
+    }
+  },
+  "all": {
+    "n": 2414,
+    "meanders": 93619,
+    "qMedian": 2644.338625,
+    "widthMedian": 443.631738,
+    "waveToWidth": 5.254433846496475,
+    "sinuosity": 1.02446575,
+    "old": {
+      "logRMSE": 0.9307953362999257,
+      "medianFactor": 2.0245555388116876,
+      "ratio": 0.7094759070582716
+    },
+    "hyg": {
+      "logRMSE": 0.8787560760023715,
+      "medianFactor": 1.770933511688546,
+      "ratio": 1.1582712843255398
+    },
+    "hybrid": {
+      "logRMSE": 0.8606229787358621,
+      "medianFactor": 1.9067382944173186,
+      "ratio": 0.9323278869893686
+    }
+  },
+  "training": {
+    "n": 647,
+    "meanders": 34372,
+    "qMedian": 2731.31128,
+    "widthMedian": 426.75,
+    "waveToWidth": 4.981904993311916,
+    "sinuosity": 1.019804,
+    "old": {
+      "logRMSE": 0.9043673237543624,
+      "medianFactor": 1.957740176880392,
+      "ratio": 0.7914231869588026
+    },
+    "hyg": {
+      "logRMSE": 0.912940062786401,
+      "medianFactor": 1.7757381665194791,
+      "ratio": 1.2933795245952173
+    },
+    "hybrid": {
+      "logRMSE": 0.8292386483793784,
+      "medianFactor": 1.7657120346395196,
+      "ratio": 1.0010971985962902
+    }
+  },
+  "holdout": {
+    "n": 1767,
+    "meanders": 59247,
+    "qMedian": 2613.99854,
+    "widthMedian": 447.513514,
+    "waveToWidth": 5.39169333484393,
+    "sinuosity": 1.0266165,
+    "old": {
+      "logRMSE": 0.9402863815549944,
+      "medianFactor": 2.040340046249438,
+      "ratio": 0.6816410772809995
+    },
+    "hyg": {
+      "logRMSE": 0.8659018922917744,
+      "medianFactor": 1.770221750244266,
+      "ratio": 1.1124118531446567
+    },
+    "hybrid": {
+      "logRMSE": 0.871832053634626,
+      "medianFactor": 1.9394883068064666,
+      "ratio": 0.9083466960669079
+    }
+  },
+  "perContinent": [
+    {
+      "continent": "AS",
+      "n": 709,
+      "meanders": 27208,
+      "qMedian": 1949.69055,
+      "widthMedian": 421.99,
+      "waveToWidth": 5.526836809717977,
+      "sinuosity": 1.025251,
+      "old": {
+        "logRMSE": 1.0217863968869603,
+        "medianFactor": 2.059493597328145,
+        "ratio": 0.5973361846837048
+      },
+      "hyg": {
+        "logRMSE": 0.8830184227271107,
+        "medianFactor": 2.0038671735534224,
+        "ratio": 0.9724020531866528
+      },
+      "hybrid": {
+        "logRMSE": 0.8993648369397618,
+        "medianFactor": 2.065147809302652,
+        "ratio": 0.8698703168401357
+      }
+    },
+    {
+      "continent": "SA",
+      "n": 1058,
+      "meanders": 32039,
+      "qMedian": 3339.89815,
+      "widthMedian": 464.96493,
+      "waveToWidth": 5.27560582585571,
+      "sinuosity": 1.02735325,
+      "old": {
+        "logRMSE": 0.8814637344438646,
+        "medianFactor": 2.0351075747641594,
+        "ratio": 0.7446961089742417
+      },
+      "hyg": {
+        "logRMSE": 0.8542396477777374,
+        "medianFactor": 1.6644943256455336,
+        "ratio": 1.2173474893272254
+      },
+      "hybrid": {
+        "logRMSE": 0.852884206712527,
+        "medianFactor": 1.863499798956133,
+        "ratio": 0.9350787873509974
+      }
+    }
+  ],
+  "perBand": [
+    {
+      "from": 1000,
+      "n": 1177,
+      "meanders": 44816,
+      "qMedian": 1720.38635,
+      "widthMedian": 359.058824,
+      "waveToWidth": 6.255462631015914,
+      "sinuosity": 1.029222,
+      "old": {
+        "logRMSE": 0.8842166785137489,
+        "medianFactor": 1.8666297774086777,
+        "ratio": 0.6564620705643487
+      },
+      "hyg": {
+        "logRMSE": 0.7805736749874775,
+        "medianFactor": 1.7209941612112682,
+        "ratio": 1.067385375259824
+      },
+      "hybrid": {
+        "logRMSE": 0.7765217667293701,
+        "medianFactor": 1.7482777907126121,
+        "ratio": 1.0030733781738894
+      }
+    },
+    {
+      "from": 4000,
+      "n": 367,
+      "meanders": 8823,
+      "qMedian": 5419.32843,
+      "widthMedian": 728.962963,
+      "waveToWidth": 4.573175932608901,
+      "sinuosity": 1.021636,
+      "old": {
+        "logRMSE": 1.0025729714459366,
+        "medianFactor": 2.5229292612360283,
+        "ratio": 0.6950209662463716
+      },
+      "hyg": {
+        "logRMSE": 0.9433266123567451,
+        "medianFactor": 1.913460874892446,
+        "ratio": 1.1388339790276867
+      },
+      "hybrid": {
+        "logRMSE": 0.9602768610723014,
+        "medianFactor": 2.243045989526349,
+        "ratio": 0.7965903966285937
+      }
+    },
+    {
+      "from": 10000,
+      "n": 119,
+      "meanders": 2096,
+      "qMedian": 15391.9569,
+      "widthMedian": 1254.29444,
+      "waveToWidth": 3.8091761863806934,
+      "sinuosity": 1.019739,
+      "old": {
+        "logRMSE": 1.1269808366958944,
+        "medianFactor": 2.693580723788797,
+        "ratio": 0.7299742307901012
+      },
+      "hyg": {
+        "logRMSE": 1.098012021906936,
+        "medianFactor": 2.253613930421187,
+        "ratio": 1.2035554421721322
+      },
+      "hybrid": {
+        "logRMSE": 1.1531570493217531,
+        "medianFactor": 2.819851168639265,
+        "ratio": 0.6650315175779475
+      }
+    },
+    {
+      "from": 20000,
+      "n": 83,
+      "meanders": 3099,
+      "qMedian": 27829.8316,
+      "widthMedian": 1462.74213,
+      "waveToWidth": 4.250412776555238,
+      "sinuosity": 1.015784,
+      "old": {
+        "logRMSE": 1.0634640676250733,
+        "medianFactor": 2.4434579760068935,
+        "ratio": 0.892523106469395
+      },
+      "hyg": {
+        "logRMSE": 1.1273348399847494,
+        "medianFactor": 1.694239477271006,
+        "ratio": 1.4775906066906537
+      },
+      "hybrid": {
+        "logRMSE": 1.1100620215310903,
+        "medianFactor": 2.7806564387839168,
+        "ratio": 0.6989937338600205
+      }
+    },
+    {
+      "from": 50000,
+      "n": 21,
+      "meanders": 413,
+      "qMedian": 68192.7134,
+      "widthMedian": 2523.52778,
+      "waveToWidth": 3.415479283357509,
+      "sinuosity": 1.020677,
+      "old": {
+        "logRMSE": 1.1577378742582713,
+        "medianFactor": 2.2143166076594505,
+        "ratio": 0.9352036519228584
+      },
+      "hyg": {
+        "logRMSE": 1.2382327096181092,
+        "medianFactor": 1.386629591570846,
+        "ratio": 1.5586616782609788
+      },
+      "hybrid": {
+        "logRMSE": 1.280357577821283,
+        "medianFactor": 3.2061071990996886,
+        "ratio": 0.571621490147279
+      }
+    }
+  ]
+}

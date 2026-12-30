@@ -12,6 +12,8 @@
     "verify:all": "npm run verify && npm run validate:alsea",
     "experiment": "node --experimental-strip-types scripts/experiment.ts",
     "scale": "node --experimental-strip-types scripts/scale.ts",
+    "hydraulic": "node --experimental-strip-types scripts/hydraulic.ts",
+    "large-rivers": "node --experimental-strip-types scripts/large-rivers.ts",
     "planet": "node --experimental-strip-types scripts/planet.ts",
     "nesting": "node --experimental-strip-types scripts/nesting.ts",
     "compare": "node --experimental-strip-types scripts/compare.ts",
