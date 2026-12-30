@@ -12,8 +12,10 @@ node world-engine.mjs --out output/bank --at river --at river --at river --at ba
 node world-engine.mjs --out output/ice --quality quick --at=-75,-89.5,16 --layer height
 node world-engine.mjs --out output/replay --recipe examples/bank.world.json --formats tiff,rivers,glb
 node world-engine.mjs --out output/delta --recipe examples/estuary.world.json --compare-step 8 --formats recipe
-node world-engine.mjs --out output/history --recipe examples/estuary.world.json --history-from 48 --density 4 --formats recipe
+node world-engine.mjs --out output/estuary --recipe examples/estuary.world.json --seek 48 --compare-step 16 --history-from 16 --density 4 --formats all --width 2048
 ```
+
+最后一行重建「河口平原」样例。星球保持 2,400 万年，大区保持第 16 步，区域从第 16 步推进到第 48 步。导出第 48 步的地形、相对第 16 步的两期差异和中间 32 个区间的逐步记录。原配方文件保持不变。
 
 运行 `node world-engine.mjs --help` 查看所有图层。使用源码时可把 `node world-engine.mjs` 换成 `npm run generate --`。命令按给定顺序计算所有上游窗口，导出最后一层。路径只在本机读取与写入。输出目录已存在时直接退出。任务正常完成后写入 `manifest.json`，包括生成器版本、参数、投影、网格、模型统计和其他文件的长度与 SHA-256。如果没有清单，应视为未完成。
 
@@ -23,6 +25,7 @@ node world-engine.mjs --out output/history --recipe examples/estuary.world.json 
 | `--step` | 星球步数 0 至 30，每步 200 万年，默认 12。 |
 | `--recipe` | 使用保存的世界和各层时间。不能同时指定上两行的初始参数。 |
 | `--at` | 经纬度按东经、北纬为正，第三项是可选的子层步数 0 至 64，默认 16。西经请用 `--at=-24,45`。也可写 peak、river、mouth、bank 定位到求解地形最高节点、干流、出海口或河岸。无目标会报错。可重复以逐层细化，层数共计不超过四层。 |
+| `--seek` | 调整最终输出层的时间，星球为 0 至 30，子窗口为 0 至 64。先读取配方及所有选点，再用此值替换最后一层的步数。上级位置和时刻保持不变。 |
 | `--width` | 栅格宽度默认为 2048，范围 64 至 4096，须为 4 的倍数。高度按全球 2∶1 或窗口 4∶3 自动确定。 |
 | `--formats` | 默认地表贴图 texture、浮点高程 tiff、河网 rivers 和三维模型 glb，另有 16 位高度图 png16、水深 depth、水体分类 mask、原始网格 fields。all 保存全部，recipe 只保存配方与清单。见[格式与单位](exports.md)。 |
 | `--layer`、`--flat-shading` | 选择地表贴图与三维顶点的色彩主题，默认 natural。后者关闭纹理地形阴影。贴图始终不含标注、矢量线和河面覆盖，浏览器另提供叠加整图与视角截图。 |

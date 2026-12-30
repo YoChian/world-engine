@@ -58,4 +58,4 @@
 
 给[命令行](cli.md)加上 `--compare-step 8`，或者从 `world-engine.mjs` 导入 `compareDates` 并调用 `compareDates(r, 8, 1)`。两种方式都固定父层时间和窗口，只把最后一层的第 8 步与配方 r 的当前步相比较。第三个参数是流量门槛乘数，默认 1。第四个参数可传入已有的 Atlas 以复用地形，返回时停在当前步。允许参照步晚于当前步，变化方向总是从参照步到当前步。
 
-对于逐步检查，使用 `--history-from 48 --density 4` 或 `riverHistory(r, 48, 4)`。传入「河口平原」原始配方可复算上表的适中一行。可选的第四个参数同样是 Atlas，函数最后一个参数可传进度回调 `(done, total) => {}`。页面默认适中，命令行默认丰富。两种记录里的 `density_multiplier` 可直接传给 `--density`。
+要从「河口平原」原始配方复算上表的适中一行，使用 `--seek 48 --history-from 16 --density 4` 或 `riverHistory(seek(r, 48), 16, 4)`。这样还会把导出的地形定位在第 48 步。可选的第四个参数同样是 Atlas，函数最后一个参数可传进度回调 `(done, total) => {}`。页面默认适中，命令行默认丰富。两种记录里的 `density_multiplier` 可直接传给 `--density`。

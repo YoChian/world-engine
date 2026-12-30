@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { mkdtempSync, readFileSync, existsSync, readdirSync, unlinkSync, rmdirSync } from 'node:fs'
-import { recipe, enter, filename } from '../src/atlas/recipe.ts'
+import { recipe, enter, filename, seek } from '../src/atlas/recipe.ts'
 import { Files, validateOptions } from '../src/export/files.ts'
 import { Planet } from '../src/planet/world.ts'
 import { Patch } from '../src/nesting/patch.ts'
@@ -131,7 +131,9 @@ test('Command line writes only new output directories and accepts repeatable vis
       '--step',
       '0',
       '--at=-24,45,0',
-      '--at=-24,45,0',
+      '--at=-24,45,2',
+      '--seek',
+      '0',
       '--width',
       '128',
       '--formats',
@@ -175,6 +177,50 @@ test('Command line writes only new output directories and accepts repeatable vis
     assert.equal(overwrite.status, 1)
     assert.match(overwrite.stderr, /已存在/)
     assert.equal(original, readFileSync(name, 'utf8'))
+  } finally {
+    if (existsSync(out)) {
+      for (const n of readdirSync(out)) unlinkSync(join(out, n))
+      rmdirSync(out)
+    }
+    rmdirSync(folder)
+  }
+})
+
+test('Command line replays the same saved window at another date without rewriting its parents', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'world-engine-replay-'))
+  const out = join(folder, 't')
+  const cli = (...args: string[]) =>
+    spawnSync(
+      process.execPath,
+      ['--experimental-strip-types', 'scripts/generate.ts', '--out', out, '--formats', 'recipe', ...args],
+      { encoding: 'utf8', timeout: 30000 },
+    )
+  const path = 'examples/estuary.world.json'
+  const raw = readFileSync(path, 'utf8')
+  const source = JSON.parse(raw)
+  try {
+    for (const args of [
+      ['--seek', '31'],
+      ['--seek', '0.5'],
+      ['--recipe', path, '--seek', '65'],
+      ['--recipe', path, '--seek', '48', '--history-from', '47'],
+    ]) {
+      const invalid = cli(...args)
+      assert.equal(invalid.status, 1)
+      assert.match(invalid.stderr, /输出步数|至少两个时间步/)
+      assert.ok(!existsSync(out))
+    }
+    const replay = cli('--recipe', path, '--seek', '18', '--history-from', '16')
+    assert.equal(replay.status, 0, replay.stderr)
+    const target = seek(source, 18)
+    const read = (file: string) => JSON.parse(readFileSync(join(out, file), 'utf8'))
+    assert.deepEqual(read('manifest.json').recipe, target)
+    assert.deepEqual(read(filename(target) + '.world.json'), target)
+    const history = read(filename(target) + '-steps-16-18-history.json')
+    assert.deepEqual(history.reference, source)
+    assert.deepEqual(history.current, target)
+    assert.equal(history.intervals.length, 2)
+    assert.equal(readFileSync(path, 'utf8'), raw)
   } finally {
     if (existsSync(out)) {
       for (const n of readdirSync(out)) unlinkSync(join(out, n))

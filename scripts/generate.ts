@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, statSync, lstatSync, mkdirSync } from 'nod
 import { resolve, join, dirname } from 'node:path'
 import { createHash } from 'node:crypto'
 import { Atlas, type Model } from '../src/atlas/session.ts'
-import { decode, enter, filename, recipe, openRecipe } from '../src/atlas/recipe.ts'
+import { decode, enter, filename, recipe, openRecipe, seek } from '../src/atlas/recipe.ts'
 import { version } from '../src/version.ts'
 import { type Layer, layers } from '../src/cartography/colors.ts'
 import { assets, Files, type Asset, validateOptions } from '../src/export/files.ts'
@@ -23,13 +23,14 @@ const help = `World Engine v${version} · 离线批量生成
 node world-engine.mjs --out 目录 [--recipe 文件.world.json] [选项]
   --seed 2026 --quality quick|standard|fine --step 12 --pattern continents|islands|supercontinent
   --at=经度,纬度[,步数] 或 --at peak|river|mouth|bank    可重复，最多进入四层
+  --seek 48  改变最终输出层的步数，保留全部父层的时间与位置
   --formats texture,tiff,rivers,glb  可加 png16,depth,mask,fields 或指定 all、recipe
   --width 2048  --layer natural  --density 1  --flat-shading
   --compare-step 8  将最后一级的第 8 步作为参照，额外导出河网变化
   --history-from 8  逐步检查参照与当前之间的换向和折返，至少相隔两步
 支持的图层为 ${Object.keys(layers).join(', ')}
 必须提供新的输出目录。默认生成世界配方及文件清单。
-导入配方时沿用其中的世界设置和时间，允许用 --at 继续进入子窗口。`
+导入配方时沿用其中的世界设置和时间。可用 --at 进入子窗口，--seek 最后生效。`
 
 const symbolSites = {
   peak: (p: Model) => place(nodePosition(p, statistics(p).peak)),
@@ -69,6 +70,7 @@ async function generate() {
       quality: opt,
       pattern: opt,
       step: opt,
+      seek: opt,
       at: { ...opt, multiple: true },
       formats: opt,
       width: opt,
@@ -93,7 +95,7 @@ async function generate() {
   const out = resolve(v.out)
   if (lstatSync(out, { throwIfNoEntry: false })) throw Error('输出目录已存在，未覆盖任何文件 ' + out)
   if (v.recipe !== undefined && [v.seed, v.quality, v.step, v.pattern].some((x) => x !== undefined))
-    throw Error('导入配方时不能覆盖初始参数和时间')
+    throw Error('导入配方时不能覆盖初始参数。调整最终输出时间请用 --seek')
   if ([v.seed, v.step, v.width, v.density].some((x) => x !== undefined && !x.trim()))
     throw Error('数字参数不能为空')
   let r =
@@ -116,10 +118,19 @@ async function generate() {
   const depth = r.windows.length + visits.length
   if (depth > MAX_LEVEL) throw Error('窗口层数过多')
   const last = depth ? MAX_LOCAL_STEP : LAST_STEP
-  for (const value of [reference, from]) {
+  for (const [label, value] of [
+    ['参照', reference],
+    ['参照', from],
+    ['输出', v.seek],
+  ]) {
     if (value === undefined) continue
-    if (!value.trim() || !Number.isInteger(Number(value))) throw Error('参照步数须为整数')
-    if (Number(value) < 0 || Number(value) > last) throw Error('参照步数须在 0 至 ' + last + ' 之间')
+    if (!value.trim() || !Number.isInteger(Number(value))) throw Error(label + '步数须为整数')
+    if (Number(value) < 0 || Number(value) > last) throw Error(label + '步数须在 0 至 ' + last + ' 之间')
+  }
+  if (v.seek !== undefined) {
+    const visit = visits.at(-1)
+    if (visit) visit.step = Number(v.seek)
+    else r = seek(r, Number(v.seek))
   }
   const finalStep = visits.at(-1)?.step ?? r.windows.at(-1)?.step ?? r.worldStep
   if (from !== undefined && Math.abs(finalStep - Number(from)) < 2)
