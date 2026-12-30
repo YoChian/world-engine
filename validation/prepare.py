@@ -185,8 +185,8 @@ def build():
     DEST.mkdir(parents=True, exist_ok=True)
     np.rint(z*10).astype("<i2").tofile(DEST / "height.bin")
     np.array(annual, dtype="<u2").tofile(DEST / "rain.bin")
-    (DEST / "alsea.json").write_text(json.dumps(data, separators=(",", ":"))+"\n", encoding="utf-8")
-    (DEST / "sources.json").write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8")
+    (DEST / "alsea.json").write_text(json.dumps(data, separators=(",", ":"))+"\n", encoding="utf-8", newline="\n")
+    (DEST / "sources.json").write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8", newline="\n")
     print("Prepared", data["name"], data["basinArea"], "km2,", len(reaches), "reaches,", len(annual), "years")
 
 
