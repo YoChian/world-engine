@@ -48,6 +48,10 @@ export function compareReport(view: View, name: string) {
     b = f.epoch
   const counts = d.counts
   const pop = dialog('changes')
+  const count = Math.abs(b.step - a.step)
+  button('scan-history').disabled = count < 2
+  get('scan-hint').textContent =
+    count < 2 ? '相隔至少两步可查中途折返' : '按时间先后检查这 ' + count + ' 步的折返'
   get('comparison-times').innerHTML =
     '<span>参照 <b>' +
     duration(a.step * f.dt) +

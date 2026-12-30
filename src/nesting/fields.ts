@@ -7,6 +7,7 @@ import { dominant, mix } from '../planet/sphere.ts'
 import { globeHeight } from '../planet/interpolation.ts'
 import { noise, type Noise } from '../planet/noise.ts'
 import { type Domain, type WindowPlan, sampler } from './window.ts'
+import { blendRelief } from './transition.ts'
 
 /** Non-overlapping physical wavelengths. All detail is evaluated in the same
  * planet-fixed frame, not in viewport pixels or region-relative coordinates. */
@@ -93,8 +94,8 @@ export function basinFloor(m: Mesh, height: Float64Array, freedom: Float64Array)
   return out
 }
 export type ReliefJoin = (mesh: Mesh, spacing: number, raw: Float64Array, anchors: Float64Array) => void
-/** The untapered option is used only to measure boundary effects on the
- * initial relief. A live patch always matches the parent at its perimeter. */
+/** Use the two-band blend in live windows. For controlled comparisons
+ * false disables attenuation and true reproduces the earlier cubic ramp. */
 export function inherit(
   parent: Domain,
   win: WindowPlan,
@@ -102,7 +103,7 @@ export function inherit(
   s: State,
   w: Climate,
   spacing: number,
-  taper: boolean | ReliefJoin = true,
+  taper: boolean | ReliefJoin = blendRelief,
 ) {
   const sample = sampler(parent, win)
   const field = spectrum(parent.config.seed, win.spec.radius, parent.spacing, spacing)

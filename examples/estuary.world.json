@@ -1,6 +1,7 @@
 {
   "format": "world-engine",
   "version": 1,
+  "engineVersion": "1.0.0-rc.1",
   "config": {
     "seed": 46,
     "quality": "quick",

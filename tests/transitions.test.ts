@@ -19,6 +19,44 @@ function grid(step: number) {
     }
   return relaxMesh(Float64Array.from(samples), 32 * step, 24 * step, 0)
 }
+
+test('Fine and broad ridges receive different tapers on the same irregular mesh', () => {
+  const m = grid(1),
+    d = distances(m, 1)
+  const uniform = new Float64Array(m.n).fill(1)
+  const wave = Float64Array.from(uniform, (_, i) => (i % 2 ? 1 : -1))
+  const ones = uniform.slice()
+  trials.split(m, 1, uniform, ones)
+  trials.split(m, 1, wave, ones)
+  let slow = 0,
+    fast = 0
+  for (let i = 0; i < m.n; i++) {
+    assert.ok(Math.abs(uniform[i] - (1 - Math.exp(-Math.PI * (d[i] / 6) ** 2))) < 1e-10)
+    if (d[i] >= 1 && d[i] <= 3) {
+      slow += uniform[i]
+      fast += Math.abs(wave[i])
+    }
+  }
+  assert.ok(slow > 0 && fast > 1.6 * slow)
+})
+
+test('Very small relief and core elevations survive the two-band reconstruction without rounding drift', () => {
+  const m = grid(4),
+    spacing = 1
+  const d = distances(m, spacing)
+  const original = Float64Array.from(d, (_, i) => (i % 5 === 0 ? 1e-13 : 3.29 * i))
+  const x = original.slice()
+  trials.split(m, spacing, x, new Float64Array(m.n).fill(1))
+  let checked = 0
+  for (let i = 0; i < m.n; i++) {
+    if (!d[i]) assert.ok(x[i] === 0)
+    if (d[i] >= 21) {
+      assert.equal(x[i], original[i])
+      checked++
+    }
+  }
+  assert.ok(checked > 150)
+})
 test('Transition variants preserve the perimeter, scale with the map and respect signed amplitudes', () => {
   const a = grid(1),
     b = grid(8)
@@ -62,4 +100,22 @@ test('Explicit legacy boundary formula reproduces the original residual and leav
   }
   assert.deepEqual(make(false), make(true))
   assert.deepEqual(p.state.z, before)
+})
+
+test('The live patch and explicitly selected two-band experiment have identical terrains and flows', () => {
+  const parent = new Planet(worldDefaults, 2300)
+  const spot = { lon: -12, lat: 38 }
+  const a = new Patch(parent, spot, 2200)
+  const b = new Patch(parent, spot, 2200, trials.split)
+  const previous = new Patch(parent, spot, 2200, trials.legacy)
+  assert.ok(a.state.z.some((v, i) => v !== previous.state.z[i]))
+  for (const n of [0, 3]) {
+    if (n) {
+      a.advance(n)
+      b.advance(n)
+    }
+    assert.deepEqual(a.state.z, b.state.z)
+    assert.deepEqual(a.flow.discharge, b.flow.discharge)
+    assert.ok(a.audit().margin < 1e-7)
+  }
 })

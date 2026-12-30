@@ -16,7 +16,7 @@ import { MAX_LEVEL, nodePosition, scaleNames } from '../src/nesting/window.ts'
 import { bankSite, riverSite } from '../src/nesting/inspect.ts'
 import { mouth } from '../src/analysis/coast.ts'
 import { manifest } from '../src/export/manifest.ts'
-import { compareDates } from '../src/atlas/epochs.ts'
+import { compareDates, riverHistory } from '../src/atlas/epochs.ts'
 export * from '../src/api.ts'
 
 const help = `World Engine v${version} · 离线批量生成
@@ -26,6 +26,7 @@ node world-engine.mjs --out 目录 [--recipe 文件.world.json] [选项]
   --formats texture,tiff,rivers,glb  可加 png16,depth,mask,fields 或指定 all、recipe
   --width 2048  --layer natural  --density 1  --flat-shading
   --compare-step 8  将最后一级的第 8 步作为参照，额外导出河网变化
+  --history-from 8  逐步检查参照与当前之间的换向和折返，至少相隔两步
 支持的图层为 ${Object.keys(layers).join(', ')}
 必须提供新的输出目录。默认生成世界配方及文件清单。
 导入配方时沿用其中的世界设置和时间，允许用 --at 继续进入子窗口。`
@@ -73,6 +74,7 @@ async function generate() {
       width: opt,
       density: opt,
       'compare-step': opt,
+      'history-from': opt,
       layer: opt,
       'flat-shading': { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
@@ -110,13 +112,18 @@ async function generate() {
         )
   const visits = (v.at ?? []).map(parseSite)
   const reference = v['compare-step']
-  if (reference !== undefined && (!reference.trim() || !Number.isInteger(Number(reference))))
-    throw Error('参照步数须为整数')
+  const from = v['history-from']
   const depth = r.windows.length + visits.length
   if (depth > MAX_LEVEL) throw Error('窗口层数过多')
   const last = depth ? MAX_LOCAL_STEP : LAST_STEP
-  if (reference !== undefined && (Number(reference) < 0 || Number(reference) > last))
-    throw Error('参照步数须在 0 至 ' + last + ' 之间')
+  for (const value of [reference, from]) {
+    if (value === undefined) continue
+    if (!value.trim() || !Number.isInteger(Number(value))) throw Error('参照步数须为整数')
+    if (Number(value) < 0 || Number(value) > last) throw Error('参照步数须在 0 至 ' + last + ' 之间')
+  }
+  const finalStep = visits.at(-1)?.step ?? r.windows.at(-1)?.step ?? r.worldStep
+  if (from !== undefined && Math.abs(finalStep - Number(from)) < 2)
+    throw Error('逐步检查需要至少两个时间步')
   const options = {
     layer: (v.layer ?? 'natural') as Layer,
     width: Number(v.width ?? 2048),
@@ -145,6 +152,7 @@ async function generate() {
     run()
   }
   const change = reference === undefined ? null : compareDates(r, Number(reference), options.density, sim)
+  const series = from === undefined ? null : riverHistory(r, Number(from), options.density, sim)
   const p = sim.model
   const files = new Files(p, r, options),
     prefix = filename(r)
@@ -163,6 +171,11 @@ async function generate() {
   }
   record('.world.json', JSON.stringify(r, null, 2))
   if (change) record('-from-' + Number(reference) + '-changes.json', JSON.stringify(change))
+  if (series)
+    record(
+      '-steps-' + series.first_step + '-' + series.last_step + '-history.json',
+      JSON.stringify(series),
+    )
   for (const f of formats) {
     const item = await files.encode(f)
     record(item.suffix, item.contents)

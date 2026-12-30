@@ -9,9 +9,12 @@ import { Patch, SPINUP } from '../src/nesting/patch.ts'
 import { initialState, surface } from '../src/engine/fields.ts'
 import { climateState } from '../src/planet/climate.ts'
 import { inherit } from '../src/nesting/fields.ts'
+import { trials, distances } from './joins.ts'
 import { Bearings, crestAngles, combine } from '../src/analysis/orientation.ts'
 
 type Case = Pick<WorldConfig, 'pattern' | 'seed'> & { target: 'river' | 'peak' }
+const split = process.argv.includes('--split')
+const join = split ? trials.split : trials.legacy
 const suites = ['orientation-standard', 'alignment'] as const
 const samples = suites.flatMap((suite) => {
   const { cases } = JSON.parse(readFileSync('validation/' + suite + '.json', 'utf8')) as { cases: Case[] }
@@ -43,13 +46,15 @@ function measure(parent: Domain, p: Patch) {
   const mask = land()
   function synthesized(taper: boolean) {
     const s = initialState(m.n)
-    inherit(parent, p.window, m, s, climateState(m.n), p.spacing, taper)
+    inherit(parent, p.window, m, s, climateState(m.n), p.spacing, taper ? join : false)
     surface(s)
     return s.z
   }
   const a = synthesized(false),
     b = synthesized(true)
-  for (let i = 0; i < m.n; i++) if (p.inherited.fade[i] === 1) assert.equal(a[i], b[i])
+  const d = distances(m, p.spacing)
+  for (let i = 0; i < m.n; i++)
+    if (split ? d[i] >= 21 : p.inherited.fade[i] === 1) assert.equal(a[i], b[i])
   const direct = ridges(p, p.inherited.height, mask)
   const untapered = ridges(p, a, mask)
   const tapered = ridges(p, b, mask)
@@ -65,7 +70,12 @@ for (const [index, { seed, pattern, target, suite }] of samples.entries()) {
   let parent: Domain = root
   for (let level = 1; level <= 4; level++) {
     const at = target === 'river' ? ((level === 4 ? bankSite(parent) : null) ?? riverSite(parent)) : null
-    const p = new Patch(parent, at ?? place(nodePosition(parent, statistics(parent).peak)))
+    const p = new Patch(
+      parent,
+      at ?? place(nodePosition(parent, statistics(parent).peak)),
+      undefined,
+      join,
+    )
     if (level === 4) results.push({ suite, level, data: measure(parent, p) })
     else p.advance(SPINUP)
     parent = p
@@ -104,6 +114,6 @@ console.table(
     })),
 )
 writeFileSync(
-  'validation/margins.json',
+  split ? 'validation/margins-split.json' : 'validation/margins.json',
   JSON.stringify({ samples, level: 4, windows: results.length, summary }, null, 2) + '\n',
 )

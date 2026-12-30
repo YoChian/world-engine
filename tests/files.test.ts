@@ -119,6 +119,10 @@ test('Command line writes only new output directories and accepts repeatable vis
     const invalid = cli('--at=182,10')
     assert.equal(invalid.status, 1)
     assert.ok(!existsSync(out))
+    const gap = cli('--history-from', '11')
+    assert.equal(gap.status, 1)
+    assert.match(gap.stderr, /至少两个时间步/)
+    assert.ok(!existsSync(out))
     const made = cli(
       '--seed',
       '0',
@@ -134,6 +138,8 @@ test('Command line writes only new output directories and accepts repeatable vis
       'tiff,png16',
       '--compare-step',
       '2',
+      '--history-from',
+      '2',
     )
     assert.equal(made.status, 0, made.stderr)
     const name = join(out, 'manifest.json')
@@ -146,7 +152,16 @@ test('Command line writes only new output directories and accepts repeatable vis
     assert.equal(link.arrived, link.entries)
     assert.equal(link.isolated, 0)
     assert.ok(link.max_rim_error_m < 1e-7 && link.relative_rain_error < 1e-7)
-    assert.equal(manifest.files.length, 4)
+    assert.equal(manifest.files.length, 5)
+    const study = JSON.parse(
+      readFileSync(join(out, filename(manifest.recipe) + '-steps-0-2-history.json'), 'utf8'),
+    )
+    assert.deepEqual(study.current, manifest.recipe)
+    assert.deepEqual(
+      study.intervals.map((r: { step: number }) => r.step),
+      [1, 2],
+    )
+    assert.equal(study.reference.windows[1].step, 2)
     const delta = JSON.parse(
       readFileSync(join(out, filename(manifest.recipe) + '-from-2-changes.json'), 'utf8'),
     )

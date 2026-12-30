@@ -5,6 +5,7 @@ import { faceWidths } from '../src/engine/hillslopes.ts'
 import { smooth } from '../src/planet/geo.ts'
 import { exp } from '../src/planet/math.ts'
 import type { ReliefJoin } from '../src/nesting/fields.ts'
+import { blendRelief } from '../src/nesting/transition.ts'
 
 export function distances(m: Mesh, s: number) {
   return Float64Array.from(m.area, (_, i) => {
@@ -70,4 +71,6 @@ export const trials: Record<string, ReliefJoin> = {
   exponential: envelope((d) => (1 - exp(-d / 1.2)) ** 2),
   screened: screen(2.4, false),
   softened: screen(2.4, true),
+  wider: envelope((d) => 1 - exp(-Math.PI * (d / 5) ** 2)),
+  split: blendRelief,
 }

@@ -5,7 +5,8 @@ import {
   compareRivers,
   change,
 } from '../analysis/difference.ts'
-import { type Recipe, decode, seek } from './recipe.ts'
+import { type Recipe, decode, seek, currentStep } from './recipe.ts'
+import { History } from '../analysis/history.ts'
 import { Atlas, type Model } from './session.ts'
 import { EARTH, arc, place, vec, windowProjection } from '../planet/geo.ts'
 import { hypot } from '../planet/math.ts'
@@ -72,6 +73,7 @@ export function differenceData(f: EpochFrame, d: Comparison) {
     version: 1,
     reference: d.reference.recipe,
     current: f.recipe,
+    density_multiplier: d.gate / gates[f.recipe.windows.length],
     primary_gate_m3_s: d.gate,
     outlet_shift_over_m: 3 * f.spacing,
     head_tie_under_m: 0.01,
@@ -126,3 +128,56 @@ export function compareDates(value: Recipe, referenceStep: number, density = 1, 
   )
   return differenceData(f, { ...pair, reference })
 }
+
+/** Replay all intermediate steps in chronological order, including when
+ * the user pinned a later reference. Leave the supplied session unchanged
+ * at the requested current date after a successful scan. */
+export function riverHistory(
+  value: Recipe,
+  referenceStep: number,
+  density = 1,
+  atlas = new Atlas(),
+  onProgress?: (index: number, total: number) => void,
+) {
+  const current = decode(value)
+  const reference = decode(seek(current, referenceStep))
+  validateOptions({ density }, current.windows.length)
+  const now = currentStep(current),
+    start = Math.min(now, referenceStep),
+    end = Math.max(now, referenceStep)
+  if (end - start < 2) throw Error('逐步检查需要至少两个时间步')
+  function select(step: number) {
+    for (const _ of atlas.select(seek(current, step))) {
+    }
+    return atlas.model
+  }
+  onProgress?.(0, end - start)
+  const p = select(start)
+  const f = riverFrame(p, seek(current, start))
+  const study = new History(f.epoch, gates[p.level] * density, p.spacing, (i, j) => span(f, i, j))
+  for (let step = start + 1; step <= end; step++) {
+    const model = select(step)
+    if (model !== p) throw Error('逐步检查必须使用同一网格')
+    study.append(riverEpoch(model))
+    onProgress?.(step - start, end - start)
+  }
+  if (now !== end) select(now)
+  const { counts, intervals, sites } = study.result()
+  return {
+    format: 'world-engine-river-history',
+    version: 1,
+    current,
+    reference,
+    first_step: start,
+    last_step: end,
+    years_per_step: p.dt,
+    density_multiplier: density,
+    primary_gate_m3_s: study.gate,
+    outlet_shift_over_m: 3 * p.spacing,
+    head_tie_under_m: 0.01,
+    counts,
+    intervals,
+    sites: sites.map((item) => ({ ...item, ...location(f, item.node) })),
+  }
+}
+export type Series = ReturnType<typeof riverHistory>

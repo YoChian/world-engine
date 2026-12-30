@@ -15,6 +15,7 @@ const url = (file) => pathToFileURL(join(target, file)).toString()
 console.log('Offline test artifacts', output)
 const errors = []
 let comparisonDensity
+let historyDensity
 async function check({ mobile = false, cpu = false } = {}) {
   const browser = await chromium.launch({ channel, headless: true, args: cpu ? ['--disable-webgl'] : [] })
   const context = await browser.newContext({
@@ -79,6 +80,46 @@ async function check({ mobile = false, cpu = false } = {}) {
       await act('[data-example=estuary]')
       assert.equal(await el('#trail button').count(), 2)
       assert.match(await text('#seed'), /46/)
+      await click('#compare')
+      await el('#timeline').fill('48')
+      await ready()
+      historyDensity = Number(await el('#density').inputValue())
+      const time = await text('#time')
+      await click('#change-bar')
+      await click('#scan-history')
+      await el('#history').waitFor()
+      assert.equal(await text('#time'), time)
+      assert.equal(await el('#series-bars button').count(), 32)
+      await visual('history')
+      await click('#series-bars button:first-child')
+      assert.match(await text('#series-caption'), /16 → 17/)
+      const receipt = page.waitForEvent('download')
+      await click('#save-history')
+      const download = await receipt
+      const path = join(output, download.suggestedFilename())
+      await download.saveAs(path)
+      const history = JSON.parse(await readFile(path, 'utf8'))
+      assert.equal(history.density_multiplier, historyDensity)
+      assert.equal(history.intervals.length, 32)
+      assert.ok(history.counts.returning > 0)
+      assert.equal(
+        history.counts.returning,
+        history.sites.reduce((n, r) => n + r.return_steps.length, 0),
+      )
+      assert.equal(
+        history.counts.turned,
+        history.intervals.reduce((n, r) => n + r.turned, 0),
+      )
+      assert.equal(
+        await el('#series-sites button:first-child').getAttribute('data-node'),
+        String(history.sites[0].node),
+      )
+      await click('#back-changes')
+      await click('#scan-history')
+      const loc = await text('#series-sites button:first-child span')
+      await click('#series-sites button:first-child')
+      assert.equal((await text('#coord')).replace(/\s+/g, ' '), loc.replace(/\s+/g, ' '))
+      await click('#compare')
       await click('#examples')
       await act('#previous-map')
       assert.match(await text('#seed'), /2026/)
@@ -196,6 +237,7 @@ async function check({ mobile = false, cpu = false } = {}) {
     await visual('comparison')
     await click('#change-bar')
     await visual('changes')
+    assert.ok(await el('#scan-history').isDisabled())
     const comparisonDownload = page.waitForEvent('download')
     await click('#save-changes')
     const comparison = await comparisonDownload
@@ -206,6 +248,7 @@ async function check({ mobile = false, cpu = false } = {}) {
     assert.equal(delta.reference.worldStep, 12)
     assert.equal(delta.current.worldStep, 13)
     comparisonDensity = Number(await el('#density').inputValue())
+    assert.equal(delta.density_multiplier, comparisonDensity)
     const shown = (await el('#comparison-counts strong').allTextContents()).map((s) =>
       Number(s.replaceAll(',', '')),
     )
@@ -236,6 +279,14 @@ async function check({ mobile = false, cpu = false } = {}) {
     const nextSite = await text('#event-list button:first-child span')
     await click('#event-list button:first-child')
     assert.equal(await text('#coord'), nextSite)
+    await act('#next')
+    await click('#change-bar')
+    await click('#scan-history')
+    await el('#history').waitFor()
+    assert.equal(await el('#series-bars button').count(), 2)
+    await visual('history')
+    await click('#history .dismiss')
+    await act('#previous')
     await click('#change-bar')
     await click('#unpin')
     assert.equal(await el('#change-bar').isVisible(), false)
@@ -297,8 +348,11 @@ async function check({ mobile = false, cpu = false } = {}) {
     }
     await click('#o-grid')
     await click('#o-wind')
-    await el('#density').selectOption('1')
-    await ready()
+    for (const density of ['0.25', '12', '4', '1']) {
+      await el('#density').selectOption(density)
+      await ready()
+      assert.equal(await el('#density').inputValue(), density)
+    }
     await visual('flat')
     await click('#o-grid')
     await click('#o-wind')
@@ -496,6 +550,16 @@ async function compareCLI() {
   const result = compareDates(current, reference.worldStep, comparisonDensity)
   assert.ok(JSON.stringify(result) === expected, 'Node and browser differ for ' + saved)
   console.log('Node reproduced the river comparison byte for byte')
+  const historyName = (await readdir(output)).find((x) => x.endsWith('-history.json'))
+  const historyText = await readFile(join(output, historyName), 'utf8')
+  const report = JSON.parse(historyText)
+  const { riverHistory } = await import(url('world-engine.mjs'))
+  assert.ok(
+    JSON.stringify(riverHistory(report.current, report.reference.windows.at(-1).step, historyDensity)) ===
+      historyText,
+    'History changed when replayed in Node',
+  )
+  console.log('Node reproduced the 32-step river history byte for byte')
 }
 await check()
 await check({ mobile: true, cpu: true })

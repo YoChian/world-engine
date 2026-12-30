@@ -9,7 +9,18 @@ import { section, supported } from '../nesting/section.ts'
 import { margins } from '../cartography/colors.ts'
 import { YEAR } from '../engine/fields.ts'
 import { destinations, shortArea } from './profile.ts'
-import { coord, dialog, distance, duration, format, get, label, precise } from './dom.ts'
+import {
+  coord,
+  dialog,
+  distance,
+  duration,
+  format,
+  get,
+  label,
+  precise,
+  elevation,
+  depthLabel,
+} from './dom.ts'
 
 export const patterns = { continents: '多大陆', islands: '群岛', supercontinent: '超大陆' }
 export const qualities = { quick: '快速', standard: '标准', fine: '精细' }
@@ -28,7 +39,7 @@ export function inspector(view: View) {
   if (!f || !p || !view.selected) return
   const { level } = f
   label('coord', coord(view.selected, level >= 3 ? 5 : level ? 4 : 2))
-  const height = format(p.z, level >= 3 ? 1 : 0)
+  const height = elevation(p.z, level >= 3 ? 1 : 0)
   get('elevation').innerHTML = height + ' <small>m</small>'
   const habitat = p.river ? '河道' : biomes[p.bi]
   label('habitat', habitat)
@@ -46,7 +57,7 @@ export function inspector(view: View) {
         ['年均气温', format(p.temperature, 1), '°C'],
         ['年降水量', format(p.rain), 'mm'],
         ...(p.marine || p.river || p.lake
-          ? [[p.river ? '水深估值' : '水深', precise(p.depth), 'm']]
+          ? [[p.river ? '水深估值' : '水深', depthLabel(p.depth), 'm']]
           : [
               [
                 '节点流量',
@@ -97,9 +108,9 @@ export function detailReport(f: Frame, p: Sample, site: Place) {
   const sectionData: [string, string][] = []
   if (p.river)
     sectionData.push(
-      ['河面高程', precise(p.z + p.depth) + ' m'],
-      ['选点水深', precise(p.depth) + ' m'],
-      ['重建前地表', precise(p.solverZ) + ' m'],
+      ['河面高程', elevation(p.z + p.depth, 2) + ' m'],
+      ['选点水深', depthLabel(p.depth) + ' m'],
+      ['重建前地表', elevation(p.solverZ, 2) + ' m'],
     )
   if (p.river || flow >= f.rivers.gate)
     sectionData.push(
@@ -117,8 +128,8 @@ export function detailReport(f: Frame, p: Sample, site: Place) {
     table('地表与地壳', [
       ['位置', coord(site, 6)],
       ['地貌分类', p.river ? '河道' : biomes[p.bi]],
-      [p.river ? '河床高程' : '地表高程', precise(p.z) + ' m'],
-      ...(p.marine || p.lake ? [['水深', precise(p.depth) + ' m'] as [string, string]] : []),
+      [p.river ? '河床高程' : '地表高程', elevation(p.z, 2) + ' m'],
+      ...(p.marine || p.lake ? [['水深', depthLabel(p.depth) + ' m'] as [string, string]] : []),
       ...extra,
       ['岩性指数', precise(p.rock)],
       ['构造抬升率', format(p.uplift, 4) + ' mm/年'],
@@ -179,7 +190,7 @@ export function summaryReport(view: View) {
       ['海洋面积', area(s.ocean) + ' · ' + percent(s.ocean / s.total)],
       ['陆域面积（含湖泊）', area(s.land) + ' · ' + percent(s.land / s.total)],
       ['估算湖泊面积', area(s.lakes)],
-      ['最低至最高', format(f.terrain.min, 1) + ' 至 ' + format(f.terrain.max, 1) + ' m'],
+      ['最低至最高', elevation(f.terrain.min, 1) + ' 至 ' + elevation(f.terrain.max, 1) + ' m'],
       ['陆域平均气温', s.land ? format(s.meanTemp, 1) + ' °C' : '—'],
       ['陆域平均年降水', s.land ? format(s.meanRain) + ' mm' : '—'],
     ]) +

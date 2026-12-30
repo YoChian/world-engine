@@ -20,7 +20,7 @@
 
 ## 比较河流
 
-选「示例 → 河口平原」，按「对比」固定参照，再推进几步。粉点代表同一节点的主要下游改变。点击上方的「详情」，可以筛选只越过流量显示门槛的支流、改变方向的河段和入海终点偏移的节点，按流量定位并保存[两期对比数据](docs/changes.md)。
+选「示例 → 河口平原」，按「对比」固定参照，再推进几步。粉点代表同一节点的主要下游改变。点击上方的「详情」，可以筛选只越过流量显示门槛的支流、改变方向的河段和入海终点偏移的节点，按流量定位并保存[两期对比数据](docs/changes.md)。相隔两步以上时，点「逐步检查」查看换向次数和折返点。河口示例可以固定第 16 步，把时间轴拖到 6 万年，再查看中间 32 步的变化。
 
 想知道水从哪里来，选中一条河，点「追踪水系」。地图高亮各处的来水贡献。「纵剖面」可沿主干看高程和流量，并回到选中的测点。多流向下，同一片坡面可能同时给不同河流供水。[汇水区和主干定义](docs/drainage.md)解释了面积与流量的口径。
 
@@ -72,10 +72,11 @@ node world-engine.mjs --out output/bank --at river --at river --at river --at ba
 ```sh
 npm ci
 npm run verify:all
+npm run verify:reports
 npm run browser
 ```
 
 - `npm run build` 重建两个生成器页面和单文件模块。`npm run examples` 重新计算示例预览，之后执行构建把预览嵌入页面。Alsea 对照由 `npm run validate:alsea` 单独重建。
-- `npm run verify:all` 检查类型、运行测试、构建并复算 Alsea。浏览器测试使用本机 Chrome，测试输出在 `.preview/`，可设置 `BROWSER_CHANNEL=msedge`。其他长试验、复验方式及结果见[验证索引](docs/validation.md)。
+- `npm run verify:all` 检查类型、运行测试、构建并复算 Alsea。`npm run verify:reports` 交叉检查已有的专项试验记录。浏览器测试使用本机 Chrome，测试输出在 `.preview/`，可设置 `BROWSER_CHANNEL=msedge`。其他长试验、复验方式及结果见[验证索引](docs/validation.md)。
 - 原来的独立区域模拟器保留在 [region.html](region.html)，另有[实验说明](docs/region.md)。真实地形和水文数据的来源、处理和使用条件见 [Alsea 数据](validation/README.md)、[径流数据](docs/runoff.md)与[断面数据](docs/hydraulic.md)。运行时依赖许可随离线文件内嵌。
 - 本地 Git 中有 `v0.1.0` 至 `v0.3.0` 的早期版本和 `checkpoint/*` 阶段标签。用 `git log --oneline --decorate` 查询。要保留当前工作区，可用 `git archive --format=zip --output=../world-engine-comparison.zip checkpoint/comparison` 导出独立旧版本。

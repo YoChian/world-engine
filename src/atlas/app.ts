@@ -1,6 +1,8 @@
 import { type Result, type Job, type Settings } from './protocol.ts'
 import { gallery, type Sample } from './gallery.ts'
 import { compareReport, compareState } from './comparison.ts'
+import { showHistory } from './history.ts'
+import type { Series } from './epochs.ts'
 import {
   type Recipe,
   recipe,
@@ -53,6 +55,7 @@ let counter = 0,
   playing = false,
   timer = 0
 let busy: Job | undefined, worker: Worker | undefined
+const histories = new WeakMap<object, Series>()
 let reset = false,
   target: Place | undefined
 let cinematic = false
@@ -144,7 +147,9 @@ function fail(e: unknown) {
 }
 function progress(m: Result) {
   const el = get('pending').querySelector('span')!
-  if (m.kind === 'packing') {
+  if (m.kind === 'scanning') {
+    el.textContent = '逐步检查河网 · ' + m.index + ' / ' + m.total
+  } else if (m.kind === 'packing') {
     el.textContent = '打包地形数据 · ' + m.index + ' / ' + m.total
     label('phase-note', el.textContent)
     get('fill').style.width = (100 * m.index) / m.total + '%'
@@ -239,6 +244,7 @@ async function receive(msg: Result) {
   try {
     switch (msg.kind) {
       case 'progress':
+      case 'scanning':
       case 'packing':
       case 'drawing':
         return progress(msg)
@@ -246,6 +252,13 @@ async function receive(msg: Result) {
         return fail(msg.message)
       case 'ready':
         return ready(msg.frame, busy)
+      case 'history':
+        complete()
+        if (view.difference) {
+          histories.set(view.difference, msg.series)
+          showHistory(view, filename(), msg.series)
+        }
+        return
       case 'trace':
         if (tracing && view.probe?.i === msg.trace.gauge) {
           frame().trace = msg.trace
@@ -485,6 +498,23 @@ button('compare').onclick = () => {
 }
 button('change-bar').onclick = () => {
   if (!busy && !playing && view.difference) compareReport(view, filename())
+}
+button('scan-history').onclick = () => {
+  const d = view.difference
+  if (!d || busy || playing) return
+  dialog('changes').close()
+  const cached = histories.get(d)
+  if (cached) return showHistory(view, filename(), cached)
+  const f = frame()
+  submit({
+    id: ++counter,
+    kind: 'history',
+    recipe: f.recipe,
+    referenceStep: d.before,
+    density: f.density,
+    layer: f.layer,
+    relief: f.relief,
+  })
 }
 button('more').onclick = () => {
   halt()

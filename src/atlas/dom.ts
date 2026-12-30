@@ -7,8 +7,17 @@ export const dialog = (id: string) => get(id) as HTMLDialogElement
 export const label = (id: string, text: string) => {
   get(id).textContent = text
 }
-export const format = (x: number, digits = 0) =>
-  x.toLocaleString('en-US', { maximumFractionDigits: digits })
+export function format(x: number, digits = 0) {
+  const value = x.toLocaleString('en-US', { maximumFractionDigits: digits })
+  return value === '-0' ? '0' : value
+}
+// A shoreline pick is often just a few ulps below the sea datum. Do not
+// imply a measured negative zero, or show a positive water column as dry.
+export function elevation(x: number, digits = 0) {
+  if (x !== 0 && Math.abs(x) < 0.005) return '≈0'
+  return format(x, Math.abs(x) < 1 ? 2 : digits)
+}
+export const depthLabel = (x: number) => (x > 0 && x < 0.01 ? '＜0.01' : format(x, 2))
 export const precise = (x: number) =>
   Math.abs(x) < 1e-8 ? '0' : Math.abs(x) < 0.01 ? x.toPrecision(2) : format(x, 2)
 export const coord = (p: Place, digits = 2) =>

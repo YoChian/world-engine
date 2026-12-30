@@ -5,6 +5,20 @@ import { version } from '../src/version.ts'
 import { Atlas } from '../src/atlas/session.ts'
 import { worldDefaults } from '../src/planet/settings.ts'
 import { riverSite } from '../src/nesting/inspect.ts'
+import { elevation, depthLabel, format } from '../src/atlas/dom.ts'
+
+test('A shoreline readout distinguishes small real depths, the datum and rounding noise', () => {
+  assert.equal(elevation(-0.00000000001), '≈0')
+  assert.equal(elevation(-0), '0')
+  assert.equal(elevation(-0.37), '-0.37')
+  assert.equal(elevation(0), '0')
+  assert.equal(elevation(1704.77, 1), '1,704.8')
+  assert.equal(depthLabel(0.00000000001), '＜0.01')
+  assert.equal(depthLabel(0.021), '0.02')
+  assert.equal(depthLabel(0), '0')
+  assert.equal(format(-0.00002, 3), '0')
+  assert.equal(format(-0.00052, 3), '-0.001')
+})
 
 test('Recipe schema and generating engine are separate, with an explicit warning on conversion', () => {
   const s = recipe()

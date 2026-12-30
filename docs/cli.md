@@ -12,6 +12,7 @@ node world-engine.mjs --out output/bank --at river --at river --at river --at ba
 node world-engine.mjs --out output/ice --quality quick --at=-75,-89.5,16 --layer height
 node world-engine.mjs --out output/replay --recipe examples/bank.world.json --formats tiff,rivers,glb
 node world-engine.mjs --out output/delta --recipe examples/estuary.world.json --compare-step 8 --formats recipe
+node world-engine.mjs --out output/history --recipe examples/estuary.world.json --history-from 48 --density 4 --formats recipe
 ```
 
 运行 `node world-engine.mjs --help` 查看所有图层。使用源码时可把 `node world-engine.mjs` 换成 `npm run generate --`。命令按给定顺序计算所有上游窗口，导出最后一层。路径只在本机读取与写入。输出目录已存在时直接退出。任务正常完成后写入 `manifest.json`，包括生成器版本、参数、投影、网格、模型统计和其他文件的长度与 SHA-256。如果没有清单，应视为未完成。
@@ -25,8 +26,9 @@ node world-engine.mjs --out output/delta --recipe examples/estuary.world.json --
 | `--width` | 栅格宽度默认为 2048，范围 64 至 4096，须为 4 的倍数。高度按全球 2∶1 或窗口 4∶3 自动确定。 |
 | `--formats` | 默认地表贴图 texture、浮点高程 tiff、河网 rivers 和三维模型 glb，另有 16 位高度图 png16、水深 depth、水体分类 mask、原始网格 fields。all 保存全部，recipe 只保存配方与清单。见[格式与单位](exports.md)。 |
 | `--layer`、`--flat-shading` | 选择地表贴图与三维顶点的色彩主题，默认 natural。后者关闭纹理地形阴影。贴图始终不含标注、矢量线和河面覆盖，浏览器另提供叠加整图与视角截图。 |
-| `--density` | 河网提取流量门槛的乘数，可选 0.25、1、4、12，越小保留越多支流。 |
+| `--density` | 河网提取流量门槛的乘数，0.25、1、4、12 分别为精细、丰富、适中、稀疏。命令行和代码默认 1，页面默认 4。比较结果时须同档。 |
 | `--compare-step` | 额外写出最后一层的[河网变化 JSON](changes.md)。参照步数在全球取 0 至 30，子窗口取 0 至 64。其它层的时间和选点保持不变。 |
+| `--history-from` | 在最后一层对参照步和当前步之间的所有时刻做[逐步检查](changes.md)。至少相隔两步，始终从早到晚分析。可以与 --compare-step 一起使用。 |
 
 批量处理局部地形时，可从清单读取 [connections.warnings](exports.md)。单独河槽缺失、实际主支断开、入口未到达目标、河口隔离会分别记录并在终端提示。文件均写完后命令仍正常返回，便于保留问题现场。
 

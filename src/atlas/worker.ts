@@ -4,9 +4,9 @@ import { frame } from './frame.ts'
 import { traceAt, traceMask } from './tracing.ts'
 import { Grid } from '../cartography/grid.ts'
 import { Texture } from '../cartography/texture.ts'
-import { layers } from '../cartography/colors.ts'
-import { Files } from '../export/files.ts'
+import { Files, validateOptions } from '../export/files.ts'
 import { terrainArchive } from '../export/archive.ts'
+import { riverHistory } from './epochs.ts'
 
 const sim = new Atlas()
 let cache: Texture | undefined
@@ -21,7 +21,14 @@ function send(message: Result) {
 }
 async function run(job: Job) {
   const { id, layer, relief, density } = job
-  if (!Object.hasOwn(layers, layer) || ![0.25, 1, 4, 12].includes(density)) throw Error('图层设置无效')
+  validateOptions({ density, layer }, job.recipe.windows.length)
+  if (job.kind === 'history') {
+    const series = riverHistory(job.recipe, job.referenceStep, density, sim, (index, total) =>
+      send({ id, kind: 'scanning', index, total }),
+    )
+    send({ id, kind: 'history', series })
+    return
+  }
   for (const progress of sim.select(job.recipe)) send({ kind: 'progress', progress, id })
   const p = sim.model,
     r = sim.active!

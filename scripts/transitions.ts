@@ -14,14 +14,25 @@ import {
   type WorldConfig,
 } from '../src/api.ts'
 import { faceWidths } from '../src/engine/hillslopes.ts'
+import { prng } from '../src/engine/mesh.ts'
 import { Bearings, crestAngles, combine } from '../src/analysis/orientation.ts'
 import { distances, trials } from './joins.ts'
 import type { ReliefJoin } from '../src/nesting/fields.ts'
 
 type Scenario = Pick<WorldConfig, 'seed' | 'pattern'> & { target: 'river' | 'peak' }
 const held = process.argv.includes('--holdout')
-const path = 'validation/' + (held ? 'alignment' : 'orientation-standard') + '.json'
-const scenarios: Scenario[] = JSON.parse(readFileSync(path, 'utf8')).cases
+const fresh = process.argv.includes('--new')
+const path = fresh
+  ? 'prng(0x384c1c07)'
+  : 'validation/' + (held ? 'alignment' : 'orientation-standard') + '.json'
+const random = prng(0x384c1c07)
+const scenarios: Scenario[] = fresh
+  ? Array.from({ length: 36 }, (_, i) => ({
+      seed: Math.floor(random() * 0x80000000),
+      pattern: (['continents', 'islands', 'supercontinent'] as const)[i % 3],
+      target: i % 2 ? 'peak' : 'river',
+    }))
+  : JSON.parse(readFileSync(path, 'utf8')).cases
 const limit = process.argv.includes('--smoke') ? 2 : scenarios.length
 const bands = ['oneToThree', 'threeToSix', 'sixToTwelve', 'interior', 'allOverOne']
 const bucket = (d: number) => (d <= 3 ? 0 : d <= 6 ? 1 : d <= 12 ? 2 : 3)
@@ -112,7 +123,15 @@ const summary = [1, 2, 3, 4].flatMap((level) =>
     return { level, trial, profiles, rms }
   }),
 )
-const result = { source: path, limit, summary }
+// Store the weighted vector by world and band so that paired resampling
+// never treats correlated crests or nested windows as independent data.
+const samples = data.map(({ level, trial, stats }, i) => ({
+  seed: scenarios[Math.floor(i / (4 * Object.keys(trials).length))].seed,
+  level,
+  trial,
+  outer: stats.axes.slice(0, 2).map((b) => [b.moments[0].cos, b.moments[0].sin, b.weight]),
+}))
+const result = { source: path, limit, summary, samples }
 for (const x of summary)
   console.log(
     x.level,
@@ -122,6 +141,6 @@ for (const x of summary)
   )
 if (limit === scenarios.length)
   writeFileSync(
-    'validation/transitions' + (held ? '-holdout' : '') + '.json',
-    JSON.stringify(result, null, 2) + '\n',
+    'validation/transitions' + (fresh ? '-new' : held ? '-holdout' : '') + '.json',
+    JSON.stringify(result) + '\n',
   )
