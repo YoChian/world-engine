@@ -8,6 +8,7 @@
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "check": "tsc --noEmit",
     "verify": "npm run check && npm test && npm run build",
+    "browser": "node scripts/browser.mjs",
     "verify:all": "npm run verify && npm run validate:alsea",
     "experiment": "node --experimental-strip-types scripts/experiment.ts",
     "scale": "node --experimental-strip-types scripts/scale.ts",
@@ -29,6 +30,7 @@
     "@types/delaunator": "5.0.3",
     "@types/node": "24.10.1",
     "esbuild": "0.25.12",
+    "playwright-core": "1.66.1",
     "prettier": "3.6.2",
     "typescript": "5.9.3"
   }

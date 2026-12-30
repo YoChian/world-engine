@@ -1,0 +1,225 @@
+import { chromium } from 'playwright-core'
+import assert from 'node:assert/strict'
+import { mkdir, readFile, stat } from 'node:fs/promises'
+import { resolve, join } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+process.chdir(fileURLToPath(new URL('../', import.meta.url)))
+const target = resolve(process.env.WORLD_DIR || '.')
+const output = resolve('.preview', 'browser-' + Date.now())
+await mkdir(output, { recursive: true })
+const channel = process.env.BROWSER_CHANNEL || 'chrome'
+const url = (file) => pathToFileURL(join(target, file)).toString()
+console.log('Offline test artifacts', output)
+const errors = []
+async function check({ mobile = false, cpu = false } = {}) {
+  const browser = await chromium.launch({ channel, headless: true, args: cpu ? ['--disable-webgl'] : [] })
+  const context = await browser.newContext({
+    hasTouch: mobile,
+    isMobile: mobile,
+    viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+    acceptDownloads: true,
+    offline: true,
+  })
+  const page = await context.newPage()
+  page.setDefaultTimeout(80000)
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text())
+  })
+  page.on('request', (r) => {
+    if (/^https?:/.test(r.url())) errors.push('Unexpected network access ' + r.url())
+  })
+  const el = (sel) => page.locator(sel)
+  const click = async (sel) => (mobile ? el(sel).tap() : el(sel).click())
+  const text = (sel) => el(sel).innerText()
+  const ready = async () => {
+    await page.waitForFunction(
+      () => !document.querySelector('#export').disabled && document.querySelector('#loading').hidden,
+    )
+    assert.deepEqual(errors, [])
+  }
+  const act = async (sel) => {
+    await click(sel)
+    await ready()
+  }
+  const visual = async (name) => {
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    )
+    const file = join(output, (mobile ? 'mobile-' : '') + name + '.png')
+    await page.screenshot({ path: file, animations: 'disabled' })
+    assert.ok((await stat(file)).size > 22000)
+  }
+  async function save(fmt, prefix, width = '1024') {
+    await click('#export')
+    await el('#export-width').selectOption(width)
+    const incoming = page.waitForEvent('download')
+    await click('[data-format=' + fmt + ']')
+    const item = await incoming,
+      file = join(output, prefix + '-' + item.suggestedFilename())
+    await item.saveAs(file)
+    await ready()
+    const length = (await stat(file)).size
+    assert.ok(length >= 100)
+    console.log(fmt, item.suggestedFilename(), length)
+    return file
+  }
+  try {
+    await page.goto(url('index.html'))
+    await ready()
+    await visual('globe')
+    if (mobile) {
+      await click('#toggle-tools')
+      await act('[data-layer=rain]')
+      await act('#mobile-enter')
+      await click('[data-mode=terrain]')
+      await visual('terrain')
+      await click('#summary')
+      assert.match(await text('#data'), /CPU/)
+      await click('#report .dismiss')
+      await click('#toggle-info')
+      await click('[data-site=river]')
+      await click('[data-mode=flat]')
+      await page.touchscreen.tap(192, 329)
+      await click('#toggle-tools')
+      await click('#settings')
+      await el('#seed-input').fill('711')
+      await el('[name=quality]').selectOption('quick')
+      await act('#editor button[type=submit]')
+      assert.match(await text('#seed'), /711/)
+      await page.setViewportSize({ width: 844, height: 390 })
+      await visual('landscape')
+      return
+    }
+    assert.equal(await text('#coord'), '7.50°S  73.49°W'.replace('  ', ' '))
+    const old = await text('#metrics')
+    await act('#next')
+    await act('#previous')
+    assert.equal(await text('#metrics'), old)
+    const clock = await text('#time')
+    await click('#play')
+    await page.waitForFunction((start) => document.getElementById('time').innerText !== start, clock)
+    await click('#play')
+    await ready()
+    await el('#timeline').fill('12')
+    await ready()
+    assert.equal(await text('#time'), clock)
+    await save('screenshot', 'planet')
+    await save('glb', 'planet')
+    await save('tiff', 'planet')
+    await save('rivers', 'planet')
+    await save('png16', 'planet')
+    await save('map', 'planet')
+    await click('[data-mode=flat]')
+    for (const layer of [
+      'height',
+      'plates',
+      'age',
+      'uplift',
+      'rock',
+      'temperature',
+      'rain',
+      'water',
+      'biome',
+      'erosion',
+      'sediment',
+      'natural',
+    ]) {
+      await act('[data-layer=' + layer + ']')
+      assert.equal(await el('[data-layer=' + layer + ']').getAttribute('aria-pressed'), 'true')
+      if (layer === 'plates') {
+        await click('#o-velocity')
+        await visual(layer)
+      }
+    }
+    await click('#o-grid')
+    await click('#o-wind')
+    await el('#density').selectOption('1')
+    await ready()
+    await visual('flat')
+    await click('#o-grid')
+    await click('#o-wind')
+    await click('[data-mode=globe]')
+    await page.mouse.move(711, 432)
+    await page.mouse.down()
+    await page.mouse.move(570, 473, { steps: 8 })
+    await page.mouse.up()
+    await page.mouse.wheel(0, -350)
+    await page.mouse.click(680, 411)
+    assert.notEqual(await text('#metrics'), old)
+    await click('#reset')
+    await click('[data-site=peak]')
+    await act('#enter')
+    await visual('province')
+    await click('[data-mode=terrain]')
+    await visual('terrain')
+    await click('#water')
+    await el('#height-factor').fill('3')
+    const point = await text('#coord')
+    await page.mouse.click(674, 410)
+    assert.notEqual(await text('#coord'), point)
+    await click('[data-mode=flat]')
+    await act('#trail button:first-child')
+    await click('[data-site=river]')
+    for (let level = 1; level <= 4; level++) {
+      await act('#enter')
+      assert.equal(await el('#trail button').count(), level)
+      await visual('river-' + level)
+      if (level < 4) await click('[data-site=river]')
+    }
+    await click('#summary')
+    assert.match(await text('#data'), /跨界河道/)
+    await click('#report .dismiss')
+    await click('#more')
+    assert.match(await text('#data'), /节点/)
+    await click('#report .dismiss')
+    const recipe = await save('recipe', 'tile')
+    const raster = await save('tiff', 'tile')
+    await save('png16', 'tile')
+    await save('map', 'tile', '2048')
+    await save('rivers', 'tile')
+    await save('glb', 'tile')
+    const mesh = JSON.parse(await readFile(await save('fields', 'tile'), 'utf8'))
+    assert.equal(mesh.domain.level, 4)
+    assert.equal(mesh.fields.height_m.length, mesh.domain.n)
+    assert.deepEqual(mesh.recipe, JSON.parse(await readFile(recipe, 'utf8')))
+    await act('#trail button:first-child')
+    await el('#file').setInputFiles({
+      name: 'bad.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from('{}'),
+    })
+    await page.waitForFunction(() =>
+      document.getElementById('toast').textContent.includes('世界配方 JSON'),
+    )
+    await el('#file').setInputFiles(recipe)
+    await page.waitForFunction(() => document.querySelectorAll('#trail button').length === 4)
+    await ready()
+    const restored = await save('tiff', 'restored')
+    assert.ok((await readFile(restored)).equals(await readFile(raster)), 'Reconstructed DEM changed')
+    await act('#trail button:first-child')
+    await click('#goto')
+    await el('[name=lon]').fill('179.999')
+    await el('[name=lat]').fill('90')
+    await click('#coordinates button[type=submit]')
+    await act('#enter')
+    assert.match(await text('#coord'), /90.0+°N/)
+    await visual('pole')
+    await click('#help')
+    assert.equal(await el('#guide a').count(), 2)
+    await click('#guide .dismiss')
+    for (const name of ['region', 'alsea']) {
+      await page.goto(url(name + '.html'))
+      await page.waitForFunction(() => document.querySelectorAll('canvas,svg').length > 0)
+      await page.waitForTimeout(900)
+      await visual(name)
+    }
+  } finally {
+    assert.deepEqual(errors, [])
+    await context.close()
+    await browser.close()
+  }
+}
+await check()
+await check({ mobile: true, cpu: true })
+console.log('Offline atlas checks passed')

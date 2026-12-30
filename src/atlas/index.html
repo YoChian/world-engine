@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#08121c" />
+    <meta name="color-scheme" content="dark" />
+    <title>World Engine · 行星地貌生成器</title>
+    <style>
+      /*STYLE*/
+    </style>
+    <!--CREDITS-->
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg class="brandmark" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="emblem" x1="0" x2=".8" y1="0" y2="1">
+              <stop stop-color="#b3ffe7" />
+              <stop offset="1" stop-color="#4acdc8" />
+            </linearGradient>
+          </defs>
+          <g stroke="url(#emblem)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M4 25a18 18 0 1 1 35-4M7 31l8-11 4 4 7-11 12 14M11 35l5-6 4 4 7-11 8 10M16 38l5-1 6-7 4 5M24 39l3-1"
+            />
+          </g>
+        </svg>
+        <div>
+          <h1>World Engine</h1>
+          <span>行星地貌生成器</span>
+        </div>
+      </div>
+      <nav id="modes" aria-label="视图">
+        <button data-mode="globe" aria-pressed="true" data-icon="globe">球面</button>
+        <button data-mode="flat" aria-pressed="false" data-icon="map">平面</button>
+        <button data-mode="terrain" hidden aria-pressed="false" data-icon="terrain">三维</button>
+      </nav>
+      <div class="actions">
+        <button
+          id="help"
+          class="icon-btn"
+          data-icon="help"
+          title="使用与模型说明"
+          aria-label="使用与模型说明"
+        ></button>
+        <span class="divider"></span>
+        <button id="import" class="bare" title="导入配方" data-icon="upload" aria-label="导入配方">
+          <span>导入</span>
+        </button>
+        <button id="export" class="outlined" title="导出地图和数据" data-icon="download" disabled>
+          导出
+        </button>
+        <input id="file" type="file" accept=".json,application/json" hidden />
+      </div>
+    </header>
+    <main id="stage" aria-label="地形地图">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <canvas id="webgl" aria-hidden="true"></canvas>
+      <canvas id="picture" aria-hidden="true" hidden></canvas>
+      <canvas
+        id="hud"
+        tabindex="0"
+        role="application"
+        aria-label="世界地图，可拖动、缩放、点选。方向键移动，加减键缩放，Home 复位"
+      ></canvas>
+      <div id="bounds"></div>
+      <div id="loading" role="status">
+        <div id="orb" aria-hidden="true"><span></span><span></span><span></span></div>
+        <strong id="phase">正在构建星球</strong>
+        <div class="meter"><i id="fill"></i></div>
+        <small id="phase-note">生成球面网格与初始地壳</small>
+        <button id="cancel" class="link" hidden>取消</button>
+      </div>
+      <div id="pending" hidden role="status">
+        <i class="spinner"></i><span>正在演化</span
+        ><button
+          class="icon-btn"
+          id="abort"
+          title="取消"
+          data-icon="close"
+          aria-label="取消任务"
+        ></button>
+      </div>
+      <div id="scrim" hidden></div>
+      <div id="trail" aria-label="地图层级"></div>
+      <aside id="tools" class="panel" aria-label="地图设置">
+        <div class="handle"></div>
+        <div class="seedline">
+          <div>
+            <small id="world-type">多大陆 · 标准</small>
+            <button class="seed" id="settings" title="编辑世界参数">
+              <span id="seed">世界 2026</span><i data-icon="sliders"></i>
+            </button>
+          </div>
+          <button
+            id="random"
+            class="square"
+            title="随机种子生成新世界"
+            data-icon="shuffle"
+            aria-label="随机种子生成新世界"
+          ></button>
+          <button
+            class="mobile icon-btn close-panel"
+            data-icon="close"
+            title="收起"
+            aria-label="收起"
+          ></button>
+        </div>
+        <section class="layer-section">
+          <div class="caption">地图图层<span id="count-layers"></span></div>
+          <div id="layers" role="group" aria-label="地图图层"></div>
+        </section>
+        <section class="toggles">
+          <div class="caption">叠加显示</div>
+          <div id="options"></div>
+          <div id="river-controls">
+            <label for="density">河网密度</label>
+            <select id="density" aria-label="河网密度">
+              <option value="12">稀疏</option>
+              <option value="4" selected>适中</option>
+              <option value="1">丰富</option>
+              <option value=".25">精细</option>
+            </select>
+          </div>
+        </section>
+      </aside>
+      <aside id="inspector" class="panel" aria-label="选点信息">
+        <div class="handle"></div>
+        <div class="eyebrow">
+          <i data-icon="target"></i><span>选点信息</span>
+          <button id="goto" data-icon="locate" class="link" title="输入经纬度">定位</button>
+          <button
+            class="mobile icon-btn close-panel"
+            data-icon="close"
+            title="收起"
+            aria-label="收起"
+          ></button>
+        </div>
+        <div id="point">
+          <div id="coord">—</div>
+          <div class="elevation">
+            <strong id="elevation">—</strong><span id="habitat" class="badge"></span>
+          </div>
+        </div>
+        <div id="metrics"></div>
+        <button id="more" class="more" data-end="right">查看详细数据</button>
+        <section class="jumps">
+          <div class="caption">快速前往</div>
+          <div id="sites">
+            <button data-site="peak" data-icon="peak">山峰</button>
+            <button data-site="river" data-icon="river">干流</button>
+            <button data-site="coast" data-icon="coast">河口</button>
+            <button data-site="uplift" data-icon="layers">抬升</button>
+          </div>
+        </section>
+        <button class="primary" id="enter" data-end="in" disabled>
+          <span>进入大区</span><small>1,200 × 900 km</small>
+        </button>
+      </aside>
+      <div id="mobile-bar" class="mobile">
+        <button id="toggle-tools" class="square" data-icon="layers" aria-label="地图图层和参数"></button>
+        <button id="toggle-info" data-end="up" aria-label="展开选点信息"><span>选点信息</span></button>
+        <button id="mobile-enter" class="primary" data-end="in" disabled><span>进入大区</span></button>
+      </div>
+      <div id="legend" hidden></div>
+      <div id="navigation">
+        <button
+          id="focus"
+          class="square"
+          title="回到选点"
+          data-icon="target"
+          aria-label="回到选点"
+        ></button>
+        <div>
+          <button id="plus" title="放大" data-icon="plus" aria-label="放大"></button>
+          <button id="reset" title="复位视图" data-icon="reset" aria-label="复位视图"></button>
+          <button id="minus" title="缩小" data-icon="minus" aria-label="缩小"></button>
+        </div>
+      </div>
+      <div id="terrain-tools" hidden>
+        <label for="height-factor">高程夸张</label
+        ><input id="height-factor" type="range" min="1" max="40" value="1" /><output
+          id="height-factor-label"
+          >1×</output
+        >
+        <label><input type="checkbox" id="water" checked />水面</label>
+      </div>
+      <div id="map-foot">
+        <div id="mapscale"></div>
+        <span id="position">拖动旋转 · 滚轮缩放 · 点击选点</span>
+      </div>
+      <div id="toast" role="status" hidden></div>
+    </main>
+    <footer>
+      <div id="clock">
+        <div class="playgroup">
+          <button
+            id="previous"
+            class="icon-btn"
+            data-icon="previous"
+            title="后退一步"
+            aria-label="后退一步"
+          ></button>
+          <button id="play" data-icon="play" title="播放" aria-label="播放" disabled></button>
+          <button
+            id="next"
+            class="icon-btn"
+            data-icon="next"
+            title="前进一步"
+            aria-label="前进一步"
+          ></button>
+        </div>
+        <div class="time-display">
+          <small id="timeline-title">行星演化</small><strong id="time">2,400 万年</strong>
+        </div>
+      </div>
+      <div class="ruler">
+        <input id="timeline" type="range" min="0" max="30" value="12" aria-label="演化时间" disabled />
+        <div id="ticks" aria-hidden="true"></div>
+      </div>
+      <button id="summary" class="summary-btn" data-icon="chart" data-end="right" disabled>
+        <span>世界概览</span>
+      </button>
+    </footer>
+    <dialog id="config">
+      <form id="editor">
+        <div class="dialog-head">
+          <h2>生成世界</h2>
+          <button type="button" class="icon-btn dismiss" data-icon="close" aria-label="关闭"></button>
+        </div>
+        <div class="dialog-body">
+          <label class="input-label" for="seed-input">随机种子</label>
+          <div class="row">
+            <input
+              type="number"
+              id="seed-input"
+              name="seed"
+              min="0"
+              max="2147483647"
+              step="1"
+              required
+            /><button
+              type="button"
+              class="square"
+              id="roll"
+              data-icon="shuffle"
+              title="随机种子"
+              aria-label="随机种子"
+            ></button>
+          </div>
+          <div class="fields">
+            <label
+              >初始格局<select name="pattern">
+                <option value="continents">多大陆</option>
+                <option value="islands">群岛</option>
+                <option value="supercontinent">超大陆</option>
+              </select></label
+            >
+            <label
+              >网格精度<select name="quality">
+                <option value="quick">快速</option>
+                <option value="standard">标准</option>
+                <option value="fine">精细</option>
+              </select></label
+            >
+          </div>
+          <p class="note" id="quality-note"></p>
+          <div id="sliders"></div>
+          <p class="note">按当前行星时间重新演化，返回全球视图。要保留原世界，可以先导出配方。</p>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" id="defaults" class="link">恢复默认</button
+          ><button type="submit" class="primary" data-end="right">生成世界</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="exporter">
+      <div class="dialog-head">
+        <h2>导出</h2>
+        <button class="icon-btn dismiss" data-icon="close" aria-label="关闭"></button>
+      </div>
+      <div class="dialog-body">
+        <p class="note" id="export-note"></p>
+        <div class="row export-width">
+          <label for="export-width">整图栅格尺寸</label>
+          <select id="export-width"></select>
+        </div>
+        <div id="formats"></div>
+      </div>
+    </dialog>
+    <dialog id="jump">
+      <form id="coordinates">
+        <div class="dialog-head">
+          <h2>坐标定位</h2>
+          <button class="icon-btn dismiss" type="button" data-icon="close" aria-label="关闭"></button>
+        </div>
+        <div class="dialog-body">
+          <div class="fields">
+            <label
+              >经度 °<input name="lon" type="number" min="-180" max="180" step="any" required /></label
+            ><label
+              >纬度 °<input name="lat" type="number" min="-90" max="90" step="any" required
+            /></label>
+          </div>
+          <p class="note">东经、北纬为正。局部定位限当前窗口范围。</p>
+          <p id="coord-error" class="warning" role="alert"></p>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" id="copy-coords" class="bare" data-icon="copy">复制坐标</button
+          ><button type="submit" class="primary">定位</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="report">
+      <div class="dialog-head">
+        <h2 id="report-name">世界概览</h2>
+        <button class="icon-btn dismiss" data-icon="close" aria-label="关闭"></button>
+      </div>
+      <div class="dialog-body" id="data"></div>
+    </dialog>
+    <dialog id="guide">
+      <div class="dialog-head">
+        <h2>探索你的世界</h2>
+        <button class="icon-btn dismiss" data-icon="close" aria-label="关闭"></button>
+      </div>
+      <div class="dialog-body prose">
+        <h3>从星球到一片山谷</h3>
+        <p>
+          拖动星球，滚轮或双指缩放。点一处地表，虚线框标出下一层范围。点击「进入大区」开始细化，再依次进入区域、局部和地块。顶部路径可以返回任意上层。想看水系，可以在每一层用「干流」找到一条大河。
+        </p>
+        <p>
+          局部地图可切换到三维。拖动调整方位和俯角，右键或 Shift
+          加拖动可平移。关闭水面可观察海床和湖底。平面视图适合选点和比较。点击地图后可用方向键、加减键和
+          Home 键。
+        </p>
+        <h3>时间与尺度</h3>
+        <p>
+          点击左上方世界名称可更改参数。行星时间从初始地壳起算，每步 200
+          万年。子图固定父图，单独计算边界内的侵蚀、沉积和径流。各层的时间分开计算，子图不会改变上层结果。细图按所在窗口、层级与种子重建，重叠的不同窗口可能有不同的细节。
+        </p>
+        <h3>怎样读图</h3>
+        <p>
+          高度相对当前海平面。自然地貌用水热条件、地势和阴影着色。河道线按流量筛选，密度只影响显示和河网导出。节点流量是年平均通量，河宽为经验估值。球面网格间距大，进入子图后才能看到更小的支流。点底部概览可以检查水量、泥沙与跨界河道。
+        </p>
+        <p>
+          这里是过程驱动的虚构地形生成模型。板块采用给定欧拉极，气候为简化的季节水汽输送，局部地形包含程序化细节。时间轴和河道变化不能用于预测真实地质事件或洪水。
+        </p>
+        <h3>保存与离线实验</h3>
+        <p>
+          导出「世界配方」保存参数、选点路径和时间，之后可用同版页面导入重建。生成和导出均在本地运行。两个独立实验页需与主页放在同一目录。
+        </p>
+        <div class="links">
+          <a href="region.html" target="_blank" rel="noopener">区域侵蚀实验 ↗</a
+          ><a href="alsea.html" target="_blank" rel="noopener">Alsea 真实流域对照 ↗</a>
+        </div>
+      </div>
+    </dialog>
+    <noscript>请启用 JavaScript 并在现代浏览器中打开此离线文件。</noscript>
+    <script>
+      /*SCRIPT*/
+    </script>
+  </body>
+</html>

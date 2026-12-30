@@ -1,0 +1,439 @@
+import { type Result, type Job, type Settings } from './protocol.ts'
+import { type Recipe, recipe, enter, back, decode, currentStep, seek } from './recipe.ts'
+import { type Place } from '../planet/geo.ts'
+import { type Layer, globalOnly } from '../cartography/colors.ts'
+import { LAST_STEP } from '../planet/settings.ts'
+import { MAX_LOCAL_STEP } from '../nesting/patch.ts'
+import { MAX_LEVEL, scaleNames } from '../nesting/window.ts'
+import { type Frame } from './frame.ts'
+import { type Mode } from './camera.ts'
+import { compose } from './overlays.ts'
+import { View } from './view.ts'
+import { icon, decorate } from './icons.ts'
+import { inspector, legend, detailReport, summaryReport } from './details.ts'
+import { makeLayers, modes, names, scaleBar, hover, syncOptions, time, timeScale, trail } from './ui.ts'
+import { editor, randomSeed, modalActions, exportDialog, type Format } from './forms.ts'
+import {
+  get,
+  input,
+  button,
+  select,
+  dialog,
+  fold,
+  label,
+  sheet,
+  toast,
+  download,
+  canvasFile,
+} from './dom.ts'
+
+declare const WORKER_JS: string
+const source = URL.createObjectURL(new Blob([WORKER_JS], { type: 'text/javascript' }))
+decorate()
+modalActions()
+const view = new View(get('stage'))
+const frame = () => view.frame!
+const slider = input('timeline')
+let counter = 0,
+  playing = false,
+  timer = 0
+let busy: Job | undefined, worker: Worker | undefined
+let reset = false,
+  target: Place | undefined
+let cinematic = false
+const mode = () => (frame().level ? MAX_LOCAL_STEP : LAST_STEP)
+const current = () => currentStep(frame().recipe)
+
+function refresh() {
+  const ready = !!view.frame,
+    locked = !ready || !!busy || playing
+  document.body.dataset.busy = String(!!busy)
+  for (const id of ['settings', 'random', 'export', 'import', 'enter', 'mobile-enter'])
+    button(id).disabled = locked
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-layer],#trail button'))
+    b.disabled = locked
+  for (const id of ['summary', 'more', 'goto']) button(id).disabled = !ready
+  button('previous').disabled = locked || !current()
+  button('next').disabled = locked || current() === mode()
+  slider.disabled = !ready || (!!busy && !playing)
+  select('density').disabled = locked
+  input('o-relief').disabled = locked
+  button('play').disabled = !ready || (!!busy && !playing)
+  const title = playing ? '暂停' : '播放'
+  const play = button('play')
+  if (play.title !== title) {
+    play.title = title
+    play.setAttribute('aria-label', title)
+    play.innerHTML = icon(playing ? 'pause' : 'play')
+  }
+  get('loading').hidden = ready
+  const pending = !!busy && ready && (!playing || busy.kind === 'export')
+  get('pending').hidden = !pending
+  get('trail').hidden = pending
+  get('cancel').hidden = !!busy || ready
+  document.body.classList.toggle('starting', !ready)
+}
+function halt(full = true) {
+  clearTimeout(timer)
+  const was = playing
+  playing = false
+  refresh()
+  if (full && was && cinematic && !busy) render(frame().recipe)
+}
+function complete() {
+  busy = undefined
+  refresh()
+}
+function fail(e: unknown) {
+  const msg = e instanceof Error ? e.message : String(e)
+  playing = false
+  clearTimeout(timer)
+  worker?.terminate()
+  worker = undefined
+  busy = undefined
+  if (view.frame) {
+    syncOptions(view)
+    timeScale(frame())
+    toast(msg, 6000)
+  } else {
+    label('phase', '暂时无法生成')
+    label('phase-note', msg)
+    label('cancel', '使用快速档重试')
+  }
+  refresh()
+}
+function progress(m: Result) {
+  const el = get('pending').querySelector('span')!
+  if (m.kind === 'progress') {
+    const a = m.progress,
+      name = scaleNames[a.level]
+    const desc = a.building
+      ? a.level
+        ? '细化地形与跨界河道'
+        : '建立球面和板块'
+      : '计算' + name + '演化 · ' + (a.step + 1) + ' / ' + a.target
+    el.textContent = desc
+    label('phase', '正在生成' + name)
+    label('phase-note', desc)
+    get('fill').style.width = (a.building ? 6 : 11 + (76 * (a.step + 1)) / Math.max(a.target, 1)) + '%'
+  } else {
+    el.textContent = busy?.kind === 'export' ? '正在导出文件' : '正在绘制地图'
+    label('phase-note', '绘制地表与河流水系')
+    get('fill').style.width = '94%'
+  }
+}
+function nextFrame() {
+  clearTimeout(timer)
+  if (!playing || busy || !view.frame) return
+  if (current() >= mode()) {
+    halt()
+    return
+  }
+  timer = window.setTimeout(() => {
+    if (playing && !busy) render(seek(frame().recipe, current() + 1), false, undefined, true)
+  }, 130)
+}
+function ready(f: Frame, job: Job) {
+  cinematic = job.kind === 'render' && job.preview
+  if (f.level) {
+    view.overlays.borders = false
+    view.overlays.velocity = false
+  }
+  view.show(f, reset, target)
+  target = undefined
+  reset = false
+  trail(f, goBack)
+  syncOptions(view)
+  names(f)
+  timeScale(f)
+  legend(view)
+  modes(view)
+  hover(view)
+  complete()
+  if (f.coverage && (f.coverage.connected < f.coverage.trunks || f.coverage.arrived < f.coverage.entries))
+    toast('部分上层河道没有接通，可在概览查看。', 6800)
+  if (playing) nextFrame()
+  else if (cinematic) render(f.recipe)
+}
+async function receive(msg: Result) {
+  if (busy?.id !== msg.id) return
+  try {
+    switch (msg.kind) {
+      case 'progress':
+      case 'drawing':
+        return progress(msg)
+      case 'error':
+        return fail(msg.message)
+      case 'ready':
+        return ready(msg.frame, busy)
+      case 'file':
+        download(msg.file, filename() + msg.suffix)
+        complete()
+        toast('文件已生成')
+        return
+      case 'image': {
+        const id = busy.id,
+          blob = await canvasFile(compose(frame(), view.overlays, msg.map))
+        if (busy?.id !== id) return
+        download(blob, filename() + '-' + frame().layer + '.png')
+        complete()
+        toast('地图已生成')
+        return
+      }
+    }
+  } catch (e) {
+    fail(e)
+  }
+}
+function submit(job: Job) {
+  if (busy) return
+  busy = job
+  get('pending').querySelector('span')!.textContent =
+    job.kind === 'export' ? '正在导出文件' : '正在生成地形'
+  refresh()
+  try {
+    if (!worker) {
+      worker = new Worker(source)
+      worker.onmessage = ({ data }: MessageEvent<Result>) => void receive(data)
+      worker.onerror = (e) => {
+        e.preventDefault()
+        fail(e.message || '无法启动计算线程，请在新版浏览器中打开页面')
+      }
+      worker.onmessageerror = () => fail('无法读取计算结果')
+    }
+    worker.postMessage(job)
+  } catch (e) {
+    fail(e)
+  }
+}
+function settings(r: Recipe, l: Layer = frame()?.layer ?? 'natural'): Settings {
+  return {
+    recipe: r,
+    layer: r.windows.length && globalOnly(l) ? 'natural' : l,
+    relief: input('o-relief').checked,
+    density: Number(select('density').value),
+  }
+}
+function render(r: Recipe, recenter = false, site?: Place, preview = false, l?: Layer) {
+  if (busy) return
+  reset = recenter
+  target = site
+  submit({ kind: 'render', id: ++counter, ...settings(r, l), preview })
+}
+function goBack(level: number) {
+  if (busy || playing) return
+  const f = frame()
+  if (level >= f.level) return
+  fold()
+  render(back(f.recipe, level), true, f.recipe.windows[level])
+}
+function enterPlace() {
+  if (busy || playing || !view.selected) return
+  fold()
+  if (frame().level >= MAX_LEVEL) {
+    openExport(frame())
+    return
+  }
+  render(enter(frame().recipe, view.selected), true, view.selected)
+}
+function filename() {
+  const r = frame().recipe
+  return (
+    'world-' +
+    r.config.seed +
+    '-t' +
+    r.worldStep +
+    r.windows.map((w, i) => '-L' + (i + 1) + 's' + w.step).join('')
+  )
+}
+async function save(format: Format, width: number) {
+  if (busy || !view.frame) return
+  const f = frame()
+  if (format === 'recipe') {
+    download(
+      new Blob([JSON.stringify(f.recipe, null, 2)], { type: 'application/json' }),
+      filename() + '.world.json',
+    )
+    toast('世界配方已生成')
+    return
+  }
+  if (format === 'screenshot') {
+    const name = filename() + '-' + view.camera.mode + '.png'
+    download(await canvasFile(view.capture()), name)
+    toast('当前视角已生成')
+    return
+  }
+  submit({
+    kind: 'export',
+    id: ++counter,
+    format,
+    width,
+    recipe: f.recipe,
+    layer: f.layer,
+    density: f.density,
+    relief: f.relief,
+  })
+}
+const openExport = exportDialog((format, width) => void save(format, width).catch(fail))
+const openEditor = editor((c) => {
+  fold()
+  render(recipe(c, frame().recipe.worldStep), true)
+})
+function changeLayer(l: Layer) {
+  if (!view.frame || busy || playing) return
+  fold()
+  const old = frame().layer
+  if (l === old) return
+  if (l === 'plates' || l === 'age') {
+    view.overlays.borders = true
+    view.overlays.rivers = false
+  } else if (globalOnly(old)) {
+    view.overlays.borders = false
+    view.overlays.velocity = false
+    view.overlays.rivers = true
+  }
+  render(frame().recipe, false, undefined, false, l)
+}
+makeLayers(view, changeLayer, () => {
+  if (view.frame) render(frame().recipe)
+})
+for (const b of document.querySelectorAll<HTMLButtonElement>('[data-mode]')) {
+  b.onclick = () => {
+    view.switchMode(b.dataset.mode as Mode)
+    modes(view)
+    hover(view)
+  }
+}
+for (const b of document.querySelectorAll<HTMLButtonElement>('[data-site]')) {
+  b.onclick = () => {
+    if (!view.frame) return
+    const site = frame().sites[b.dataset.site as keyof Frame['sites']]
+    if (site) {
+      fold()
+      view.select(site, true)
+    }
+  }
+}
+view.onPick = () => inspector(view)
+view.onMove = () => {
+  scaleBar(view)
+  if (view.tile && input('height-factor').valueAsNumber !== view.camera.vertical) modes(view)
+}
+view.onHover = (p) => hover(view, p)
+button('focus').onclick = () => {
+  if (view.selected) view.select(view.selected, true)
+}
+button('reset').onclick = () => view.reset()
+button('plus').onclick = () => view.zoom(1.25)
+button('minus').onclick = () => view.zoom(0.8)
+input('water').onchange = () => {
+  view.seaSurface(input('water').checked)
+  modes(view)
+}
+input('height-factor').oninput = () => {
+  view.camera.vertical = input('height-factor').valueAsNumber
+  modes(view)
+  view.draw()
+}
+button('settings').onclick = () => openEditor(frame().recipe.config)
+button('random').onclick = () => {
+  fold()
+  const r = frame().recipe
+  render(recipe({ ...r.config, seed: randomSeed() }, r.worldStep), true)
+}
+button('help').onclick = () => {
+  halt()
+  dialog('guide').showModal()
+}
+button('summary').onclick = () => {
+  halt()
+  summaryReport(view)
+}
+button('more').onclick = () => {
+  halt()
+  if (view.probe && view.selected) detailReport(frame(), view.probe, view.selected)
+}
+button('enter').onclick = button('mobile-enter').onclick = enterPlace
+button('export').onclick = () => openExport(frame())
+button('import').onclick = () => input('file').click()
+input('file').onchange = async () => {
+  const file = input('file').files?.[0]
+  input('file').value = ''
+  if (!file) return
+  try {
+    if (file.size > 65000) throw Error('请选择导出的世界配方，原始网格文件无法作为配方导入')
+    const r = decode(JSON.parse(await file.text()))
+    fold()
+    render(r, true, undefined, false, 'natural')
+  } catch (e) {
+    toast(e instanceof SyntaxError ? '文件不是有效的 JSON 配方' : (e as Error).message, 5700)
+  }
+}
+button('abort').onclick = () => fail('已取消，本次结果未应用')
+button('cancel').onclick = () => {
+  const r = recipe()
+  r.config.quality = 'quick'
+  render(r, true)
+}
+button('toggle-tools').onclick = () => sheet('tools')
+button('toggle-info').onclick = () => sheet('inspector')
+get('scrim').onclick = fold
+for (const b of document.querySelectorAll<HTMLButtonElement>('.close-panel')) b.onclick = fold
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') fold()
+})
+const form = get('coordinates') as HTMLFormElement
+const lon = form.elements.namedItem('lon') as HTMLInputElement,
+  lat = form.elements.namedItem('lat') as HTMLInputElement
+button('goto').onclick = () => {
+  halt()
+  lon.value = String(view.selected!.lon)
+  lat.value = String(view.selected!.lat)
+  label('coord-error', '')
+  dialog('jump').showModal()
+}
+form.onsubmit = (e) => {
+  e.preventDefault()
+  try {
+    view.select({ lon: lon.valueAsNumber, lat: lat.valueAsNumber }, true)
+    dialog('jump').close()
+    fold()
+  } catch (e) {
+    label('coord-error', (e as Error).message)
+  }
+}
+button('copy-coords').onclick = async () => {
+  const value = lon.value + ', ' + lat.value
+  try {
+    await navigator.clipboard.writeText(value)
+    label('coord-error', '已复制经度和纬度')
+  } catch {
+    label('coord-error', value)
+  }
+}
+button('previous').onclick = () => render(seek(frame().recipe, current() - 1))
+button('next').onclick = () => render(seek(frame().recipe, current() + 1))
+button('play').onclick = () => {
+  if (playing) {
+    halt()
+    return
+  }
+  if (busy || !view.frame) return
+  playing = true
+  refresh()
+  render(seek(frame().recipe, current() >= mode() ? 0 : current() + 1), false, undefined, true)
+}
+slider.oninput = () => {
+  if (!view.frame) return
+  if (playing) halt(false)
+  time(frame(), slider.valueAsNumber)
+}
+slider.onchange = () => {
+  if (!view.frame || busy) return
+  const step = slider.valueAsNumber
+  if (step !== current() || cinematic) render(seek(frame().recipe, step))
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && playing) halt()
+})
+render(recipe(), true)
