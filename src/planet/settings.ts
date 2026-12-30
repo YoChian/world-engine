@@ -49,6 +49,7 @@ export const LAST_STEP = 30
 export function checkConfig(c: WorldConfig) {
   if (
     !c ||
+    typeof c.quality !== 'string' ||
     !Object.hasOwn(levels, c.quality) ||
     !['continents', 'islands', 'supercontinent'].includes(c.pattern)
   )
