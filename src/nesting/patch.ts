@@ -14,7 +14,7 @@ import { balance, routingScale, surfaceParams } from '../planet/world.ts'
 import { type WindowPlan, type Domain, plan } from './window.ts'
 import { type Reach, crossings } from './transfer.ts'
 import { patchMesh } from './mesh.ts'
-import { inherit, type Inherited, localClimate } from './fields.ts'
+import { inherit, type Inherited, type ReliefJoin, localClimate } from './fields.ts'
 import { valleys, type Valleys } from './valleys.ts'
 import { condition } from './condition.ts'
 import { channelTerrain, type ChannelTerrain } from './section.ts'
@@ -59,7 +59,7 @@ export class Patch implements Domain {
       this.channelCache = channelTerrain(this, this.window, this.parentChannel)
     return this.channelCache
   }
-  constructor(parent: Domain, where: Place, n?: number) {
+  constructor(parent: Domain, where: Place, n?: number, join?: ReliefJoin) {
     this.path = [
       ...(parent instanceof Patch ? parent.path : []),
       { lon: where.lon, lat: where.lat, parentStep: parent.state.step },
@@ -87,7 +87,7 @@ export class Patch implements Domain {
       )
       const state = initialState(m.n),
         climate = climateState(m.n)
-      const inherited = inherit(parent, win, m, state, climate, spacing)
+      const inherited = inherit(parent, win, m, state, climate, spacing, join)
       const boundary = valleys(m, state, inherited, reaches, rim, spacing, reinforce.length > 0, inlets)
       const flow = flowState(m.n, m.neighbors.length)
       const preparation = condition(m, state, flow, inherited, boundary, spacing, rim, reaches)

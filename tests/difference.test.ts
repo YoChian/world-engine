@@ -3,7 +3,18 @@ import assert from 'node:assert/strict'
 import { type RiverEpoch, riverEpoch, change, compareRivers } from '../src/analysis/difference.ts'
 import { CoastSurvey } from '../src/analysis/coast.ts'
 import { changes, differenceData, location, span } from '../src/atlas/difference.ts'
-import { Grid, Patch, Planet, worldDefaults, mouth, enter, recipe, seek } from '../src/api.ts'
+import {
+  Atlas,
+  compareDates,
+  Grid,
+  Patch,
+  Planet,
+  worldDefaults,
+  mouth,
+  enter,
+  recipe,
+  seek,
+} from '../src/api.ts'
 import { Texture } from '../src/cartography/texture.ts'
 import { frame } from '../src/atlas/frame.ts'
 import { arc, direction } from '../src/planet/geo.ts'
@@ -97,4 +108,37 @@ test('Map comparison matches the independent coastal survey through three dates 
   const globe = frame(root, recipe(worldDefaults, 2), g.draw(root, 'natural'), 'natural', 1, true)
   assert.ok(arc(direction(location(globe, 0)), nodePosition(root, 0)) < 1e-8)
   assert.ok(span(globe, 0, 1) > 1)
+})
+
+test('Batch comparisons keep ancestors and work in either direction, including equal dates', () => {
+  const atlas = new Atlas()
+  const root = recipe({ ...worldDefaults, quality: 'quick' }, 1)
+  const now = enter(root, { lon: -33, lat: 20 }, 3)
+  const snapshot = structuredClone(now)
+  const f = compareDates(now, 0, 0.25, atlas)
+  assert.deepEqual(atlas.active, now)
+  const live = atlas.model
+  const parent = atlas.history[0].model
+  const b = compareDates(seek(now, 0), 3, 0.25, atlas)
+  assert.equal(live, atlas.model)
+  assert.equal(parent, atlas.history[0].model)
+  assert.equal(parent.state.step, 1)
+  assert.equal(live.state.step, 0)
+  assert.deepEqual(f.current, b.reference)
+  assert.deepEqual(f.reference, b.current)
+  assert.equal(f.primary_gate_m3_s, 0.25 * gates[1])
+  assert.equal(f.counts.turned, b.counts.turned)
+  assert.equal(f.counts.appeared, b.counts.disappeared)
+  assert.equal(f.counts.disappeared, b.counts.appeared)
+  assert.ok(f.changes.length)
+  assert.deepEqual(
+    f.changes.map((x) => x.before),
+    b.changes.map((x) => x.after),
+  )
+  assert.deepEqual(compareDates(now, 3, 1, atlas).changes, [])
+  assert.deepEqual(now, snapshot)
+  for (const s of [-1, 0.25, 65, NaN]) assert.throws(() => compareDates(now, s, 1, atlas))
+  assert.throws(() => compareDates(root, 31, 1, atlas))
+  assert.throws(() => compareDates(now, 2, 0, atlas))
+  assert.deepEqual(atlas.active, now)
 })

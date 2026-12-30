@@ -106,6 +106,7 @@ export function crestAngles(
   land: Uint8Array,
   spacing: number,
   visit?: AxisVisitor,
+  buffer = 3,
 ) {
   const bearings = new Bearings()
   const seen = new Uint32Array(m.n),
@@ -114,7 +115,7 @@ export function crestAngles(
     row = new Float64Array(5)
   const sphere = 'xyz' in m ? (m as Sphere) : null
   for (let i = 0; i < m.n; i++) {
-    if (!land[i] || !interior(m, i, 3 * spacing)) continue
+    if (!land[i] || !interior(m, i, buffer * spacing)) continue
     seen[i] = i + 1
     queue[0] = i
     const ring = 1 + m.offsets[i + 1] - m.offsets[i]

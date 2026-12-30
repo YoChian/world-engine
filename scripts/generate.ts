@@ -9,12 +9,13 @@ import { type Layer, layers } from '../src/cartography/colors.ts'
 import { assets, Files, type Asset, validateOptions } from '../src/export/files.ts'
 import { type Place, place } from '../src/planet/geo.ts'
 import { statistics } from '../src/planet/world.ts'
-import { type Quality, type Pattern, worldDefaults } from '../src/planet/settings.ts'
+import { type Quality, type Pattern, worldDefaults, LAST_STEP } from '../src/planet/settings.ts'
 import { SPINUP, MAX_LOCAL_STEP } from '../src/nesting/patch.ts'
 import { MAX_LEVEL, nodePosition, scaleNames } from '../src/nesting/window.ts'
 import { bankSite, riverSite } from '../src/nesting/inspect.ts'
 import { mouth } from '../src/analysis/coast.ts'
 import { manifest } from '../src/export/manifest.ts'
+import { compareDates } from '../src/atlas/epochs.ts'
 export * from '../src/api.ts'
 
 const help = `World Engine · 离线批量生成
@@ -23,6 +24,7 @@ node world-engine.mjs --out 目录 [--recipe 文件.world.json] [选项]
   --at=经度,纬度[,步数] 或 --at peak|river|mouth|bank    可重复，最多进入四层
   --formats texture,tiff,rivers,glb  可加 png16,depth,mask,fields 或指定 all、recipe
   --width 2048  --layer natural  --density 1  --flat-shading
+  --compare-step 8  将最后一级的第 8 步作为参照，额外导出河网变化
 支持的图层为 ${Object.keys(layers).join(', ')}
 必须提供新的输出目录。默认生成世界配方及文件清单。
 导入配方时沿用其中的世界设置和时间，允许用 --at 继续进入子窗口。`
@@ -67,6 +69,7 @@ async function generate() {
       formats: opt,
       width: opt,
       density: opt,
+      'compare-step': opt,
       layer: opt,
       'flat-shading': { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
@@ -98,8 +101,14 @@ async function generate() {
           ),
         )
   const visits = (v.at ?? []).map(parseSite)
+  const reference = v['compare-step']
+  if (reference !== undefined && (!reference.trim() || !Number.isInteger(Number(reference))))
+    throw Error('参照步数须为整数')
   const depth = r.windows.length + visits.length
   if (depth > MAX_LEVEL) throw Error('窗口层数过多')
+  const last = depth ? MAX_LOCAL_STEP : LAST_STEP
+  if (reference !== undefined && (Number(reference) < 0 || Number(reference) > last))
+    throw Error('参照步数须在 0 至 ' + last + ' 之间')
   const options = {
     layer: (v.layer ?? 'natural') as Layer,
     width: Number(v.width ?? 2048),
@@ -127,6 +136,7 @@ async function generate() {
     r = decode({ ...enter(r, site, step), focus: site })
     run()
   }
+  const change = reference === undefined ? null : compareDates(r, Number(reference), options.density, sim)
   const p = sim.model
   const files = new Files(p, r, options),
     prefix = filename(r)
@@ -144,6 +154,7 @@ async function generate() {
     console.log(name)
   }
   record('.world.json', JSON.stringify(r, null, 2))
+  if (change) record('-from-' + Number(reference) + '-changes.json', JSON.stringify(change))
   for (const f of formats) {
     const item = await files.encode(f)
     record(item.suffix, item.contents)

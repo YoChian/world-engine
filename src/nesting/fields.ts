@@ -92,6 +92,7 @@ export function basinFloor(m: Mesh, height: Float64Array, freedom: Float64Array)
   }
   return out
 }
+export type ReliefJoin = (mesh: Mesh, spacing: number, raw: Float64Array, anchors: Float64Array) => void
 /** The untapered option is used only to measure boundary effects on the
  * initial relief. A live patch always matches the parent at its perimeter. */
 export function inherit(
@@ -101,7 +102,7 @@ export function inherit(
   s: State,
   w: Climate,
   spacing: number,
-  taper = true,
+  taper: boolean | ReliefJoin = true,
 ) {
   const sample = sampler(parent, win)
   const field = spectrum(parent.config.seed, win.spec.radius, parent.spacing, spacing)
@@ -118,7 +119,9 @@ export function inherit(
     lakeCover = arr(),
     parentSea = arr()
   const upwind = new Float32Array(m.neighbors.length)
-  const marine = arr()
+  const marine = arr(),
+    raw = arr(),
+    anchors = arr()
   const { width, height: h } = m
   const { state: base, climate: air } = parent
   for (let i = 0; i < m.n; i++) {
@@ -152,15 +155,21 @@ export function inherit(
     s.resistance[i] = portable.exp(0.9 * s.lithology[i])
     const intensity =
       z > 0 ? 0.109 + 0.4 * rugged + 0.59 * mountains + 0.32 * young : 0.17 + 0.18 * rugged + 0.24 * young
-    const anchor = smooth(0, 0.21, 1 - Math.max(loc.a, loc.b, loc.c))
+    const anchor = (anchors[i] = smooth(0, 0.21, 1 - Math.max(loc.a, loc.b, loc.c)))
     if (!parent.projection && z < -40) marine[i] = fade[i] * anchor * smooth(40, 360, -z)
-    const rel = detail.height * intensity * (1 + 0.23 * material) * fade[i] * anchor
+    raw[i] = detail.height * intensity * (1 + 0.23 * material)
+    s.sediment[i] = Math.max(0, mix(loc, base.sediment))
+    exposure[i] = intensity
+  }
+  if (typeof taper === 'function') taper(m, spacing, raw, anchors)
+  else for (let i = 0; i < m.n; i++) raw[i] *= fade[i]
+  for (let i = 0; i < m.n; i++) {
+    const z = height[i],
+      rel = raw[i] * anchors[i]
     // Damp new relief close to the datum unless a margin is tectonically active.
     const coastal = spacing * 0.009
     const dz = z > 0 ? Math.max(rel, -0.7 * z - coastal) : Math.min(rel, -0.7 * z + coastal)
-    s.sediment[i] = Math.max(0, mix(loc, base.sediment))
     s.bed[i] = z - s.sediment[i] + dz
-    exposure[i] = intensity
   }
   if (!parent.projection) {
     const basin = basinFloor(m, height, marine)

@@ -25,6 +25,7 @@
     "orientation": "node --experimental-strip-types scripts/orientation.ts",
     "alignment": "node --experimental-strip-types scripts/alignment.ts",
     "margins": "node --experimental-strip-types scripts/margins.ts",
+    "transitions": "node --experimental-strip-types scripts/transitions.ts",
     "sweep": "node --experimental-strip-types scripts/sweep.ts",
     "compare": "node --experimental-strip-types scripts/compare.ts",
     "stability": "node --experimental-strip-types scripts/stability.ts",

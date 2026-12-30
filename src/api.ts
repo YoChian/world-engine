@@ -37,6 +37,7 @@ export { layers, type Layer } from './cartography/colors.ts'
 export { Files, assets, type Asset, type Output, type Options } from './export/files.ts'
 export { terrainArchive, type ArchiveProgress } from './export/archive.ts'
 export { version } from './export/manifest.ts'
+export { compareDates } from './atlas/epochs.ts'
 
 /** One-shot replay. Keep an Atlas instead to reuse ancestor states. */
 export function simulate(r: Recipe = recipe(), onProgress?: (p: Progress) => void) {

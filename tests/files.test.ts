@@ -103,13 +103,22 @@ test('Command line writes only new output directories and accepts repeatable vis
       '128',
       '--formats',
       'tiff,png16',
+      '--compare-step',
+      '2',
     )
     assert.equal(made.status, 0, made.stderr)
     const name = join(out, 'manifest.json')
     const original = readFileSync(name, 'utf8')
     const manifest = JSON.parse(original)
     assert.equal(manifest.level, 2)
-    assert.equal(manifest.files.length, 3)
+    assert.equal(manifest.files.length, 4)
+    const delta = JSON.parse(
+      readFileSync(join(out, filename(manifest.recipe) + '-from-2-changes.json'), 'utf8'),
+    )
+    assert.deepEqual(delta.current, manifest.recipe)
+    assert.equal(delta.reference.windows[1].step, 2)
+    assert.equal(delta.reference.windows[0].step, 0)
+    assert.equal(delta.reference.worldStep, 0)
     assert.equal(manifest.recipe.focus.lon, -24)
     assert.equal(manifest.recipe.windows[1].step, 0)
     const overwrite = cli('--seed', '45')

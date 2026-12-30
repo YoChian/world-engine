@@ -6,7 +6,7 @@ import { rivers, segmentEnds } from '../cartography/rivers.ts'
 import { gates } from '../nesting/transfer.ts'
 import { transit, riverSite, bankSite } from '../nesting/inspect.ts'
 import { mouth } from '../analysis/coast.ts'
-import { riverEpoch } from '../analysis/difference.ts'
+import { riverFrame } from './epochs.ts'
 import { nodePosition } from '../nesting/window.ts'
 import { type MarginType } from '../planet/margins.ts'
 import { type Vec, basis, cross, dot, minus, place, unit, vec } from '../planet/geo.ts'
@@ -101,21 +101,19 @@ export function frame(
 ) {
   const { mesh: m, flow: f, state: s, climate: c, level } = model
   const summary = statistics(model)
-  const epoch = riverEpoch(model)
+  const calendar = riverFrame(model, recipe)
+  const { epoch } = calendar
   const channel = 'channel' in model ? model.channel : null
   const z = channel?.bed ?? s.z
   let peak = 0,
     low = Infinity
-  const uv = new Float32Array(m.n * 2),
-    wind = new Float32Array(m.n * 2)
+  const wind = new Float32Array(m.n * 2)
   const site = (i: number) => place(nodePosition(model, i))
   let change = -1,
     front = -1
   for (let i = 0; i < m.n; i++) {
-    uv[2 * i] = m.xy[2 * i] / m.width
     if (z[i] > z[peak]) peak = i
     if (z[i] < low) low = z[i]
-    uv[2 * i + 1] = m.xy[2 * i + 1] / m.height
     if (model.projection) {
       const { east, north } = basis(site(i))
       const horizontal = model.projection.east,
@@ -146,7 +144,7 @@ export function frame(
     }
   }
   return {
-    recipe,
+    ...calendar,
     map,
     trace,
     layer,
@@ -157,15 +155,10 @@ export function frame(
     terrain: { area: channel?.area ?? 0, volume: channel?.volume ?? 0, min: low, max: z[peak] },
     density,
     dt: model.dt,
-    spacing: model.spacing,
-    extent: model.projection?.spec,
-    positions: uv,
-    xyz: 'xyz' in m ? Float64Array.from(m.xyz as Float64Array) : null,
     triangles: m.triangles.slice(),
     wind,
     tectonics: 'tectonics' in model ? borders(model) : null,
     rivers: channels(model, gates[level] * density),
-    epoch,
     sites: {
       peak: site(peak),
       river,

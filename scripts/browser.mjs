@@ -14,6 +14,7 @@ const channel = process.env.BROWSER_CHANNEL || 'chrome'
 const url = (file) => pathToFileURL(join(target, file)).toString()
 console.log('Offline test artifacts', output)
 const errors = []
+let comparisonDensity
 async function check({ mobile = false, cpu = false } = {}) {
   const browser = await chromium.launch({ channel, headless: true, args: cpu ? ['--disable-webgl'] : [] })
   const context = await browser.newContext({
@@ -204,6 +205,7 @@ async function check({ mobile = false, cpu = false } = {}) {
     assert.equal(delta.format, 'world-engine-river-comparison')
     assert.equal(delta.reference.worldStep, 12)
     assert.equal(delta.current.worldStep, 13)
+    comparisonDensity = Number(await el('#density').inputValue())
     const shown = (await el('#comparison-counts strong').allTextContents()).map((s) =>
       Number(s.replaceAll(',', '')),
     )
@@ -458,7 +460,7 @@ async function compareCLI() {
   )
   const read = async (p) => JSON.parse(await readFile(p, 'utf8'))
   const manifest = await read(join(dest, 'manifest.json'))
-  const { version, decode, filename } = await import(url('world-engine.mjs'))
+  const { version, decode, filename, compareDates } = await import(url('world-engine.mjs'))
   assert.equal(manifest.version, version)
   assert.equal('tile-' + filename(decode(manifest.recipe)) + '.world.json', file)
   assert.deepEqual(manifest.recipe, await read(join(output, file)))
@@ -474,6 +476,12 @@ async function compareCLI() {
     assert.ok(matches, 'Node and browser differ for ' + item.name)
   }
   console.log('The CLI reproduced all nine browser exports')
+  const saved = (await readdir(output)).find((x) => x.endsWith('-changes.json'))
+  const expected = await readFile(join(output, saved), 'utf8')
+  const { current, reference } = JSON.parse(expected)
+  const result = compareDates(current, reference.worldStep, comparisonDensity)
+  assert.ok(JSON.stringify(result) === expected, 'Node and browser differ for ' + saved)
+  console.log('Node reproduced the river comparison byte for byte')
 }
 await check()
 await check({ mobile: true, cpu: true })

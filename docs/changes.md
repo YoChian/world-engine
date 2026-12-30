@@ -32,3 +32,7 @@
 `state` 为 turn、appeared、disappeared 或 unchanged。最后一种表示直接下游相同而更远处的入海终点发生明显偏移。`threshold_only` 与 `outlet_moved` 分别记录门槛和终点判定。距离和高差以米计，无法计算时写 null。需要沿路径自行检查时，在两期导出[原始网格](exports.md)并按节点编号关联。
 
 [地图统计](../src/analysis/difference.ts)与[连续沿海观测](../src/analysis/coast.ts)分别实现，测试在同一网格三个时刻[逐项对照](../tests/difference.test.ts)。
+
+## 批量比对
+
+给[命令行](cli.md)加上 `--compare-step 8`，或者从 `world-engine.mjs` 导入 `compareDates` 并调用 `compareDates(r, 8, 1)`。两种方式都固定父层时间和窗口，只把最后一层的第 8 步与配方 r 的当前步相比较。第三个参数是流量门槛乘数，默认 1。第四个参数可传入已有的 Atlas 以复用地形，返回时停在当前步。允许参照步晚于当前步，变化方向总是从参照步到当前步。
