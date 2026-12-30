@@ -54,6 +54,43 @@ function roughness(parent: Domain) {
   }
   return out
 }
+
+/** Smooth only the reconstructed deep continental slope at the first
+ * refinement. Two opposite Laplacian passes attenuate the sharpest folds
+ * without blunting broad relief. Coarse samples and shallow water are pinned.
+ * This modifies initial bedrock before any sediment or flow budget starts. */
+export function basinFloor(m: Mesh, height: Float64Array, freedom: Float64Array) {
+  const { n, offsets, neighbors, lengths } = m
+  const kernel = new Float32Array(neighbors.length)
+  const active: number[] = []
+  for (let i = 0; i < n; i++) {
+    if (!freedom[i] || height[i] >= -40) continue
+    let weight = 0
+    for (let e = offsets[i]; e < offsets[i + 1]; e++) {
+      if (height[neighbors[e]] >= 0) continue
+      weight += kernel[e] = 1 / lengths[e]
+    }
+    if (weight === 0) continue
+    active.push(i)
+    for (let e = offsets[i]; e < offsets[i + 1]; e++) kernel[e] /= weight
+  }
+  const out = height.slice(),
+    stage = height.slice()
+  const pass = (source: Float64Array, target: Float64Array, gain: number) => {
+    for (const i of active) {
+      let shift = 0
+      for (let e = offsets[i]; e < offsets[i + 1]; e++)
+        shift += kernel[e] * (source[neighbors[e]] - source[i])
+      const max = -0.23 * height[i]
+      target[i] = height[i] + clamp(source[i] - height[i] + gain * shift * freedom[i], -max, max)
+    }
+  }
+  for (let j = 0; j < 9; j++) {
+    pass(out, stage, 0.525)
+    pass(stage, out, -0.45)
+  }
+  return out
+}
 export function inherit(parent: Domain, win: WindowPlan, m: Mesh, s: State, w: Climate, spacing: number) {
   const sample = sampler(parent, win)
   const field = spectrum(parent.config.seed, win.spec.radius, parent.spacing, spacing)
@@ -70,6 +107,7 @@ export function inherit(parent: Domain, win: WindowPlan, m: Mesh, s: State, w: C
     lakeCover = arr(),
     parentSea = arr()
   const upwind = new Float32Array(m.neighbors.length)
+  const marine = arr()
   const { width, height: h } = m
   const { state: base, climate: air } = parent
   for (let i = 0; i < m.n; i++) {
@@ -104,6 +142,7 @@ export function inherit(parent: Domain, win: WindowPlan, m: Mesh, s: State, w: C
     const intensity =
       z > 0 ? 0.109 + 0.4 * rugged + 0.59 * mountains + 0.32 * young : 0.17 + 0.18 * rugged + 0.24 * young
     const anchor = smooth(0, 0.21, 1 - Math.max(loc.a, loc.b, loc.c))
+    if (!parent.projection && z < -40) marine[i] = fade[i] * anchor * smooth(40, 360, -z)
     const rel = detail.height * intensity * (1 + 0.23 * material) * fade[i] * anchor
     // Damp new relief close to the datum unless a margin is tectonically active.
     const coastal = spacing * 0.009
@@ -111,6 +150,14 @@ export function inherit(parent: Domain, win: WindowPlan, m: Mesh, s: State, w: C
     s.sediment[i] = Math.max(0, mix(loc, base.sediment))
     s.bed[i] = z - s.sediment[i] + dz
     exposure[i] = intensity
+  }
+  if (!parent.projection) {
+    const basin = basinFloor(m, height, marine)
+    for (let i = 0; i < m.n; i++)
+      if (marine[i]) {
+        const z = s.bed[i] + s.sediment[i]
+        if (z < -40) s.bed[i] += clamp(basin[i] - height[i], 0.23 * z, -0.23 * z) * smooth(40, 180, -z)
+      }
   }
   for (let i = 0; i < m.n; i++) {
     let sum = 0

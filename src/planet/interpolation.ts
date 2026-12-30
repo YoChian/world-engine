@@ -14,7 +14,12 @@ export function littoral(land: number, sea: number, wet: number) {
   const coast = shoreline(land, sea)
   if (wet <= 0) return land
   if (wet >= 1) return sea
-  return wet < coast ? land * (1 - wet / coast) ** 1.35 : sea * ((wet - coast) / (1 - coast)) ** 1.83
+  if (wet < coast) return land * (1 - wet / coast) ** 1.35
+  // The continental slope flattens into the deep basin. A simple power
+  // law is steepest exactly on the opposite edge, drawing a false scarp
+  // along each coarse triangle wherever the third vertex is dry.
+  const t = (wet - coast) / (1 - coast)
+  return sea * (t * t * (3 - 2 * t))
 }
 export function globeHeight(w: Blend, z: ArrayLike<number>) {
   const { i, j, k, a, b, c } = w

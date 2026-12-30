@@ -13,6 +13,7 @@ import { blend, mix } from '../src/planet/sphere.ts'
 import { Patch } from '../src/nesting/patch.ts'
 import { transit } from '../src/nesting/inspect.ts'
 import { crossings } from '../src/nesting/transfer.ts'
+import { basinFloor } from '../src/nesting/fields.ts'
 
 function through(): Domain {
   const w = 1200000,
@@ -61,6 +62,8 @@ test('Directed clipping, dateline window and shelf model preserve endpoints', ()
   assert.deepEqual(clip(-2, -2, 2, 2, 10, 10), [0.5, 1])
   assert.equal(clip(15, 5, 16, 4, 10, 10), null)
   assert.ok(shoreline(150, -4000) > 0.2)
+  assert.ok(Math.abs(littoral(150, -4000, 1 - 1e-5) + 4000) < 1e-5)
+  assert.ok(Math.abs(littoral(150, -4000, shoreline(150, -4000))) < 1e-10)
   const w = blend()
   w.j = 1
   for (const f of [0, 0.1, 0.5, 0.84, 1]) {
@@ -68,6 +71,15 @@ test('Directed clipping, dateline window and shelf model preserve endpoints', ()
     w.b = f
     assert.ok(Math.abs(globeHeight(w, [150, -4000]) - littoral(150, -4000, f)) < 1e-9)
   }
+})
+
+test('Seafloor interpolation removes narrow spikes but holds the rim, coast and coarse anchors', () => {
+  const m = through().mesh
+  const h = Float64Array.of(-1000, -1000, -1000, -1000, -1700, -1000, 50, -25)
+  const pin = Float64Array.of(0, 0, 0, 0, 1, 0, 1, 1)
+  const z = basinFloor(m, h, pin)
+  assert.ok(z[4] > h[4] && z[4] < -1000)
+  for (let i = 0; i < h.length; i++) if (i !== 4) assert.equal(z[i], h[i])
 })
 
 test('A through river reaches its prescribed exit after erosion, with no extra upstream supply', () => {
