@@ -396,6 +396,15 @@ async function check({ mobile = false, cpu = false } = {}) {
     await page.waitForFunction(() =>
       document.getElementById('toast').textContent.includes('世界配方 JSON'),
     )
+    const saved = JSON.parse(await readFile(recipe, 'utf8'))
+    assert.equal(await text('#engine-version'), 'v' + saved.engineVersion)
+    await el('#file').setInputFiles({
+      name: 'legacy.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify({ ...saved, engineVersion: '0.0.1', windows: [] })),
+    })
+    await page.waitForFunction(() => document.getElementById('toast').textContent.includes('v0.0.1'))
+    await ready()
     await el('#file').setInputFiles(recipe)
     await page.waitForFunction(() => document.querySelectorAll('#trail button').length === 4)
     await ready()
@@ -462,6 +471,7 @@ async function compareCLI() {
   const manifest = await read(join(dest, 'manifest.json'))
   const { version, decode, filename, compareDates } = await import(url('world-engine.mjs'))
   assert.equal(manifest.version, version)
+  assert.equal(manifest.recipe.engineVersion, version)
   assert.equal('tile-' + filename(decode(manifest.recipe)) + '.world.json', file)
   assert.deepEqual(manifest.recipe, await read(join(output, file)))
   assert.equal(manifest.files.length, 9)

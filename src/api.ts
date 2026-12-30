@@ -7,6 +7,7 @@ export {
   type Recipe,
   type Visit,
   recipe,
+  openRecipe,
   decode,
   enter,
   back,

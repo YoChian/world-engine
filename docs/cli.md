@@ -56,6 +56,10 @@ await writeFile('elevation.tif', file.contents, { flag: 'wx' })
 
 ## 跨环境复算
 
+使用 `node world-engine.mjs --version` 或页面右上角的帮助查看当前版本。配方里的 `version` 是格式版本，`engineVersion` 是写出配方的生成器版本。已有的第 1 版格式仍可重建。导入时发现生成器版本不同或未知，页面和命令行都会提醒，保存的结果将采用当前版本。使用模块时，可以用 `const { recipe, warning } = openRecipe(JSON.parse(text))` 检查兼容性，再将 recipe 交给 `simulate`。直接用 `decode` 只检查格式和参数并将版本更新为本地值。
+
+如需还原旧地形，在有 Git 历史的仓库里运行 `git tag --list` 查看已有版本。找到相应的发行标签后，用 `git archive --format=zip --output=../atlas-copy.zip v1.0.0` 导出独立副本，解压后在副本中载入原配方。按需替换命令中的标签和输出文件名，保留工作区。早期阶段标签可能共用一个开发版本号，这时仍需保留当时的页面或提交号。
+
 [ECMAScript 的数学函数](https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-properties-of-the-math-object)允许一些近似实现。曾在 Node 24 与 Chrome 159 实测同一份四级配方出现 28,126 与 28,124 个节点。差异从球面数值末位开始，进入离散分支后改变了子网格。
 
 物理求解、球面投影、细化与栅格导出采用固定版本的 [@pocketrts/determinism](https://github.com/baijunjie/pocketrts/tree/main/packages/determinism) 数学内核。仅导入纯函数，不修改全局 Math。种子相关的大角度在[数值模块](../src/planet/math.ts)中先用分段常数约化。程序包已含运行时代码和许可。地区实验保留原来的数值算子。

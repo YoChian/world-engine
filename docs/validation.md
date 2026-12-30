@@ -31,6 +31,6 @@ Alsea 用真实高程和降雨输入，参考河线只用于评分。主流覆�
 
 1. 安装开发依赖后运行 `npm run verify:all`。包括 TypeScript、求解器和导出测试、重建 HTML 与单文件模块、离线复算 Alsea。
 2. 运行 `npm run browser`。以本地文件打开星球、区域和真实流域页面，阻断网络并检查请求。桌面和窄屏分别覆盖交互、时间回退、示例恢复、选点、水系、导出、重新导入和 CPU 回退等组合。测试在 `.preview/browser-时间戳/` 保存截图与导出文件。
-3. 同一浏览器测试调用独立的 `world-engine.mjs` 复算地块，检查九项下载文件。PNG 比较解压后的扫描行和描述，其他文件比较原始字节。另用独立的 CRC32、解压和散列实现[检查 ZIP 目录及成员](../tests/archive.test.ts)。
+3. 同一浏览器测试调用独立的 `world-engine.mjs` 复算地块，检查九项下载文件。PNG 比较解压后的扫描行和描述，其他文件比较原始字节。再对比全球河网两期变化 JSON，并检查导入旧配方时的版本提示。另用独立的 CRC32、解压和散列实现[检查 ZIP 目录及成员](../tests/archive.test.ts)。
 4. 可选的跨工具检查使用 Python，依赖见 [requirements.txt](../validation/requirements.txt)。运行 `python validation/check_exports.py 目录`，参数可为上述浏览器测试目录或 `--formats all` 的输出目录。[脚本](../validation/check_exports.py)用 Rasterio 读回三个 GeoTIFF 和 16 位 PNG，检查投影、像元对齐、海平面、分类、量化误差与跨换日线河段。浏览器目录还会验证 ZIP 与每个单独下载的字节。
 5. 各专项命令会重算相应的 `validation/*.json`，较大实验要生成数十颗星球。常规构建不需要每次重跑。原始数据的取得与计算阶段分开，仓库内已含复算所需派生表。[早期区域实验](region.md)保留独立入口。

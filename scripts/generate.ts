@@ -4,7 +4,8 @@ import { readFileSync, writeFileSync, statSync, lstatSync, mkdirSync } from 'nod
 import { resolve, join, dirname } from 'node:path'
 import { createHash } from 'node:crypto'
 import { Atlas, type Model } from '../src/atlas/session.ts'
-import { decode, enter, filename, recipe } from '../src/atlas/recipe.ts'
+import { decode, enter, filename, recipe, openRecipe } from '../src/atlas/recipe.ts'
+import { version } from '../src/version.ts'
 import { type Layer, layers } from '../src/cartography/colors.ts'
 import { assets, Files, type Asset, validateOptions } from '../src/export/files.ts'
 import { type Place, place } from '../src/planet/geo.ts'
@@ -18,7 +19,7 @@ import { manifest } from '../src/export/manifest.ts'
 import { compareDates } from '../src/atlas/epochs.ts'
 export * from '../src/api.ts'
 
-const help = `World Engine · 离线批量生成
+const help = `World Engine v${version} · 离线批量生成
 node world-engine.mjs --out 目录 [--recipe 文件.world.json] [选项]
   --seed 2026 --quality quick|standard|fine --step 12 --pattern continents|islands|supercontinent
   --at=经度,纬度[,步数] 或 --at peak|river|mouth|bank    可重复，最多进入四层
@@ -53,7 +54,9 @@ function parseSite(arg: string): Site {
 }
 function loadRecipe(file: string) {
   if (statSync(file).size > 1024 * 1024) throw Error('请提供小于 1 MiB 的世界配方文件')
-  return decode(JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')))
+  const { recipe, warning } = openRecipe(JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')))
+  if (warning) console.warn(warning)
+  return recipe
 }
 async function generate() {
   const opt = { type: 'string' } as const
@@ -73,8 +76,13 @@ async function generate() {
       layer: opt,
       'flat-shading': { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
+      version: { type: 'boolean', short: 'v' },
     },
   })
+  if (v.version) {
+    console.log(version)
+    return
+  }
   if (v.help) {
     console.log(help)
     return

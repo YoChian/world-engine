@@ -2,9 +2,9 @@ import type { Files } from './files.ts'
 import { gates } from '../nesting/transfer.ts'
 import { statistics } from '../planet/world.ts'
 import { connections } from '../nesting/inspect.ts'
-import meta from '../../package.json' with { type: 'json' }
+import { version } from '../version.ts'
 
-export const version = meta.version
+export { version }
 export interface Entry {
   name: string
   bytes: number

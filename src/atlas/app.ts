@@ -7,11 +7,13 @@ import {
   enter,
   back,
   decode,
+  openRecipe,
   currentStep,
   seek,
   filename as recipeName,
 } from './recipe.ts'
 import { type Place } from '../planet/geo.ts'
+import { version } from '../version.ts'
 import { type Layer, globalOnly } from '../cartography/colors.ts'
 import { LAST_STEP } from '../planet/settings.ts'
 import { MAX_LOCAL_STEP } from '../nesting/patch.ts'
@@ -42,6 +44,7 @@ import {
 declare const WORKER_JS: string
 const source = URL.createObjectURL(new Blob([WORKER_JS], { type: 'text/javascript' }))
 decorate()
+get('engine-version').textContent = 'v' + version
 modalActions()
 const view = new View(get('stage'))
 const frame = () => view.frame!
@@ -519,9 +522,10 @@ input('file').onchange = async () => {
   if (!file) return
   try {
     if (file.size > 65000) throw Error('请选择导出的世界配方，原始网格文件无法作为配方导入')
-    const r = decode(JSON.parse(await file.text()))
+    const { recipe: r, warning } = openRecipe(JSON.parse((await file.text()).replace(/^\uFEFF/, '')))
     fold()
     render(r, true, r.focus ?? r.windows.at(-1), false, 'natural')
+    if (warning) toast(warning, 8000)
   } catch (e) {
     toast(e instanceof SyntaxError ? '文件不是有效的 JSON 配方' : (e as Error).message, 5700)
   }

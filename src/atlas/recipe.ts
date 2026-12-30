@@ -2,11 +2,13 @@ import { MAX_LEVEL, plan, type Domain } from '../nesting/window.ts'
 import { MAX_LOCAL_STEP, SPINUP } from '../nesting/patch.ts'
 import { type Place, EARTH, direction } from '../planet/geo.ts'
 import { type WorldConfig, worldDefaults, checkConfig, LAST_STEP } from '../planet/settings.ts'
+import { version } from '../version.ts'
 
 export type Visit = Place & { step: number }
 export interface Recipe {
   format: 'world-engine'
   version: 1
+  engineVersion?: string
   config: WorldConfig
   worldStep: number
   windows: Visit[]
@@ -14,7 +16,25 @@ export interface Recipe {
   focus?: Place
 }
 export function recipe(config: WorldConfig = worldDefaults, worldStep = 12): Recipe {
-  return { format: 'world-engine', version: 1, config: { ...config }, worldStep, windows: [] }
+  return {
+    format: 'world-engine',
+    version: 1,
+    engineVersion: version,
+    config: { ...config },
+    worldStep,
+    windows: [],
+  }
+}
+
+/** Keep older schema-1 recipes usable. A fresh replay is always labelled
+ * with the version that actually ran it, without changing the input. */
+export function openRecipe(data: unknown) {
+  const recipe = decode(data)
+  const old = (data as Recipe).engineVersion
+  if (old === version) return { recipe, warning: null }
+  const known = typeof old === 'string' && /^[0-9][0-9a-zA-Z.+-]{0,47}$/.test(old)
+  const origin = known ? '配方来自 v' + old : '配方未记录有效的生成器版本'
+  return { recipe, warning: origin + '，当前为 v' + version + '。重建地形可能有差异。' }
 }
 export function currentStep(r: Recipe) {
   return r.windows.at(-1)?.step ?? r.worldStep

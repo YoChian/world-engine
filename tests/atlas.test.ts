@@ -1,9 +1,27 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { recipe, enter, back, seek, decode, currentStep } from '../src/atlas/recipe.ts'
+import { recipe, enter, back, seek, decode, currentStep, openRecipe } from '../src/atlas/recipe.ts'
+import { version } from '../src/version.ts'
 import { Atlas } from '../src/atlas/session.ts'
 import { worldDefaults } from '../src/planet/settings.ts'
 import { riverSite } from '../src/nesting/inspect.ts'
+
+test('Recipe schema and generating engine are separate, with an explicit warning on conversion', () => {
+  const s = recipe()
+  assert.equal(s.engineVersion, version)
+  assert.equal(openRecipe(s).warning, null)
+  const older = { ...s, engineVersion: '0.0.1' }
+  const read = openRecipe(older)
+  assert.deepEqual(read.recipe, s)
+  assert.equal(older.engineVersion, '0.0.1')
+  assert.ok(read.warning?.includes(older.engineVersion) && read.warning.includes(version))
+  for (const engineVersion of [undefined, 1, '<img>', '2\u001b[0m', 'a'.repeat(320)]) {
+    const result = openRecipe({ ...s, engineVersion })
+    assert.equal(result.recipe.engineVersion, version)
+    assert.match(result.warning!, /^配方未记录有效/)
+  }
+  assert.throws(() => openRecipe({ ...s, version: 2 }))
+})
 
 test('Portable recipes whitelist all budgets, coordinates, descendants and versions', () => {
   const s = recipe()
