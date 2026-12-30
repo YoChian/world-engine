@@ -9,6 +9,7 @@
     "check": "tsc --noEmit",
     "verify": "npm run check && npm test && npm run build",
     "experiment": "node --experimental-strip-types scripts/experiment.ts",
+    "compare": "node --experimental-strip-types scripts/compare.ts",
     "format": "prettier --write src tests scripts"
   },
   "engines": {

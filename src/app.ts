@@ -16,10 +16,11 @@ document
   .forEach((el) => el.insertAdjacentHTML('afterbegin', icon(el.dataset.i!)))
 const map = new MapView()
 const timeline = input('time')
+const routing = get('routing') as HTMLSelectElement
 const source = URL.createObjectURL(new Blob([WORKER_JS], { type: 'text/javascript' }))
 const modal = get('modal') as HTMLDialogElement
 
-type Numeric = Exclude<keyof Params, 'preset' | 'seed'>
+type Numeric = Exclude<keyof Params, 'preset' | 'seed' | 'routing'>
 const settings: [Numeric, string, number, number, number, string][] = [
   ['uplift', '构造抬升率', 0, 4, 0.1, 'mm/年'],
   ['rain', '基准年降水', 0, 3000, 50, 'mm'],
@@ -56,6 +57,7 @@ function updateApply() {
 }
 function renderSettings() {
   input('seed').value = String(draft.seed)
+  routing.value = draft.routing
   document
     .querySelectorAll<HTMLElement>('[data-terrain]')
     .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.terrain === draft.preset)))
@@ -121,6 +123,10 @@ input('seed').oninput = () => {
   updateApply()
 }
 input('seed').onchange = renderSettings
+routing.onchange = () => {
+  draft.routing = routing.value as Params['routing']
+  updateApply()
+}
 input('seed').onkeydown = (e) => {
   if (e.key === 'Enter') button('apply').click()
 }
@@ -326,6 +332,7 @@ get('help').onclick = () => {
     '区域地貌演化模型',
     '<p><b>模拟范围</b><br>120 × 90 km，24,576 个不规则网格。海平面固定在 0 m，四周为开放边界。默认从 20 万年处预览，左侧回到起点按钮可看初始地形。</p>' +
       '<p><b>时间与地形</b><br>每步 2,500 年。抬升场模拟地壳垂直运动，裂谷中心可沉降。降水由东西梯度和地形修正，55% 形成径流。按坡降汇流，洼地按溢流高度连通。河水先移走沉积层，再切削基岩，泥沙在下游沉积或离开区域。</p>' +
+      '<p><b>汇流方式</b><br>原版将水流全部送往最陡下坡。多流向按高差和距离分配水与泥沙，平坦洼地沿溢流路径排出。蓝线按各分支的流量绘制，金线逐段追踪分流占比最大的路径。</p>' +
       '<p><b>查看与对比</b><br>滚轮或双指缩放，拖动平移。点选节点查看数据及下游路径。修改参数后点击应用，将从第 0 年重算至当前时刻。播放倍率表示每帧步数。颜色超出图例时按上限显示。</p>' +
       '<p><b>模型边界</b><br>这是简化的区域实验，尚未模拟板块漂移、真实大气环流、湖泊蓄水和海底沉积。地形纹理只用于渲染。</p>' +
       (b
@@ -347,7 +354,10 @@ get('help').onclick = () => {
 function download(url: string, format: string) {
   const a = document.createElement('a')
   a.href = url
-  a.download = ['world', active.seed, map.frame!.step * DT, map.frame!.layer].join('-') + '.' + format
+  a.download =
+    ['world', active.seed, active.routing, map.frame!.step * DT, map.frame!.layer].join('-') +
+    '.' +
+    format
   a.click()
 }
 get('export').onclick = () => {

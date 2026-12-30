@@ -49,5 +49,5 @@ export const legends = {
   },
 }
 export type Layer = keyof typeof legends
-export const YEAR = 365.25 * 86400
+export { YEAR } from '../engine/fields.ts'
 export const SEA = '#0b2638'

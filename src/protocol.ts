@@ -13,7 +13,14 @@ export interface Frame {
   width: number
   height: number
   pixels: Uint8ClampedArray<ArrayBuffer>
-  geometry?: { xy: Float64Array; triangles: Uint32Array; w: number; h: number }
+  geometry?: {
+    xy: Float64Array
+    triangles: Uint32Array
+    offsets: Uint32Array
+    neighbors: Uint32Array
+    w: number
+    h: number
+  }
   budget: ReturnType<Model['budget']>
   z: Float64Array
   eroded: Float64Array
@@ -22,6 +29,7 @@ export interface Frame {
   resistance: Float64Array
   discharge: Float64Array
   receiver: Int32Array
+  weights: Float64Array
   level: Float64Array
   ocean: Uint8Array
 }

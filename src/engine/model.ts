@@ -13,8 +13,7 @@ import {
 import { route, flowState, type Flow } from './hydrology.ts'
 import { erode, scratch } from './erosion.ts'
 
-// Implementations share the same units, grid and single-receiver contract.
-// Operators with incompatible topology must be exchanged together.
+// Every transport operator uses the same directed edges, weights and topological order.
 export const operators = { makeMesh, seedTerrain, uplift, climate, route, erode }
 export type Operators = typeof operators
 
@@ -33,7 +32,7 @@ export class Model {
     this.params = { ...params }
     this.mesh = this.ops.makeMesh(params.seed, n)
     this.state = initialState(this.mesh.n)
-    this.flow = flowState(this.mesh.n)
+    this.flow = flowState(this.mesh.n, this.mesh.neighbors.length)
     this.work = scratch(this.mesh.n)
     this.ops.seedTerrain(this.mesh, this.state, this.params)
     this.refresh()
@@ -42,7 +41,7 @@ export class Model {
   refresh() {
     surface(this.state)
     this.ops.climate(this.mesh, this.state, this.params)
-    this.ops.route(this.mesh, this.state.z, this.state.runoff, this.flow)
+    this.ops.route(this.mesh, this.state.z, this.state.runoff, this.flow, this.params.routing)
   }
   advance(steps = 1) {
     if (!Number.isInteger(steps) || steps < 0) throw Error('步数必须是非负整数')

@@ -1,7 +1,10 @@
 import type { Mesh } from './mesh.ts'
+import type { Routing } from './fields.ts'
 
-export function flowState(n: number) {
+export function flowState(n: number, edges = 0) {
   return {
+    // CSR aligned with mesh.neighbors. receiver is only the largest outgoing share.
+    weights: new Float64Array(edges),
     receiver: new Int32Array(n),
     length: new Float64Array(n),
     order: new Int32Array(n),
@@ -19,8 +22,17 @@ export type Flow = ReturnType<typeof flowState>
 /** Priority flood from the open perimeter. The spill surface is virtual: the bed is never filled here.
  * order is downstream-first. On a flat, an earlier flood parent is always a valid receiver.
  */
-export function route(m: Mesh, z: Float64Array, runoff: Float64Array, f: Flow) {
+export function route(
+  m: Mesh,
+  z: Float64Array,
+  runoff: Float64Array,
+  f: Flow,
+  routing: Routing = 'single',
+) {
   const { n, boundary, area, offsets, neighbors, lengths } = m
+  if (f.weights.length !== neighbors.length) f.weights = new Float64Array(neighbors.length)
+  const weights = f.weights
+  weights.fill(0)
   const { heap, receiver, length, order, level, discharge, ocean, visited } = f
   let size = 0
   const push = (i: number) => {
@@ -83,22 +95,45 @@ export function route(m: Mesh, z: Float64Array, runoff: Float64Array, f: Flow) {
     }
     discharge[i] = runoff[i] * area[i]
     f.input += discharge[i]
-    let best = 0
+    let best = 0,
+      edge = -1
     for (let k = offsets[i]; k < offsets[i + 1]; k++) {
       const j = neighbors[k]
       const slope = (level[i] - level[j]) / lengths[k]
-      if (slope > best) {
-        best = slope
-        receiver[i] = j
-        length[i] = lengths[k]
+      if (slope > best || (best === 0 && j === receiver[i])) {
+        best = Math.max(best, slope)
+        edge = k
       }
     }
+    if (edge < 0) throw Error('陆地节点缺少下游邻点')
+    if (routing === 'single' || best === 0) {
+      // Preserve the flood tree on an exactly flat spill surface, even in multi-flow mode.
+      weights[edge] = 1
+    } else {
+      // Qin-style adaptive exponent with goSPL's drop^p / distance on irregular edges.
+      const exponent = 1.1 + 5 * Math.min(best, 1)
+      let sum = 0
+      for (let k = offsets[i]; k < offsets[i + 1]; k++) {
+        const drop = level[i] - level[neighbors[k]]
+        if (drop <= 0) continue
+        const raw = drop ** exponent / lengths[k]
+        weights[k] = raw
+        sum += raw
+        if (raw > weights[edge] || (raw === weights[edge] && neighbors[k] < neighbors[edge])) edge = k
+      }
+      for (let k = offsets[i]; k < offsets[i + 1]; k++) weights[k] /= sum
+    }
+    receiver[i] = neighbors[edge]
+    length[i] = lengths[edge]
   }
   f.output = 0
   for (let p = n - 1; p >= 0; p--) {
     const i = order[p],
       j = receiver[i]
-    if (j >= 0) discharge[j] += discharge[i]
-    else f.output += discharge[i]
+    if (j < 0) f.output += discharge[i]
+    else
+      for (let k = offsets[i]; k < offsets[i + 1]; k++) {
+        if (weights[k]) discharge[neighbors[k]] += discharge[i] * weights[k]
+      }
   }
 }

@@ -166,33 +166,42 @@ export class MapView {
   }
   paintRivers() {
     const f = this.frame!,
-      { xy, w } = this.terrain!,
+      { xy, w, offsets, neighbors } = this.terrain!,
       ctx = context(this.rivers),
       scale = f.width / w
     ctx.clearRect(0, 0, f.width, f.height)
     const water = f.layer === 'water'
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
-    const paths = Array.from({ length: 6 }, () => new Path2D())
+    const paths = Array.from({ length: 9 }, () => new Path2D())
+    const cutoff = water ? 0.05 : 0.43
     for (let i = 0; i < f.receiver.length; i++) {
-      const j = f.receiver[i],
-        q = f.discharge[i] / YEAR
-      if (j < 0 || q < (water ? 0.05 : 0.43)) continue
-      const bin = Math.min(5, Math.max(0, Math.floor(Math.log2(q / (water ? 0.05 : 0.43)))))
-      const p = paths[bin]
-      // Terminate a reach at sea level on the final edge.
-      const t = f.ocean[j] && f.z[i] > 0 ? f.z[i] / (f.z[i] - f.z[j]) : 1
-      p.moveTo(xy[2 * i] * scale, xy[2 * i + 1] * scale)
-      p.lineTo(
-        (xy[2 * i] + t * (xy[2 * j] - xy[2 * i])) * scale,
-        (xy[2 * i + 1] + t * (xy[2 * j + 1] - xy[2 * i + 1])) * scale,
-      )
+      const q = f.discharge[i] / YEAR
+      if (q < cutoff * 0.5) continue
+      for (let e = offsets[i]; e < offsets[i + 1]; e++) {
+        const j = neighbors[e],
+          relative = (q * f.weights[e]) / cutoff
+        if (relative < 0.5) continue
+        const bin =
+          relative < 1
+            ? Math.floor(6 * (relative - 0.5))
+            : 3 + Math.min(5, Math.floor(Math.log2(relative)))
+        const p = paths[bin]
+        // Terminate a reach at sea level on the final edge.
+        const t = f.ocean[j] && f.z[i] > 0 ? f.z[i] / (f.z[i] - f.z[j]) : 1
+        p.moveTo(xy[2 * i] * scale, xy[2 * i + 1] * scale)
+        p.lineTo(
+          (xy[2 * i] + t * (xy[2 * j] - xy[2 * i])) * scale,
+          (xy[2 * i + 1] + t * (xy[2 * j + 1] - xy[2 * i + 1])) * scale,
+        )
+      }
     }
     for (let pass = 0; pass < 2; pass++)
       paths.forEach((p, k) => {
         ctx.strokeStyle = pass ? (water ? '#99f6ff' : '#77d6ee') : '#155477'
-        ctx.lineWidth = 0.88 + k * 0.42 + (pass ? 0 : 0.95)
-        ctx.globalAlpha = Math.min(1, (water ? 0.72 : 0.55) + k * 0.08)
+        ctx.lineWidth = 0.88 + Math.max(0, k - 3) * 0.42 + (pass ? 0 : 0.95)
+        ctx.globalAlpha =
+          Math.min(1, (water ? 0.72 : 0.55) + Math.max(0, k - 3) * 0.08) * Math.min(1, (k + 1) / 4)
         ctx.stroke(p)
       })
   }
@@ -276,6 +285,11 @@ export class MapView {
       ctx.strokeStyle = '#fff1a2'
       ctx.stroke()
       inspector.querySelector('b')!.textContent = '网格 #' + i + (f.ocean[i] ? ' · 海域' : '')
+      const branches: number[] = []
+      for (let e = geo.offsets[i]; e < geo.offsets[i + 1]; e++) {
+        if (f.weights[e] > 0) branches.push(e)
+      }
+      branches.sort((a, b) => f.weights[b] - f.weights[a] || geo.neighbors[a] - geo.neighbors[b])
       const rows = [
         ['高程', f.z[i].toFixed(1) + ' m'],
         ['降水', f.rainfall[i].toFixed(0) + ' mm/yr'],
@@ -283,8 +297,23 @@ export class MapView {
         ['径流量', (f.discharge[i] / YEAR).toFixed(3) + ' m³/s'],
         ['基岩侵蚀', f.eroded[i].toFixed(2) + ' m'],
         ['沉积厚度', f.sediment[i].toFixed(2) + ' m'],
-        ['下游', f.receiver[i] < 0 ? '出口' : '#' + f.receiver[i]],
+        [
+          '主流向',
+          f.receiver[i] < 0
+            ? '出口'
+            : '#' + f.receiver[i] + ' · ' + (f.weights[branches[0]] * 100).toFixed(1) + '%',
+        ],
       ]
+      if (branches.length > 1)
+        rows.push([
+          '次流向',
+          '#' + geo.neighbors[branches[1]] + ' · ' + (f.weights[branches[1]] * 100).toFixed(1) + '%',
+        ])
+      if (branches.length > 2)
+        rows.push([
+          '其余 ' + (branches.length - 2) + ' 支',
+          (100 * branches.slice(2).reduce((total, e) => total + f.weights[e], 0)).toFixed(1) + '%',
+        ])
       inspector.querySelector('dl')!.innerHTML = rows
         .map(([name, v]) => '<dt>' + name + '</dt><dd>' + v + '</dd>')
         .join('')

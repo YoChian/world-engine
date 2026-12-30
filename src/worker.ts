@@ -30,7 +30,7 @@ function seek(target: number) {
 function exportWorld() {
   const { mesh: m, state: s, flow: f } = model
   const data = {
-    version: 1,
+    version: 2,
     params: model.params,
     step: s.step,
     dtYears: model.dtYears,
@@ -52,6 +52,9 @@ function exportWorld() {
       triangles: m.triangles,
       area: m.area,
       boundary: m.boundary,
+      offsets: m.offsets,
+      neighbors: m.neighbors,
+      lengths: m.lengths,
     },
     fields: {
       bedrock: s.bed,
@@ -65,6 +68,8 @@ function exportWorld() {
       runoff: s.runoff.map((r, i) => (f.receiver[i] < 0 ? 0 : r)),
       spillSurface: f.level,
       receiver: f.receiver,
+      weights: f.weights,
+      downstreamFirst: f.order,
       discharge: f.discharge,
       ocean: f.ocean,
     },
@@ -99,7 +104,16 @@ self.onmessage = ({ data: r }: MessageEvent<Request>) => {
         width: raster.w,
         height: raster.h,
         geometry:
-          r.kind === 'start' ? { xy: m.xy, triangles: m.triangles, w: m.width, h: m.height } : undefined,
+          r.kind === 'start'
+            ? {
+                xy: m.xy,
+                triangles: m.triangles,
+                offsets: m.offsets,
+                neighbors: m.neighbors,
+                w: m.width,
+                h: m.height,
+              }
+            : undefined,
         z: s.z,
         eroded: s.eroded,
         sediment: s.sediment,
@@ -107,6 +121,7 @@ self.onmessage = ({ data: r }: MessageEvent<Request>) => {
         resistance: s.resistance,
         discharge: f.discharge,
         receiver: f.receiver,
+        weights: f.weights,
         level: f.level,
         ocean: f.ocean,
         budget: model.budget(),

@@ -2,9 +2,11 @@ import type { Mesh } from './mesh.ts'
 import { prng } from './mesh.ts'
 
 export type Preset = 'range' | 'dome' | 'rift'
+export type Routing = 'single' | 'multi'
 export type Params = {
   seed: number
   preset: Preset
+  routing: Routing
   uplift: number // mm/yr at unit tectonic forcing
   rain: number // mm/yr before spatial weighting
   gradient: number // signed west-east rainfall contrast, %
@@ -15,6 +17,7 @@ export type Params = {
 export const defaults: Params = {
   seed: 2026,
   preset: 'range',
+  routing: 'single',
   uplift: 1.6,
   rain: 1400,
   gradient: 45,
@@ -23,6 +26,7 @@ export const defaults: Params = {
   settling: 1,
 }
 export const DT = 2500
+export const YEAR = 365.25 * 86400
 export const INITIAL_STEP = 80
 export const MAX_STEP = 400
 

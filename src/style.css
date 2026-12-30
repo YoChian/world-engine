@@ -253,6 +253,7 @@ aside {
   margin-right: auto;
 }
 .seedRow input,
+#routing,
 #speed {
   border: 1px solid #34444f;
   background: #0e1921;
@@ -271,6 +272,15 @@ aside {
 }
 .seedRow button {
   border: 1px solid #35434e;
+}
+.modeRow {
+  margin-top: 10px;
+}
+#routing {
+  width: calc(47% + 42px);
+  padding: 0 7px;
+  font: inherit;
+  font-size: 13px;
 }
 hr {
   width: 100%;
