@@ -537,6 +537,8 @@ input[type='range']::-moz-range-thumb {
 #inspect {
   left: 22px;
   top: 78px;
+  max-height: calc(100% - 95px);
+  overflow: auto;
   padding: 12px 15px 14px;
   width: 218px;
   font-size: 12px;
@@ -867,7 +869,7 @@ dialog .outline {
   #inspect {
     left: 10px;
     top: 61px;
-    width: 185px;
+    width: 207px;
   }
   dl {
     gap: 4px;

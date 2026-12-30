@@ -42,10 +42,29 @@ function compare(seed: number) {
   const start = ref.snapshot()
   const sites = coast(ref)
   const { mesh } = ref
-  console.log('seed', seed, 'nodes', mesh.n, 'fixed coastal nodes', sites.length, 'years 200000–500000')
-  function run(routing: Routing) {
-    const m = new Model({ ...ref.params, routing }, mesh.n, { makeMesh: () => mesh })
-    m.restore(start)
+  console.log(
+    'seed',
+    seed,
+    'nodes',
+    mesh.n,
+    'fixed coastal nodes',
+    sites.length,
+    'years 200000–500000',
+    fresh ? 'each from year 0' : 'shared snapshot',
+  )
+  const common = new Uint8Array(sites.length * (300000 / DT)).fill(1)
+  function run(routing: Routing, memory = true) {
+    const m = new Model({ ...ref.params, routing }, mesh.n, {
+      makeMesh: () => mesh,
+      ...(!memory && { rememberChannels: () => {} }),
+    })
+    if (fresh && routing !== 'single') m.advance(200000 / DT)
+    else m.restore(start)
+    const avulsions = m.state.avulsions,
+      blocked = m.state.blocked
+    const flips = new Uint8Array(common.length)
+    const shifts = new Float64Array(common.length)
+    let index = 0
     const f = m.flow
     const last = f.receiver.slice(),
       before = last.slice().fill(-1)
@@ -79,33 +98,70 @@ function compare(seed: number) {
         }
         if (valid && q[i] >= threshold) {
           eligible++
-          if (last[i] !== f.receiver[i]) changed++
+          if (last[i] !== f.receiver[i]) {
+            changed++
+            flips[index] = 1
+          }
+          shifts[index] = moved
           shift += moved
           if (before[i] >= 0 && before[i] !== last[i] && f.discharge[i] >= threshold) {
             possible++
             if (before[i] === f.receiver[i]) reversals++
           }
           before[i] = last[i]
-        } else before[i] = -1
+        } else {
+          before[i] = -1
+          common[index] = 0
+        }
+        index++
       }
       last.set(f.receiver)
       q.set(f.discharge)
       w.set(f.weights)
     }
+    const name = memory ? routing : 'noHistory'
     return {
-      routing,
-      observations: eligible,
-      switches: changed,
-      switchRate: percent(changed, eligible),
-      meanRedistribution: percent(shift, eligible),
-      fixedSites: percent(allShift, allCount),
-      ABA: reversals + '/' + possible,
-      repeatRate: percent(reversals, possible),
-      maxError: error.toExponential(2),
-      seconds: ((performance.now() - t0) / 1000).toFixed(2),
+      flips,
+      shifts,
+      summary: {
+        routing: name,
+        observations: eligible,
+        switches: changed,
+        switchRate: percent(changed, eligible),
+        meanRedistribution: percent(shift, eligible),
+        fixedSites: percent(allShift, allCount),
+        ABA: reversals + '/' + possible,
+        repeatRate: percent(reversals, possible),
+        avulsions: m.state.avulsions - avulsions,
+        blocked: m.state.blocked - blocked,
+        maxError: error.toExponential(2),
+        seconds: ((performance.now() - t0) / 1000).toFixed(2),
+      },
     }
   }
-  console.table([run('single'), run('multi')])
+  const runs = [run('single'), run('multi'), run('channels', false), run('channels')]
+  console.table(runs.map((r) => r.summary))
+  const observations = common.reduce((a, b) => a + b, 0)
+  console.log('Paired sites and years above the threshold in all four runs')
+  console.table(
+    runs.map(({ flips, shifts, summary }) => {
+      const switches = flips.reduce((a, v, k) => a + v * common[k], 0)
+      const shift = shifts.reduce((a, v, k) => a + v * common[k], 0)
+      return {
+        routing: summary.routing,
+        observations,
+        switches,
+        switchRate: percent(switches, observations),
+        meanRedistribution: percent(shift, observations),
+      }
+    }),
+  )
 }
-const seeds = process.argv.slice(2).map(Number)
+const fresh = process.argv.includes('--fresh')
+const seeds = process.argv
+  .slice(2)
+  .filter((v) => v !== '--fresh')
+  .map(Number)
+if (seeds.some((s) => !Number.isSafeInteger(s) || s < 0 || s > 2147483647))
+  throw Error('请指定有效的种子整数')
 for (const seed of seeds.length ? seeds : [2026, 1, 42]) compare(seed)

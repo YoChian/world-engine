@@ -12,9 +12,10 @@ import {
 } from './fields.ts'
 import { route, flowState, type Flow } from './hydrology.ts'
 import { erode, scratch } from './erosion.ts'
+import { rememberChannels } from './channels.ts'
 
 // Every transport operator uses the same directed edges, weights and topological order.
-export const operators = { makeMesh, seedTerrain, uplift, climate, route, erode }
+export const operators = { makeMesh, seedTerrain, uplift, climate, route, rememberChannels, erode }
 export type Operators = typeof operators
 
 export class Model {
@@ -41,13 +42,14 @@ export class Model {
   refresh() {
     surface(this.state)
     this.ops.climate(this.mesh, this.state, this.params)
-    this.ops.route(this.mesh, this.state.z, this.state.runoff, this.flow, this.params.routing)
+    this.ops.route(this.mesh, this.state.z, this.state.runoff, this.flow, this.params.routing, this.state)
   }
   advance(steps = 1) {
     if (!Number.isInteger(steps) || steps < 0) throw Error('步数必须是非负整数')
     for (let i = 0; i < steps; i++) {
       this.ops.uplift(this.mesh, this.state, this.params, this.dtYears)
       this.refresh()
+      if (this.params.routing === 'channels') this.ops.rememberChannels(this.mesh, this.state, this.flow)
       this.ops.erode(this.mesh, this.state, this.params, this.flow, this.dtYears, this.work)
       this.state.step++
     }
@@ -77,6 +79,8 @@ export class Model {
       waterError: f.input - f.output,
       peak,
       land,
+      avulsions: s.avulsions,
+      blocked: s.blocked,
     }
   }
   snapshot() {
@@ -88,12 +92,20 @@ export class Model {
       sediment: s.sediment.slice(),
       eroded: s.eroded.slice(),
       uplifted: s.uplifted.slice(),
+      channelTo: s.channelTo.slice(),
+      channelLow: s.channelLow.slice(),
+      avulsions: s.avulsions,
+      blocked: s.blocked,
     }
   }
   restore(saved: ReturnType<Model['snapshot']>) {
     const s = this.state
     s.step = saved.step
     s.exported = saved.exported
+    s.avulsions = saved.avulsions
+    s.blocked = saved.blocked
+    s.channelTo.set(saved.channelTo)
+    s.channelLow.set(saved.channelLow)
     for (const k of ['bed', 'sediment', 'eroded', 'uplifted'] as const) s[k].set(saved[k])
     this.refresh()
   }

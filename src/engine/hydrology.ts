@@ -1,10 +1,15 @@
 import type { Mesh } from './mesh.ts'
-import type { Routing } from './fields.ts'
+import type { Routing, State } from './fields.ts'
+import { planChannels, partition } from './channels.ts'
 
 export function flowState(n: number, edges = 0) {
   return {
     // CSR aligned with mesh.neighbors. receiver is only the largest outgoing share.
     weights: new Float64Array(edges),
+    primaryEdge: new Int32Array(n),
+    channelEdge: new Int32Array(n),
+    distance: new Float64Array(n),
+    avulsed: new Uint8Array(n),
     receiver: new Int32Array(n),
     length: new Float64Array(n),
     order: new Int32Array(n),
@@ -28,11 +33,15 @@ export function route(
   runoff: Float64Array,
   f: Flow,
   routing: Routing = 'single',
+  state?: State,
 ) {
   const { n, boundary, area, offsets, neighbors, lengths } = m
   if (f.weights.length !== neighbors.length) f.weights = new Float64Array(neighbors.length)
   const weights = f.weights
   weights.fill(0)
+  f.primaryEdge.fill(-1)
+  f.channelEdge.fill(-1)
+  f.avulsed.fill(0)
   const { heap, receiver, length, order, level, discharge, ocean, visited } = f
   let size = 0
   const push = (i: number) => {
@@ -125,15 +134,21 @@ export function route(
     }
     receiver[i] = neighbors[edge]
     length[i] = lengths[edge]
+    f.primaryEdge[i] = edge
+  }
+  if (routing === 'channels') {
+    if (!state) throw Error('河道模式需要历史状态')
+    planChannels(m, state, f)
   }
   f.output = 0
   for (let p = n - 1; p >= 0; p--) {
-    const i = order[p],
-      j = receiver[i]
-    if (j < 0) f.output += discharge[i]
-    else
+    const i = order[p]
+    if (receiver[i] < 0) f.output += discharge[i]
+    else {
+      if (routing === 'channels') partition(m, f, i)
       for (let k = offsets[i]; k < offsets[i + 1]; k++) {
         if (weights[k]) discharge[neighbors[k]] += discharge[i] * weights[k]
       }
+    }
   }
 }

@@ -4,6 +4,11 @@ import { YEAR, SEA, legends } from './layers.ts'
 const get = (id: string) => document.getElementById(id)!
 const context = (canvas: HTMLCanvasElement) => canvas.getContext('2d')!
 const makeCanvas = () => document.createElement('canvas')
+function share(w: number) {
+  if (w > 0 && w < 0.001) return '&lt;0.1%'
+  if (w > 0.999 && w < 1) return '&gt;99.9%'
+  return (w * 100).toFixed(1) + '%'
+}
 export class MapView {
   canvas = get('map') as HTMLCanvasElement
   ctx = context(this.canvas)
@@ -299,21 +304,18 @@ export class MapView {
         ['沉积厚度', f.sediment[i].toFixed(2) + ' m'],
         [
           '主流向',
-          f.receiver[i] < 0
-            ? '出口'
-            : '#' + f.receiver[i] + ' · ' + (f.weights[branches[0]] * 100).toFixed(1) + '%',
+          f.receiver[i] < 0 ? '出口' : '#' + f.receiver[i] + ' · ' + share(f.weights[branches[0]]),
         ],
       ]
       if (branches.length > 1)
-        rows.push([
-          '次流向',
-          '#' + geo.neighbors[branches[1]] + ' · ' + (f.weights[branches[1]] * 100).toFixed(1) + '%',
-        ])
+        rows.push(['次流向', '#' + geo.neighbors[branches[1]] + ' · ' + share(f.weights[branches[1]])])
       if (branches.length > 2)
         rows.push([
           '其余 ' + (branches.length - 2) + ' 支',
-          (100 * branches.slice(2).reduce((total, e) => total + f.weights[e], 0)).toFixed(1) + '%',
+          share(branches.slice(2).reduce((total, e) => total + f.weights[e], 0)),
         ])
+      if (f.aggradation && f.aggradation[i] >= 0)
+        rows.push(['河床淤高', f.aggradation[i].toFixed(2) + ' m'])
       inspector.querySelector('dl')!.innerHTML = rows
         .map(([name, v]) => '<dt>' + name + '</dt><dd>' + v + '</dd>')
         .join('')

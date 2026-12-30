@@ -1,5 +1,6 @@
 import { Model } from './engine/model.ts'
 import { MAX_STEP } from './engine/fields.ts'
+import { channelDepth, channelThreshold } from './engine/channels.ts'
 import { Raster } from './view/raster.ts'
 import type { Request, Reply } from './protocol.ts'
 
@@ -35,6 +36,15 @@ function exportWorld() {
     step: s.step,
     dtYears: model.dtYears,
     timeYears: model.dtYears * s.step,
+    channelHistory:
+      model.params.routing === 'channels'
+        ? {
+            thresholdM3PerYear: channelThreshold,
+            depthM: channelDepth,
+            lastReceiver: s.channelTo,
+            lowWithoutUpliftM: s.channelLow,
+          }
+        : undefined,
     coordinates: 'local metres from NW, positive x east, y south, sea level 0 m',
     units: {
       area: 'm2',
@@ -122,6 +132,12 @@ self.onmessage = ({ data: r }: MessageEvent<Request>) => {
         discharge: f.discharge,
         receiver: f.receiver,
         weights: f.weights,
+        aggradation:
+          model.params.routing === 'channels'
+            ? s.z.map((z, i) =>
+                s.channelTo[i] < 0 ? -1 : Math.max(0, z - s.uplifted[i] - s.channelLow[i]),
+              )
+            : undefined,
         level: f.level,
         ocean: f.ocean,
         budget: model.budget(),

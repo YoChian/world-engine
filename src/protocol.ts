@@ -30,6 +30,7 @@ export interface Frame {
   discharge: Float64Array
   receiver: Int32Array
   weights: Float64Array
+  aggradation?: Float64Array
   level: Float64Array
   ocean: Uint8Array
 }

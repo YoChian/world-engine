@@ -2,7 +2,7 @@ import type { Mesh } from './mesh.ts'
 import { prng } from './mesh.ts'
 
 export type Preset = 'range' | 'dome' | 'rift'
-export type Routing = 'single' | 'multi'
+export type Routing = 'single' | 'multi' | 'channels'
 export type Params = {
   seed: number
   preset: Preset
@@ -17,7 +17,7 @@ export type Params = {
 export const defaults: Params = {
   seed: 2026,
   preset: 'range',
-  routing: 'single',
+  routing: 'channels',
   uplift: 1.6,
   rain: 1400,
   gradient: 45,
@@ -39,6 +39,10 @@ export function initialState(n: number) {
     sediment: array(),
     eroded: array(),
     uplifted: array(),
+    channelTo: new Int32Array(n).fill(-1),
+    channelLow: array(), // minimum bed elevation minus cumulative uplift on the current route
+    avulsions: 0,
+    blocked: 0,
     // Unit fields fixed to this region, followed by diagnostics recomputed as needed.
     forcing: array(),
     lithology: array(),
