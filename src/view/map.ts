@@ -1,5 +1,5 @@
 import type { Frame } from '../protocol.ts'
-import { YEAR, SEA, legends } from './layers.ts'
+import { YEAR, SEA, legends, riverThreshold } from './layers.ts'
 
 const get = (id: string) => document.getElementById(id)!
 const context = (canvas: HTMLCanvasElement) => canvas.getContext('2d')!
@@ -179,7 +179,7 @@ export class MapView {
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
     const paths = Array.from({ length: 9 }, () => new Path2D())
-    const cutoff = water ? 0.05 : 0.43
+    const cutoff = water ? 0.05 : riverThreshold
     for (let i = 0; i < f.receiver.length; i++) {
       const q = f.discharge[i] / YEAR
       if (q < cutoff * 0.5) continue

@@ -1,4 +1,5 @@
 import { Model } from '../src/engine/model.ts'
+import { riverThreshold } from '../src/view/layers.ts'
 import { defaults, DT, YEAR, type Routing } from '../src/engine/fields.ts'
 
 // Sample the same physical sites for every treatment, including cells that lose flow.
@@ -34,7 +35,7 @@ function coast(m: Model) {
   return sites
 }
 
-const threshold = 0.43 * YEAR
+const threshold = riverThreshold * YEAR
 const percent = (x: number, n: number) => (n ? ((100 * x) / n).toFixed(2) + '%' : '–')
 function compare(seed: number) {
   const ref = new Model({ ...defaults, seed, routing: 'single' })
@@ -75,6 +76,9 @@ function compare(seed: number) {
       shift = 0,
       reversals = 0,
       possible = 0,
+      brightEdges = 0,
+      dimmer = 0,
+      disappear = 0,
       allShift = 0,
       allCount = 0,
       error = 0
@@ -91,8 +95,15 @@ function compare(seed: number) {
         let moved = 0
         const valid = last[i] >= 0 && f.receiver[i] >= 0
         if (valid) {
-          for (let e = mesh.offsets[i]; e < mesh.offsets[i + 1]; e++)
+          for (let e = mesh.offsets[i]; e < mesh.offsets[i + 1]; e++) {
             moved += Math.abs(f.weights[e] - w[e]) / 2
+            if (w[e] * q[i] >= threshold) {
+              brightEdges++
+              const next = f.weights[e] * f.discharge[i]
+              if (next < threshold) dimmer++
+              if (next < threshold / 2) disappear++
+            }
+          }
           allShift += moved
           allCount++
         }
@@ -120,6 +131,7 @@ function compare(seed: number) {
       w.set(f.weights)
     }
     const name = memory ? routing : 'noHistory'
+    if (!(error < 1e-10)) throw Error('水量或泥沙收支超出容差')
     return {
       flips,
       shifts,
@@ -132,6 +144,13 @@ function compare(seed: number) {
         fixedSites: percent(allShift, allCount),
         ABA: reversals + '/' + possible,
         repeatRate: percent(reversals, possible),
+      },
+      diagnostics: {
+        routing: name,
+        brightEdges,
+        belowCutoff: percent(dimmer, brightEdges),
+        disappear,
+        disappearanceRate: percent(disappear, brightEdges),
         avulsions: m.state.avulsions - avulsions,
         blocked: m.state.blocked - blocked,
         maxError: error.toExponential(2),
@@ -141,6 +160,8 @@ function compare(seed: number) {
   }
   const runs = [run('single'), run('multi'), run('channels', false), run('channels')]
   console.table(runs.map((r) => r.summary))
+  console.log('Full-intensity coastal edges, regional events and maximum relative budget error')
+  console.table(runs.map((r) => r.diagnostics))
   const observations = common.reduce((a, b) => a + b, 0)
   console.log('Paired sites and years above the threshold in all four runs')
   console.table(

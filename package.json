@@ -1,7 +1,7 @@
 {
   "name": "world-engine",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -10,6 +10,7 @@
     "verify": "npm run check && npm test && npm run build",
     "experiment": "node --experimental-strip-types scripts/experiment.ts",
     "compare": "node --experimental-strip-types scripts/compare.ts",
+    "stability": "node --experimental-strip-types scripts/stability.ts",
     "format": "prettier --write src tests scripts"
   },
   "engines": {

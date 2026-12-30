@@ -51,3 +51,4 @@ export const legends = {
 export type Layer = keyof typeof legends
 export { YEAR } from '../engine/fields.ts'
 export const SEA = '#0b2638'
+export const riverThreshold = 0.43 // m³/s for a full-intensity line on the relief layer
