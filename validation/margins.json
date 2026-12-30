@@ -1,0 +1,1520 @@
+{
+  "samples": [
+    {
+      "seed": 2026,
+      "pattern": "continents",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 155442677,
+      "pattern": "islands",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1379355679,
+      "pattern": "supercontinent",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1308302437,
+      "pattern": "continents",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1838448944,
+      "pattern": "islands",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1293990510,
+      "pattern": "supercontinent",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 691263232,
+      "pattern": "continents",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 177424634,
+      "pattern": "islands",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1563152384,
+      "pattern": "supercontinent",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 819145230,
+      "pattern": "continents",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1272069927,
+      "pattern": "islands",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 770053656,
+      "pattern": "supercontinent",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1892215760,
+      "pattern": "continents",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 13338,
+      "pattern": "islands",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1993260719,
+      "pattern": "supercontinent",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 561815417,
+      "pattern": "continents",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 841495617,
+      "pattern": "islands",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 58152781,
+      "pattern": "supercontinent",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 554989587,
+      "pattern": "continents",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1223834490,
+      "pattern": "islands",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1629539617,
+      "pattern": "supercontinent",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 606746083,
+      "pattern": "continents",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 805823964,
+      "pattern": "islands",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1997922023,
+      "pattern": "supercontinent",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 492391666,
+      "pattern": "continents",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1943695829,
+      "pattern": "islands",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 2001992221,
+      "pattern": "supercontinent",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1355072269,
+      "pattern": "continents",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 380895867,
+      "pattern": "islands",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1751996171,
+      "pattern": "supercontinent",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1104893923,
+      "pattern": "continents",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1593838404,
+      "pattern": "islands",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 990705366,
+      "pattern": "supercontinent",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1718298355,
+      "pattern": "continents",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1710768291,
+      "pattern": "islands",
+      "target": "river",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 815818581,
+      "pattern": "supercontinent",
+      "target": "peak",
+      "suite": "orientation-standard"
+    },
+    {
+      "seed": 1503507655,
+      "pattern": "continents",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 387758374,
+      "pattern": "islands",
+      "target": "river",
+      "suite": "alignment"
+    },
+    {
+      "seed": 1030559184,
+      "pattern": "supercontinent",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 1154253818,
+      "pattern": "continents",
+      "target": "river",
+      "suite": "alignment"
+    },
+    {
+      "seed": 848941845,
+      "pattern": "islands",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 218502074,
+      "pattern": "supercontinent",
+      "target": "river",
+      "suite": "alignment"
+    },
+    {
+      "seed": 1401056987,
+      "pattern": "continents",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 1788659844,
+      "pattern": "islands",
+      "target": "river",
+      "suite": "alignment"
+    },
+    {
+      "seed": 127161077,
+      "pattern": "supercontinent",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 1822708845,
+      "pattern": "continents",
+      "target": "river",
+      "suite": "alignment"
+    },
+    {
+      "seed": 1114838739,
+      "pattern": "islands",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 1928002055,
+      "pattern": "supercontinent",
+      "target": "river",
+      "suite": "alignment"
+    },
+    {
+      "seed": 1780958452,
+      "pattern": "continents",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 1743211850,
+      "pattern": "islands",
+      "target": "river",
+      "suite": "alignment"
+    },
+    {
+      "seed": 634660665,
+      "pattern": "supercontinent",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 981442356,
+      "pattern": "continents",
+      "target": "river",
+      "suite": "alignment"
+    },
+    {
+      "seed": 947703062,
+      "pattern": "islands",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 2093468308,
+      "pattern": "supercontinent",
+      "target": "river",
+      "suite": "alignment"
+    },
+    {
+      "seed": 389270865,
+      "pattern": "continents",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 249631629,
+      "pattern": "islands",
+      "target": "river",
+      "suite": "alignment"
+    },
+    {
+      "seed": 2092098799,
+      "pattern": "supercontinent",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 1732710008,
+      "pattern": "continents",
+      "target": "river",
+      "suite": "alignment"
+    },
+    {
+      "seed": 101736140,
+      "pattern": "islands",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 941189921,
+      "pattern": "supercontinent",
+      "target": "river",
+      "suite": "alignment"
+    },
+    {
+      "seed": 765011461,
+      "pattern": "continents",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 2060051148,
+      "pattern": "islands",
+      "target": "river",
+      "suite": "alignment"
+    },
+    {
+      "seed": 608530609,
+      "pattern": "supercontinent",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 5418850,
+      "pattern": "continents",
+      "target": "river",
+      "suite": "alignment"
+    },
+    {
+      "seed": 1258351891,
+      "pattern": "islands",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 1450803058,
+      "pattern": "supercontinent",
+      "target": "river",
+      "suite": "alignment"
+    },
+    {
+      "seed": 1736301071,
+      "pattern": "continents",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 788248843,
+      "pattern": "islands",
+      "target": "river",
+      "suite": "alignment"
+    },
+    {
+      "seed": 1060413857,
+      "pattern": "supercontinent",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 2061890034,
+      "pattern": "continents",
+      "target": "river",
+      "suite": "alignment"
+    },
+    {
+      "seed": 297237104,
+      "pattern": "islands",
+      "target": "peak",
+      "suite": "alignment"
+    },
+    {
+      "seed": 1353380264,
+      "pattern": "supercontinent",
+      "target": "river",
+      "suite": "alignment"
+    }
+  ],
+  "level": 4,
+  "windows": 72,
+  "summary": [
+    {
+      "suite": "all",
+      "stage": "direct",
+      "region": "full",
+      "windows": 72,
+      "count": 62661,
+      "weight": 2657616.6003269907,
+      "near8": 0.1298300945950052,
+      "fourth": {
+        "k": 4,
+        "cos": 0.002301229594541951,
+        "sin": -0.0019965185250324963,
+        "r": 0.003046595455191524,
+        "within": 0.0765013692765912,
+        "rotated50": 0.008782311603600353,
+        "rotated95": 0.018392473491667487
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "direct",
+      "region": "rim",
+      "windows": 72,
+      "count": 4731,
+      "weight": 191878.46062567545,
+      "near8": 0.12230398080060212,
+      "fourth": {
+        "k": 4,
+        "cos": -0.031766148593787256,
+        "sin": -0.017006633274397553,
+        "r": 0.03603212138928844,
+        "within": 0.21469681231351442,
+        "rotated50": 0.024016913964499145,
+        "rotated95": 0.05006675143496716
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "direct",
+      "region": "interior",
+      "windows": 72,
+      "count": 57930,
+      "weight": 2465738.1397013143,
+      "near8": 0.1304157606501763,
+      "fourth": {
+        "k": 4,
+        "cos": 0.004952279995668952,
+        "sin": -0.0008284635456534667,
+        "r": 0.005021098386008742,
+        "within": 0.08244871209424624,
+        "rotated50": 0.009463432049136578,
+        "rotated95": 0.01957046970106003
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "direct",
+      "region": "core",
+      "windows": 72,
+      "count": 48751,
+      "weight": 2089312.7531529055,
+      "near8": 0.13319840538987462,
+      "fourth": {
+        "k": 4,
+        "cos": 0.0027308588528080556,
+        "sin": -0.0003308324751444182,
+        "r": 0.0027508253671526136,
+        "within": 0.09286355941323318,
+        "rotated50": 0.010468202037081879,
+        "rotated95": 0.022219281200327765
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "untapered",
+      "region": "full",
+      "windows": 72,
+      "count": 267315,
+      "weight": 9798176.847614445,
+      "near8": 0.13227507647050646,
+      "fourth": {
+        "k": 4,
+        "cos": 0.0003221462906798202,
+        "sin": -0.00024335150992114372,
+        "r": 0.0004037303431495677,
+        "within": 0.023229396838548296,
+        "rotated50": 0.0025838199387797295,
+        "rotated95": 0.005349997342537185
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "untapered",
+      "region": "rim",
+      "windows": 72,
+      "count": 20904,
+      "weight": 722768.4103717784,
+      "near8": 0.13108862701302754,
+      "fourth": {
+        "k": 4,
+        "cos": -0.013223384896911921,
+        "sin": -0.0014748435311573123,
+        "r": 0.013305377543432386,
+        "within": 0.07256548762650565,
+        "rotated50": 0.008383029109174761,
+        "rotated95": 0.017306712586110284
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "untapered",
+      "region": "interior",
+      "windows": 72,
+      "count": 246411,
+      "weight": 9075408.437242664,
+      "near8": 0.13236956568212693,
+      "fourth": {
+        "k": 4,
+        "cos": 0.0014009166966398154,
+        "sin": -0.00014527509421716805,
+        "r": 0.0014084290695395418,
+        "within": 0.0246726661013483,
+        "rotated50": 0.00275295837403929,
+        "rotated95": 0.005690846197749708
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "untapered",
+      "region": "core",
+      "windows": 72,
+      "count": 206774,
+      "weight": 7704272.25141198,
+      "near8": 0.13255283287333386,
+      "fourth": {
+        "k": 4,
+        "cos": 0.0028912208364829254,
+        "sin": 0.000017334867356231614,
+        "r": 0.0028912728032718196,
+        "within": 0.027139803131333205,
+        "rotated50": 0.0030812044318552505,
+        "rotated95": 0.006267816005219491
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "tapered",
+      "region": "full",
+      "windows": 72,
+      "count": 267965,
+      "weight": 9825607.399516594,
+      "near8": 0.13223953617226616,
+      "fourth": {
+        "k": 4,
+        "cos": 0.0048236436367695475,
+        "sin": 0.0002495540051725616,
+        "r": 0.004830094733651195,
+        "within": 0.023804250747286846,
+        "rotated50": 0.0026657908663702936,
+        "rotated95": 0.005389438280753884
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "tapered",
+      "region": "rim",
+      "windows": 72,
+      "count": 21552,
+      "weight": 750109.1253177966,
+      "near8": 0.12989592778384562,
+      "fourth": {
+        "k": 4,
+        "cos": 0.04673626656916451,
+        "sin": 0.005146401767927237,
+        "r": 0.04701876289292317,
+        "within": 0.08963835107896442,
+        "rotated50": 0.009625376621909694,
+        "rotated95": 0.020716494006157576
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "tapered",
+      "region": "interior",
+      "windows": 72,
+      "count": 246413,
+      "weight": 9075498.274198797,
+      "near8": 0.13243324036185586,
+      "fourth": {
+        "k": 4,
+        "cos": 0.0013594767141694832,
+        "sin": -0.00015518081832213978,
+        "r": 0.0013683047989187876,
+        "within": 0.02467875531296429,
+        "rotated50": 0.002760395482594221,
+        "rotated95": 0.005694977592899845
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "tapered",
+      "region": "core",
+      "windows": 72,
+      "count": 206774,
+      "weight": 7704272.25141198,
+      "near8": 0.13255283287333386,
+      "fourth": {
+        "k": 4,
+        "cos": 0.0028912208364829254,
+        "sin": 0.000017334867356231614,
+        "r": 0.0028912728032718196,
+        "within": 0.027139803131333205,
+        "rotated50": 0.0030812044318552505,
+        "rotated95": 0.006267816005219491
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "prepared",
+      "region": "full",
+      "windows": 72,
+      "count": 245807,
+      "weight": 9379222.464122156,
+      "near8": 0.13282051885374793,
+      "fourth": {
+        "k": 4,
+        "cos": 0.005371566407218544,
+        "sin": -0.00022364135281368878,
+        "r": 0.005376219965909791,
+        "within": 0.0249074928985622,
+        "rotated50": 0.0028222176713481105,
+        "rotated95": 0.005747759626668825
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "prepared",
+      "region": "rim",
+      "windows": 72,
+      "count": 20286,
+      "weight": 724440.4569228129,
+      "near8": 0.13350681285988328,
+      "fourth": {
+        "k": 4,
+        "cos": 0.041162226341739244,
+        "sin": -0.0027875906464461106,
+        "r": 0.041256509050339264,
+        "within": 0.0843555698521213,
+        "rotated50": 0.00933110841567283,
+        "rotated95": 0.01939940055951403
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "prepared",
+      "region": "interior",
+      "windows": 72,
+      "count": 225521,
+      "weight": 8654782.00719934,
+      "near8": 0.13276307325396577,
+      "fourth": {
+        "k": 4,
+        "cos": 0.0023757425938671184,
+        "sin": -0.000009028368193059125,
+        "r": 0.00237575974874285,
+        "within": 0.025309245416501605,
+        "rotated50": 0.0028849735729975278,
+        "rotated95": 0.005843761864793695
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "prepared",
+      "region": "core",
+      "windows": 72,
+      "count": 189802,
+      "weight": 7362156.561496498,
+      "near8": 0.13250395001694343,
+      "fourth": {
+        "k": 4,
+        "cos": 0.0036851940338262818,
+        "sin": -0.00029046359777114804,
+        "r": 0.003696623346863862,
+        "within": 0.02707903049686063,
+        "rotated50": 0.0031174853540447585,
+        "rotated95": 0.006403242323029254
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "evolved",
+      "region": "full",
+      "windows": 72,
+      "count": 224712,
+      "weight": 8617137.870629063,
+      "near8": 0.132891791853565,
+      "fourth": {
+        "k": 4,
+        "cos": 0.005937554600550873,
+        "sin": -0.0004645162979347329,
+        "r": 0.0059556972745069756,
+        "within": 0.02529508663505591,
+        "rotated50": 0.0028093822264489603,
+        "rotated95": 0.005818867043238773
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "evolved",
+      "region": "rim",
+      "windows": 72,
+      "count": 18848,
+      "weight": 678799.5389140625,
+      "near8": 0.13276018405517281,
+      "fourth": {
+        "k": 4,
+        "cos": 0.04491453421841113,
+        "sin": 0.0005786309675876485,
+        "r": 0.044918261295974884,
+        "within": 0.09152544413327167,
+        "rotated50": 0.010033999499547556,
+        "rotated95": 0.02050162124239296
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "evolved",
+      "region": "interior",
+      "windows": 72,
+      "count": 205864,
+      "weight": 7938338.331715,
+      "near8": 0.13290304550755822,
+      "fourth": {
+        "k": 4,
+        "cos": 0.002604671232861191,
+        "sin": -0.0005537147993423902,
+        "r": 0.0026628766982917966,
+        "within": 0.025592078057364097,
+        "rotated50": 0.0029064755251177374,
+        "rotated95": 0.006013373721617695
+      }
+    },
+    {
+      "suite": "all",
+      "stage": "evolved",
+      "region": "core",
+      "windows": 72,
+      "count": 173219,
+      "weight": 6749560.174156375,
+      "near8": 0.1325443160954336,
+      "fourth": {
+        "k": 4,
+        "cos": 0.00412079837595973,
+        "sin": -0.001411054969888561,
+        "r": 0.004355692296680237,
+        "within": 0.027412126197015142,
+        "rotated50": 0.0031328983854513144,
+        "rotated95": 0.006516792463271721
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "direct",
+      "region": "full",
+      "windows": 36,
+      "count": 31062,
+      "weight": 1319384.568939277,
+      "near8": 0.12715178225722845,
+      "fourth": {
+        "k": 4,
+        "cos": 0.011357441776107289,
+        "sin": -0.0033473507177232387,
+        "r": 0.011840449337973173,
+        "within": 0.08125593247090077,
+        "rotated50": 0.012793077930584668,
+        "rotated95": 0.02609836162455488
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "direct",
+      "region": "rim",
+      "windows": 36,
+      "count": 2319,
+      "weight": 93584.65644876058,
+      "near8": 0.1308531947947147,
+      "fourth": {
+        "k": 4,
+        "cos": -0.0202746588644081,
+        "sin": -0.0007508461960243842,
+        "r": 0.020288557417377073,
+        "within": 0.22861460431684316,
+        "rotated50": 0.036348149105075306,
+        "rotated95": 0.07581427195973553
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "direct",
+      "region": "interior",
+      "windows": 36,
+      "count": 28743,
+      "weight": 1225799.9124905164,
+      "near8": 0.1268691950118174,
+      "fourth": {
+        "k": 4,
+        "cos": 0.013772419327525697,
+        "sin": -0.003545582893427295,
+        "r": 0.014221486989318933,
+        "within": 0.08732426065138148,
+        "rotated50": 0.013628527115287293,
+        "rotated95": 0.02801026937855434
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "direct",
+      "region": "core",
+      "windows": 36,
+      "count": 24117,
+      "weight": 1034406.0357743087,
+      "near8": 0.1299172408809522,
+      "fourth": {
+        "k": 4,
+        "cos": 0.011214012131214252,
+        "sin": -0.001787389144031129,
+        "r": 0.011355563747838358,
+        "within": 0.09865395813349621,
+        "rotated50": 0.015394353666285035,
+        "rotated95": 0.031856244080222175
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "untapered",
+      "region": "full",
+      "windows": 36,
+      "count": 133525,
+      "weight": 4838392.333397034,
+      "near8": 0.1323776810593127,
+      "fourth": {
+        "k": 4,
+        "cos": 0.0010514864091668774,
+        "sin": 0.006913086989241761,
+        "r": 0.006992595754759914,
+        "within": 0.024008843900595944,
+        "rotated50": 0.00381338059061032,
+        "rotated95": 0.007764002668135029
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "untapered",
+      "region": "rim",
+      "windows": 36,
+      "count": 10572,
+      "weight": 356723.03534792183,
+      "near8": 0.132812435156711,
+      "fourth": {
+        "k": 4,
+        "cos": -0.020298777252983676,
+        "sin": -0.004886349598100574,
+        "r": 0.020878619934303733,
+        "within": 0.0701101408464869,
+        "rotated50": 0.010797731836356406,
+        "rotated95": 0.022686685142008303
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "untapered",
+      "region": "interior",
+      "windows": 36,
+      "count": 122953,
+      "weight": 4481669.29804911,
+      "near8": 0.13234307636384327,
+      "fourth": {
+        "k": 4,
+        "cos": 0.002750882404841102,
+        "sin": 0.007852275170008324,
+        "r": 0.008320191064560575,
+        "within": 0.025627959182305756,
+        "rotated50": 0.004105554185532682,
+        "rotated95": 0.008476604833367676
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "untapered",
+      "region": "core",
+      "windows": 36,
+      "count": 103409,
+      "weight": 3812389.713090818,
+      "near8": 0.1323295860078198,
+      "fourth": {
+        "k": 4,
+        "cos": 0.003311840456734115,
+        "sin": 0.00782355740141995,
+        "r": 0.008495665814059172,
+        "within": 0.02824450088314121,
+        "rotated50": 0.004496039459881385,
+        "rotated95": 0.009324672875420043
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "tapered",
+      "region": "full",
+      "windows": 36,
+      "count": 133749,
+      "weight": 4848784.0466147605,
+      "near8": 0.13256220510749564,
+      "fourth": {
+        "k": 4,
+        "cos": 0.005247947290364689,
+        "sin": 0.007889200933978326,
+        "r": 0.009475254199182763,
+        "within": 0.02496229435579631,
+        "rotated50": 0.0038967779241339063,
+        "rotated95": 0.008200947260568617
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "tapered",
+      "region": "rim",
+      "windows": 36,
+      "count": 10794,
+      "weight": 367030.51202874165,
+      "near8": 0.13415307751229374,
+      "fourth": {
+        "k": 4,
+        "cos": 0.036430813795370165,
+        "sin": 0.008070748348782793,
+        "r": 0.0373140881263674,
+        "within": 0.08942929657785945,
+        "rotated50": 0.013735778608189739,
+        "rotated95": 0.029360110907650328
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "tapered",
+      "region": "interior",
+      "windows": 36,
+      "count": 122955,
+      "weight": 4481753.534586016,
+      "near8": 0.1324319215680732,
+      "fourth": {
+        "k": 4,
+        "cos": 0.002694245179899737,
+        "sin": 0.007874333217559084,
+        "r": 0.008322504473448324,
+        "within": 0.025610697795220447,
+        "rotated50": 0.004108807685384166,
+        "rotated95": 0.008479797475237557
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "tapered",
+      "region": "core",
+      "windows": 36,
+      "count": 103409,
+      "weight": 3812389.713090818,
+      "near8": 0.1323295860078198,
+      "fourth": {
+        "k": 4,
+        "cos": 0.003311840456734115,
+        "sin": 0.00782355740141995,
+        "r": 0.008495665814059172,
+        "within": 0.02824450088314121,
+        "rotated50": 0.004496039459881385,
+        "rotated95": 0.009324672875420043
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "prepared",
+      "region": "full",
+      "windows": 36,
+      "count": 123803,
+      "weight": 4669551.904495498,
+      "near8": 0.1340830014279598,
+      "fourth": {
+        "k": 4,
+        "cos": 0.004876820259644864,
+        "sin": 0.007824825980229393,
+        "r": 0.009220156043460192,
+        "within": 0.0260336406475213,
+        "rotated50": 0.004279386313712493,
+        "rotated95": 0.008539465219446074
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "prepared",
+      "region": "rim",
+      "windows": 36,
+      "count": 10180,
+      "weight": 356312.1123239737,
+      "near8": 0.1382204052282907,
+      "fourth": {
+        "k": 4,
+        "cos": 0.04051165259576878,
+        "sin": -0.0004163588360148107,
+        "r": 0.04051379210491887,
+        "within": 0.09516694483171541,
+        "rotated50": 0.015160072373223315,
+        "rotated95": 0.030966861232330428
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "prepared",
+      "region": "interior",
+      "windows": 36,
+      "count": 113623,
+      "weight": 4313239.792171525,
+      "near8": 0.13374121493829869,
+      "fourth": {
+        "k": 4,
+        "cos": 0.0019330649866270983,
+        "sin": 0.008505621417398879,
+        "r": 0.008722518898726338,
+        "within": 0.026026816563993114,
+        "rotated50": 0.004315305466103613,
+        "rotated95": 0.008721458718451505
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "prepared",
+      "region": "core",
+      "windows": 36,
+      "count": 95952,
+      "weight": 3678936.046023599,
+      "near8": 0.1340598276278989,
+      "fourth": {
+        "k": 4,
+        "cos": 0.0027527776111621037,
+        "sin": 0.00740216032359484,
+        "r": 0.007897452882589232,
+        "within": 0.02650362197538453,
+        "rotated50": 0.004348429983454198,
+        "rotated95": 0.008846091653478293
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "evolved",
+      "region": "full",
+      "windows": 36,
+      "count": 112711,
+      "weight": 4269962.58631498,
+      "near8": 0.13335223034033605,
+      "fourth": {
+        "k": 4,
+        "cos": 0.007423334065116719,
+        "sin": 0.007865487080665543,
+        "r": 0.010815349077049658,
+        "within": 0.02608639696927773,
+        "rotated50": 0.0041704621977454275,
+        "rotated95": 0.008344639041431817
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "evolved",
+      "region": "rim",
+      "windows": 36,
+      "count": 9359,
+      "weight": 330016.9581030765,
+      "near8": 0.1330613048567212,
+      "fourth": {
+        "k": 4,
+        "cos": 0.04870118006541198,
+        "sin": 0.007577680594101547,
+        "r": 0.049287180716185264,
+        "within": 0.10195465929757737,
+        "rotated50": 0.015812689998894146,
+        "rotated95": 0.03264254164537034
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "evolved",
+      "region": "interior",
+      "windows": 36,
+      "count": 103352,
+      "weight": 3939945.6282119034,
+      "near8": 0.13337659878401456,
+      "fourth": {
+        "k": 4,
+        "cos": 0.003965827170472834,
+        "sin": 0.007889594271520708,
+        "r": 0.008830259504412819,
+        "within": 0.02553318831078342,
+        "rotated50": 0.004158517953045311,
+        "rotated95": 0.008496341915987776
+      }
+    },
+    {
+      "suite": "orientation-standard",
+      "stage": "evolved",
+      "region": "core",
+      "windows": 36,
+      "count": 87235,
+      "weight": 3358572.0169534055,
+      "near8": 0.13301110242219175,
+      "fourth": {
+        "k": 4,
+        "cos": 0.00505488949798649,
+        "sin": 0.00601309979572354,
+        "r": 0.007855525252342111,
+        "within": 0.026914154908131947,
+        "rotated50": 0.004365804078133121,
+        "rotated95": 0.009047419780323522
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "direct",
+      "region": "full",
+      "windows": 36,
+      "count": 31599,
+      "weight": 1338232.031387713,
+      "near8": 0.13247068597705267,
+      "fourth": {
+        "k": 4,
+        "cos": -0.006627436231074841,
+        "sin": -0.0006647112536025884,
+        "r": 0.006660687055224064,
+        "within": 0.07181376864868394,
+        "rotated50": 0.012065518164892475,
+        "rotated95": 0.02398807479956678
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "direct",
+      "region": "rim",
+      "windows": 36,
+      "count": 2412,
+      "weight": 98293.80417691488,
+      "near8": 0.11416435021812968,
+      "fourth": {
+        "k": 4,
+        "cos": -0.04270709372673577,
+        "sin": -0.03248362352594631,
+        "r": 0.05365707457511643,
+        "within": 0.20144580637205609,
+        "rotated50": 0.03151196115328868,
+        "rotated95": 0.0644693575092477
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "direct",
+      "region": "interior",
+      "windows": 36,
+      "count": 29187,
+      "weight": 1239938.227210798,
+      "near8": 0.13392188680528433,
+      "fourth": {
+        "k": 4,
+        "cos": -0.003767288273038107,
+        "sin": 0.0018576740260702698,
+        "r": 0.004200406375495896,
+        "within": 0.07762875666136668,
+        "rotated50": 0.012673999666958325,
+        "rotated95": 0.025609521223902344
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "direct",
+      "region": "core",
+      "windows": 36,
+      "count": 24634,
+      "weight": 1054906.7173785965,
+      "near8": 0.13641580491580796,
+      "fourth": {
+        "k": 4,
+        "cos": -0.005587435844743583,
+        "sin": 0.001097417989965667,
+        "r": 0.005694186997616581,
+        "within": 0.0871856892403483,
+        "rotated50": 0.014016843231127629,
+        "rotated95": 0.02867643037314958
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "untapered",
+      "region": "full",
+      "windows": 36,
+      "count": 133790,
+      "weight": 4959784.514217412,
+      "near8": 0.13217498315910783,
+      "fourth": {
+        "k": 4,
+        "cos": -0.0003893430144726768,
+        "sin": -0.007224634077645889,
+        "r": 0.007235117520731845,
+        "within": 0.02246902697197652,
+        "rotated50": 0.003492385451551177,
+        "rotated95": 0.007265134054530694
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "untapered",
+      "region": "rim",
+      "windows": 36,
+      "count": 10332,
+      "weight": 366045.3750238566,
+      "near8": 0.12940872032568815,
+      "fourth": {
+        "k": 4,
+        "cos": -0.006328186624372886,
+        "sin": 0.0018497792679383904,
+        "r": 0.00659299850545915,
+        "within": 0.0749583023319037,
+        "rotated50": 0.011836552745542817,
+        "rotated95": 0.023778465511937547
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "untapered",
+      "region": "interior",
+      "windows": 36,
+      "count": 123458,
+      "weight": 4593739.139193554,
+      "near8": 0.13239540876134423,
+      "fourth": {
+        "k": 4,
+        "cos": 0.0000838850401738058,
+        "sin": -0.007947715414125313,
+        "r": 0.007948158088758053,
+        "within": 0.023740678554419917,
+        "rotated50": 0.0037078026033709635,
+        "rotated95": 0.007711322064448754
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "untapered",
+      "region": "core",
+      "windows": 36,
+      "count": 103365,
+      "weight": 3891882.53832116,
+      "near8": 0.13277151985712282,
+      "fourth": {
+        "k": 4,
+        "cos": 0.0024791924934945645,
+        "sin": -0.007629443316190893,
+        "r": 0.008022144397526743,
+        "within": 0.026057669150258814,
+        "rotated50": 0.004091271140555823,
+        "rotated95": 0.008431279348958003
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "tapered",
+      "region": "full",
+      "windows": 36,
+      "count": 134216,
+      "weight": 4976823.352901838,
+      "near8": 0.13192516857781109,
+      "fourth": {
+        "k": 4,
+        "cos": 0.00441025609202719,
+        "sin": -0.00719354684922368,
+        "r": 0.008437859626068621,
+        "within": 0.022676000259764316,
+        "rotated50": 0.0035403989003405132,
+        "rotated95": 0.007279878458912344
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "tapered",
+      "region": "rim",
+      "windows": 36,
+      "count": 10758,
+      "weight": 383078.61328905454,
+      "near8": 0.12581712048317212,
+      "fourth": {
+        "k": 4,
+        "cos": 0.0566099986884769,
+        "sin": 0.0023445632269930034,
+        "r": 0.056658529174650515,
+        "within": 0.08983864777504916,
+        "rotated50": 0.01363272143261352,
+        "rotated95": 0.028331436026510715
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "tapered",
+      "region": "interior",
+      "windows": 36,
+      "count": 123458,
+      "weight": 4593744.7396127805,
+      "near8": 0.13243452700467803,
+      "fourth": {
+        "k": 4,
+        "cos": 0.00005724865662078181,
+        "sin": -0.007988942803615227,
+        "r": 0.007989147922533444,
+        "within": 0.02376953271775445,
+        "rotated50": 0.003713676721890295,
+        "rotated95": 0.0077049971110239816
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "tapered",
+      "region": "core",
+      "windows": 36,
+      "count": 103365,
+      "weight": 3891882.53832116,
+      "near8": 0.13277151985712282,
+      "fourth": {
+        "k": 4,
+        "cos": 0.0024791924934945645,
+        "sin": -0.007629443316190893,
+        "r": 0.008022144397526743,
+        "within": 0.026057669150258814,
+        "rotated50": 0.004091271140555823,
+        "rotated95": 0.008431279348958003
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "prepared",
+      "region": "full",
+      "windows": 36,
+      "count": 122004,
+      "weight": 4709670.559626657,
+      "near8": 0.13156879055679663,
+      "fourth": {
+        "k": 4,
+        "cos": 0.005862098130487868,
+        "sin": -0.008203548967893324,
+        "r": 0.0100827778989767,
+        "within": 0.02379093807815199,
+        "rotated50": 0.0036769707899942062,
+        "rotated95": 0.007582126231949442
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "prepared",
+      "region": "rim",
+      "windows": 36,
+      "count": 10106,
+      "weight": 368128.3445988394,
+      "near8": 0.12894451800249684,
+      "fourth": {
+        "k": 4,
+        "cos": 0.041791917885599744,
+        "sin": -0.0050827103447276655,
+        "r": 0.042099861579405616,
+        "within": 0.07389121981598472,
+        "rotated50": 0.011377103608951496,
+        "rotated95": 0.02372509625226149
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "prepared",
+      "region": "interior",
+      "windows": 36,
+      "count": 111898,
+      "weight": 4341542.215027816,
+      "near8": 0.1317913080548061,
+      "fourth": {
+        "k": 4,
+        "cos": 0.002815534395048231,
+        "sin": -0.008468171329995305,
+        "r": 0.008923965464066637,
+        "within": 0.02459635210030595,
+        "rotated50": 0.003788224140331199,
+        "rotated95": 0.007748230825176155
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "prepared",
+      "region": "core",
+      "windows": 36,
+      "count": 93850,
+      "weight": 3683220.515472897,
+      "near8": 0.13094988226506737,
+      "fourth": {
+        "k": 4,
+        "cos": 0.004616525832406689,
+        "sin": -0.007974139151251593,
+        "r": 0.009214076511772721,
+        "within": 0.02765376968012562,
+        "rotated50": 0.00437325674935526,
+        "rotated95": 0.00887374645684752
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "evolved",
+      "region": "full",
+      "windows": 36,
+      "count": 112001,
+      "weight": 4347175.284314084,
+      "near8": 0.1324395314814318,
+      "fourth": {
+        "k": 4,
+        "cos": 0.004478164925581208,
+        "sin": -0.008646565661999598,
+        "r": 0.009737405139357008,
+        "within": 0.024517831221987207,
+        "rotated50": 0.0037465828757771396,
+        "rotated95": 0.007831530156948778
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "evolved",
+      "region": "rim",
+      "windows": 36,
+      "count": 9489,
+      "weight": 348782.5808109861,
+      "near8": 0.13247526451957697,
+      "fourth": {
+        "k": 4,
+        "cos": 0.04133162207602383,
+        "sin": -0.00604384731668862,
+        "r": 0.0417711751549164,
+        "within": 0.08165735423060577,
+        "rotated50": 0.012325432063378211,
+        "rotated95": 0.025765250933647624
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "evolved",
+      "region": "interior",
+      "windows": 36,
+      "count": 102512,
+      "weight": 3998392.7035030983,
+      "near8": 0.13243641446362267,
+      "fourth": {
+        "k": 4,
+        "cos": 0.0012634121861924861,
+        "sin": -0.008873602596317304,
+        "r": 0.008963092847314976,
+        "within": 0.025650106974679714,
+        "rotated50": 0.003977622469616423,
+        "rotated95": 0.008336207518659686
+      }
+    },
+    {
+      "suite": "alignment",
+      "stage": "evolved",
+      "region": "core",
+      "windows": 36,
+      "count": 85984,
+      "weight": 3390988.157202968,
+      "near8": 0.13208199201104656,
+      "fourth": {
+        "k": 4,
+        "cos": 0.003195636694973093,
+        "sin": -0.008764238552187817,
+        "r": 0.009328663960391849,
+        "within": 0.027905337130983386,
+        "rotated50": 0.004464966985973489,
+        "rotated95": 0.009223613477251343
+      }
+    }
+  ]
+}

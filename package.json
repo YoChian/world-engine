@@ -1,11 +1,11 @@
 {
   "name": "world-engine",
   "private": true,
-  "version": "0.3.0",
+  "version": "1.0.0-rc.1",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test": "node --experimental-strip-types --test --test-concurrency=3 tests/*.test.ts",
     "check": "tsc --noEmit",
     "verify": "npm run check && npm test && npm run build",
     "browser": "node scripts/browser.mjs",
