@@ -1,6 +1,16 @@
 import type { Mesh } from './mesh.ts'
+import { reservoirs } from './lakes.ts'
 import type { Routing, State } from './fields.ts'
-import { planChannels, partition } from './channels.ts'
+import { planChannels, partition, channelThreshold, channelDepth } from './channels.ts'
+
+export interface RoutingOptions {
+  /** Exogenous supply at each receiving node, m³/yr. */
+  inflow?: Float64Array
+  /** Additional evaporation demand of open water over actual land ET, m/yr. */
+  lakeDeficit?: Float64Array
+  activation?: number
+  depth?: number
+}
 
 export function flowState(n: number, edges = 0) {
   return {
@@ -16,9 +26,16 @@ export function flowState(n: number, edges = 0) {
     level: new Float64Array(n),
     discharge: new Float64Array(n),
     ocean: new Uint8Array(n),
+    lakeFraction: new Float64Array(n),
+    lakeDepth: new Float64Array(n),
+    absorbed: new Float64Array(n),
+    lakeLoss: 0,
     heap: new Int32Array(n),
     visited: new Uint8Array(n),
     input: 0,
+    external: 0,
+    activation: channelThreshold,
+    depth: channelDepth,
     output: 0,
   }
 }
@@ -34,8 +51,14 @@ export function route(
   f: Flow,
   routing: Routing = 'single',
   state?: State,
+  options: RoutingOptions = {},
 ) {
   const { n, boundary, area, offsets, neighbors, lengths } = m
+  f.activation = options.activation ?? channelThreshold
+  f.depth = options.depth ?? channelDepth
+  const incoming = options.inflow
+  if (!(f.activation > 0 && f.depth > 0) || (incoming && incoming.length !== n))
+    throw Error('无效的汇流边界条件')
   if (f.weights.length !== neighbors.length) f.weights = new Float64Array(neighbors.length)
   const weights = f.weights
   weights.fill(0)
@@ -93,16 +116,21 @@ export function route(
   }
   if (count !== n) throw Error('网格与开边界不连通')
   f.input = 0
+  f.external = 0
   for (let i = 0; i < n; i++) {
+    const extra = incoming ? incoming[i] : 0
+    if (!(extra >= 0 && Number.isFinite(extra))) throw Error('来水必须是有限非负值')
+    f.external += extra
     // Only below-datum sites connected to open sea are marine.
     ocean[i] = Number(level[i] <= 0)
     if (ocean[i] || boundary[i]) {
       receiver[i] = -1
       length[i] = 0
-      discharge[i] = 0
+      discharge[i] = extra
+      f.input += extra
       continue
     }
-    discharge[i] = runoff[i] * area[i]
+    discharge[i] = runoff[i] * area[i] + extra
     f.input += discharge[i]
     let best = 0,
       edge = -1
@@ -141,8 +169,14 @@ export function route(
     planChannels(m, state, f)
   }
   f.output = 0
+  f.lakeLoss = 0
+  f.lakeDepth.fill(0)
+  f.lakeFraction.fill(0)
+  f.absorbed.fill(0)
+  const solve = options.lakeDeficit ? reservoirs(m, f, z, options.lakeDeficit) : undefined
   for (let p = n - 1; p >= 0; p--) {
     const i = order[p]
+    if (solve && level[i] > z[i] && !ocean[i]) solve(i)
     if (receiver[i] < 0) f.output += discharge[i]
     else {
       if (routing === 'channels') partition(m, f, i)

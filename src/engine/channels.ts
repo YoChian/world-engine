@@ -9,15 +9,17 @@ export const channelDepth = 1
 // Compare banks across the old channel, not against the much lower valley downstream.
 // Project the flanking nodes back to the same longitudinal station using the bed slope.
 function aboveFloodplain(m: Mesh, s: State, f: Flow, i: number, old: number) {
-  const { xy, neighbors, lengths, offsets } = m
+  const { xy, neighbors, lengths, offsets, tangent } = m
   const to = neighbors[old]
-  const dx = (xy[2 * to] - xy[2 * i]) / lengths[old]
-  const dy = (xy[2 * to + 1] - xy[2 * i + 1]) / lengths[old]
+  const dx = tangent ? tangent[2 * old] : (xy[2 * to] - xy[2 * i]) / lengths[old]
+  const dy = tangent ? tangent[2 * old + 1] : (xy[2 * to + 1] - xy[2 * i + 1]) / lengths[old]
   const slope = (f.level[i] - f.level[to]) / lengths[old]
   for (let e = offsets[i]; e < offsets[i + 1]; e++) {
     const j = neighbors[e]
     if (e === old || f.ocean[j]) continue
-    const along = (xy[2 * j] - xy[2 * i]) * dx + (xy[2 * j + 1] - xy[2 * i + 1]) * dy
+    const along = tangent
+      ? lengths[e] * (tangent[2 * e] * dx + tangent[2 * e + 1] * dy)
+      : (xy[2 * j] - xy[2 * i]) * dx + (xy[2 * j + 1] - xy[2 * i + 1]) * dy
     if (Math.abs(along) > Math.SQRT1_2 * lengths[e]) continue
     const floodplain = f.level[j] + along * slope
     if (s.z[i] >= floodplain) return true
@@ -48,7 +50,7 @@ export function planChannels(m: Mesh, s: State, f: Flow) {
         const shortcut =
           lengths[best] + distance[neighbors[best]] < lengths[old] + distance[neighbors[old]]
         if (
-          aggradation >= channelDepth &&
+          aggradation >= f.depth &&
           shortcut &&
           weights[best] > weights[old] &&
           aboveFloodplain(m, s, f, i, old)
@@ -66,9 +68,9 @@ export function planChannels(m: Mesh, s: State, f: Flow) {
 // Always retain a non-zero fraction on every downhill edge. Small flows have no channel memory.
 export function partition(m: Mesh, f: Flow, i: number) {
   const q = f.discharge[i]
-  const edge = q < channelThreshold ? f.primaryEdge[i] : f.channelEdge[i]
-  if (q < channelThreshold) f.avulsed[i] = 0
-  const capture = q / (q + channelThreshold)
+  const edge = q < f.activation ? f.primaryEdge[i] : f.channelEdge[i]
+  if (q < f.activation) f.avulsed[i] = 0
+  const capture = q / (q + f.activation)
   for (let e = m.offsets[i]; e < m.offsets[i + 1]; e++) f.weights[e] *= 1 - capture
   f.weights[edge] += capture
   f.primaryEdge[i] = edge
@@ -79,7 +81,7 @@ export function partition(m: Mesh, f: Flow, i: number) {
 // Called once per physical step before incision. Seeking, viewing and sampling cannot age a channel.
 export function rememberChannels(m: Mesh, s: State, f: Flow) {
   for (let i = 0; i < m.n; i++) {
-    const next = f.discharge[i] >= channelThreshold && s.z[i] === f.level[i] ? f.receiver[i] : -1
+    const next = f.discharge[i] >= f.activation && s.z[i] === f.level[i] ? f.receiver[i] : -1
     const old = s.channelTo[i]
     const h = s.z[i] - s.uplifted[i]
     s.channelLow[i] = next < 0 ? 0 : old === next ? Math.min(h, s.channelLow[i]) : h

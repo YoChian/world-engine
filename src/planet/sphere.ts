@@ -161,14 +161,22 @@ export function makeSphere(seed: number, n = 24576, radius = EARTH, passes = 2):
       lengths = new Float64Array(neighbors.length),
       dual = new Float64Array(neighbors.length)
     const xy = new Float64Array(n * 2)
+    const tangent = new Float32Array(neighbors.length * 2)
     for (let i = 0; i < n; i++) {
       const v = vec(xyz, i)
+      const { east, north } = basis(place(v))
       xy[i * 2] = radius * (Math.PI + Math.atan2(v[1], v[0]))
       xy[i * 2 + 1] = radius * Math.acos(Math.min(1, Math.max(-1, v[2])))
       for (let e = offsets[i]; e < offsets[i + 1]; e++) {
         const a = vec(centers, across[opposite[e]]),
           b = vec(centers, left[e])
-        lengths[e] = radius * arc(v, vec(xyz, neighbors[e]))
+        const target = vec(xyz, neighbors[e])
+        lengths[e] = radius * arc(v, target)
+        const dx = dot(target, east),
+          dy = -dot(target, north),
+          factor = 1 / Math.sqrt(dx * dx + dy * dy)
+        tangent[2 * e] = dx * factor
+        tangent[2 * e + 1] = dy * factor
         dual[e] = radius * arc(a, b)
         area[i] += angleArea(v, a, b) * radius * radius
       }
@@ -183,6 +191,7 @@ export function makeSphere(seed: number, n = 24576, radius = EARTH, passes = 2):
       area,
       lengths,
       dual,
+      tangent,
       triangles,
       offsets,
       neighbors,

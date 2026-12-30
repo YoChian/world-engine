@@ -12,6 +12,9 @@ export interface Mesh {
   lengths: Float64Array
   area: Float64Array
   boundary: Uint8Array
+  /** Optional metric Voronoi face length and local components of directed unit edges. */
+  dual?: Float64Array
+  tangent?: Float32Array
 }
 
 export function prng(seed: number) {

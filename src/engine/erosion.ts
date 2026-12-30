@@ -3,7 +3,17 @@ import type { Flow } from './hydrology.ts'
 import type { State, Params } from './fields.ts'
 
 export function scratch(n: number) {
-  return { load: new Float64Array(n), cutSurface: new Float64Array(n) }
+  const array = () => new Float64Array(n)
+  return { load: array(), cutSurface: array(), outgoing: array(), rock: 0, marine: 0, external: 0 }
+}
+
+export interface SedimentOptions {
+  /** Solid volume carried across a parent window edge, m³/yr. */
+  source?: Float64Array
+  /** Settle a portion of the river plume into shallow receiving water. */
+  shelf?: boolean
+  /** Preserve externally prescribed rim heights. */
+  locked?: Uint8Array
 }
 
 /** Implicit stream power, slope exponent 1. Dissolved load and porosity are omitted.
@@ -16,6 +26,7 @@ export function erode(
   f: Flow,
   dt: number,
   work: ReturnType<typeof scratch>,
+  options: SedimentOptions = {},
 ) {
   const { load, cutSurface } = work
   const { z, bed, sediment, eroded, resistance } = s
@@ -23,12 +34,22 @@ export function erode(
   const { offsets, neighbors, lengths } = m
   const single = p.routing === 'single'
   load.fill(0)
+  work.outgoing.fill(0)
+  work.rock = work.external = work.marine = 0
+  if (options.source) {
+    if (options.source.length !== m.n) throw Error('泥沙边界长度不符')
+    for (let i = 0; i < m.n; i++) {
+      if (!Number.isFinite(options.source[i]) || options.source[i] < 0) throw Error('输入泥沙必须非负')
+      load[i] = options.source[i] * dt
+      work.external += load[i]
+    }
+  }
   // Implicit downstream elevation avoids cutting a channel below its own receiver.
   for (let k = 0; k < m.n; k++) {
     const i = order[k],
       j = receiver[i]
     cutSurface[i] = z[i]
-    if (j < 0 || level[i] > z[i] || discharge[i] === 0) continue
+    if (j < 0 || level[i] > z[i] || discharge[i] === 0 || options.locked?.[i]) continue
     let r = 0,
       fall = 0
     if (single) {
@@ -59,14 +80,26 @@ export function erode(
     eroded[i] += rock
     sediment[i] -= loose
     cutSurface[i] = z[i] - rock - loose
-    load[i] = (rock + loose) * m.area[i]
+    work.rock += rock * m.area[i]
+    load[i] += (rock + loose) * m.area[i]
   }
   // Move material downstream. Low gradients promote settling; submerged outlets export the rest.
   for (let k = m.n - 1; k >= 0; k--) {
     const i = order[k],
       j = receiver[i]
     if (j < 0) {
-      s.exported += load[i]
+      let settled = 0
+      if (options.shelf && f.ocean[i] && load[i] > 0 && !options.locked?.[i]) {
+        // The rest of the plume leaves the resolved near-shore system. No vertical
+        // spike can rise through sea level in a single step.
+        const rate = 1 - Math.exp((-1.5 * p.settling) / (1 + Math.abs(z[i]) / 280))
+        const space = Math.min(Math.max(0, -z[i]), dt * 0.0008)
+        settled = Math.min(space * m.area[i], load[i] * rate)
+        sediment[i] += settled / m.area[i]
+        work.marine += settled
+      }
+      s.exported += load[i] - settled
+      work.outgoing[i] = load[i] - settled
       continue
     }
     if (!load[i]) continue
@@ -81,13 +114,21 @@ export function erode(
         slope += (weights[e] * Math.max(0, cutSurface[i] - base)) / lengths[e]
       }
     }
-    const fraction =
+    let fraction =
       1 -
       Math.exp((-p.settling * 0.35) / (1 + (slope / 0.025) ** 2) / (1 + Math.sqrt(discharge[i] / 15e6)))
+    if (f.lakeDepth[i] > 0) {
+      // Fraction settling in the impoundment, from effective settling velocity
+      // times inundated area divided by throughflow. A filled basin can overspill.
+      const settling = 2.4 * p.settling * f.lakeFraction[i] * m.area[i]
+      fraction = 1 - (1 - fraction) * Math.exp(-settling / Math.max(1, discharge[i]))
+    }
+    if (f.absorbed[i] > 0 && discharge[i] === 0) fraction = 1
     const space = Math.max(0, level[i] - z[i]) + Math.min(20, dt * 0.004)
-    const trapped = Math.min(load[i] * fraction, space * m.area[i])
+    const trapped = options.locked?.[i] ? 0 : Math.min(load[i] * fraction, space * m.area[i])
     sediment[i] += trapped / m.area[i]
     const outbound = load[i] - trapped
+    work.outgoing[i] = outbound
     for (let e = offsets[i]; e < offsets[i + 1]; e++) {
       if (weights[e]) load[neighbors[e]] += outbound * weights[e]
     }
