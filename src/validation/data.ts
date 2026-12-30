@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { makeMesh } from '../engine/mesh.ts'
+import { makeMesh, type Mesh } from '../engine/mesh.ts'
 import { initialState } from '../engine/fields.ts'
 import { flowState } from '../engine/hydrology.ts'
 
@@ -92,10 +92,11 @@ export function contains(poly: number[]) {
   }
 }
 
-export function terrain(input: Input, spacing = 150, seed = 2026) {
+export function terrain(input: Input, spacing = 150, seed = 2026, grid?: Mesh) {
   const { meta: d, elevation, rainfall } = input
   const { width, height, demStep, rainStep } = d
-  const m = makeMesh(seed, Math.round((width * height) / spacing ** 2), width, height)
+  const m = grid ?? makeMesh(seed, Math.round((width * height) / spacing ** 2), width, height)
+  if (m.width !== width || m.height !== height) throw Error('流域范围与网格不一致')
   const s = initialState(m.n),
     f = flowState(m.n, m.neighbors.length)
   const reference = new Uint8Array(m.n),

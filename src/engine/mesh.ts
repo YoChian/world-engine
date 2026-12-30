@@ -135,8 +135,15 @@ export function makeMesh(seed: number, n = 24576, width = 120000, height = 90000
     xy[i * 2] = random() * width
     xy[i * 2 + 1] = random() * height
   }
-  // Two Lloyd passes even out point spacing without imposing lattice axes.
-  for (let pass = 0; pass < 2; pass++) {
+  return relaxMesh(xy, width, height)
+}
+
+/** Build a metric graph from sites with variable density. Relaxation removes near-coincident pairs. */
+export function relaxMesh(sites: Float64Array, width: number, height: number, passes = 2): Mesh {
+  let xy: Float64Array = sites
+  const n = xy.length / 2
+  if (!Number.isInteger(n) || n < 3 || !(width > 0 && height > 0)) throw Error('无效的采样点')
+  for (let pass = 0; pass < passes; pass++) {
     const next = new Float64Array(2 * n)
     cells(triangulate(xy, width, height), next)
     xy = next

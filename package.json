@@ -10,6 +10,7 @@
     "verify": "npm run check && npm test && npm run build",
     "verify:all": "npm run verify && npm run validate:alsea",
     "experiment": "node --experimental-strip-types scripts/experiment.ts",
+    "scale": "node --experimental-strip-types scripts/scale.ts",
     "compare": "node --experimental-strip-types scripts/compare.ts",
     "stability": "node --experimental-strip-types scripts/stability.ts",
     "validate:alsea": "node --experimental-strip-types scripts/validate.ts && npm run build:alsea",

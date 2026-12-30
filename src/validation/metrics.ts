@@ -30,7 +30,7 @@ export function nearest(lines: Line[]) {
         bins.get(k)!.push(line)
       }
   }
-  return (px: number, py: number) => {
+  return (px: number, py: number, limit = Infinity) => {
     let best = Infinity
     const ix = bin(px),
       iy = bin(py)
@@ -48,9 +48,9 @@ export function nearest(lines: Line[]) {
             best = Math.min(best, (px - x - t * dx) ** 2 + (py - y - t * dy) ** 2)
           }
         }
-      if (best <= (r * cell) ** 2) break
+      if (best <= (r * cell) ** 2 || r * cell >= limit) break
     }
-    return Math.sqrt(best)
+    return best <= limit * limit ? Math.sqrt(best) : Infinity
   }
 }
 
