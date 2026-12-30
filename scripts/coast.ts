@@ -1,5 +1,5 @@
 import { writeFileSync } from 'node:fs'
-import { Planet, checkBalance, statistics, routingScale } from '../src/planet/world.ts'
+import { Planet, checkBalance, statistics } from '../src/planet/world.ts'
 import { worldDefaults } from '../src/planet/settings.ts'
 import { Patch, SPINUP } from '../src/nesting/patch.ts'
 import { gates } from '../src/nesting/transfer.ts'
@@ -14,14 +14,7 @@ function run(p: Patch) {
   const snapshot = p.snapshot()
   const noMemory = { ...s, channelTo: new Int32Array(m.n).fill(-1) }
   const split = flowState(m.n, m.neighbors.length)
-  const options = {
-    ...routingScale(spacing),
-    guide: p.boundary,
-    stage: p.preparation.stage,
-    terminal: p.boundary.terminal,
-    inflow: p.waterInput,
-    lakeDeficit: p.climate.deficit,
-  }
+  const options = p.routing
   const modes = {
     channel: new CoastSurvey(m, sites, gate),
     instant: new CoastSurvey(m, sites, gate),

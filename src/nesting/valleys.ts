@@ -129,7 +129,10 @@ function valleySides(
     let adjusted = pathZ[center]
     if (submerged[center] && s.z[i] <= adjusted) continue
     if (i !== center) {
-      if (base.parentSea[i] && s.z[i] <= 0) continue
+      // Near a low coast the parent vertex with the largest barycentric
+      // weight can be dry even on the seaward side of the interpolated
+      // shoreline. Never raise an inherited shelf to form a valley bank.
+      if (base.height[i] < 0 || (base.parentSea[i] && s.z[i] <= 0)) continue
       const j = to[center] >= 0 ? to[center] : before[center]
       if (j >= 0) {
         const dx = xy[j * 2] - xy[2 * center],

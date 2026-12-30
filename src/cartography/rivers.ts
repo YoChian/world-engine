@@ -19,9 +19,15 @@ export interface Segment {
   t: number
 }
 
+export function onshore(domain: Domain, i: number, j: number) {
+  const { state: s, flow: f } = domain
+  if (!f.ocean[j] || s.z[j] >= 0) return 1
+  return domain.projection ? f.level[i] / (f.level[i] - s.z[j]) : shoreline(f.level[i], s.z[j])
+}
+
 export function rivers(domain: Domain, cutoff = gates[domain.level ?? 0]) {
   if (!(cutoff > 0 && Number.isFinite(cutoff))) throw Error('河道门槛需要为正')
-  const { mesh: m, state: s, flow: f } = domain
+  const { mesh: m, flow: f } = domain
   const rank = new Uint8Array(m.n),
     prior = new Uint8Array(m.n),
     lines: Segment[] = []
@@ -42,12 +48,7 @@ export function rivers(domain: Domain, cutoff = gates[domain.level ?? 0]) {
         if (order > prior[j]) rank[j] = prior[j] = order
         else if (order === prior[j]) rank[j] = order + 1
       }
-      const t =
-        f.ocean[j] && s.z[j] < 0
-          ? domain.projection
-            ? f.level[i] / (f.level[i] - s.z[j])
-            : shoreline(f.level[i], s.z[j])
-          : 1
+      const t = onshore(domain, i, j)
       if (t > 0)
         lines.push({
           i,
@@ -66,7 +67,7 @@ export function rivers(domain: Domain, cutoff = gates[domain.level ?? 0]) {
 export function interpolateArc(a: Vec, b: Vec, t: number) {
   return unit(plus(scale(a, 1 - t), scale(b, t)))
 }
-export function segmentEnds(p: Domain, seg: Segment): [Vec, Vec] {
+export function segmentEnds(p: Domain, seg: Pick<Segment, 'i' | 'j' | 't'>): [Vec, Vec] {
   const { i, j, t } = seg,
     m = p.mesh
   const a = nodePosition(p, i)

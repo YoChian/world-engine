@@ -3,7 +3,7 @@ import type { Mesh } from '../engine/mesh.ts'
 import type { Flow } from '../engine/hydrology.ts'
 import { place } from '../planet/geo.ts'
 import { type Domain } from '../nesting/window.ts'
-import { rivers, segmentEnds } from '../cartography/rivers.ts'
+import { onshore, segmentEnds } from '../cartography/rivers.ts'
 
 /** Focus near the modelled shoreline, not at the upstream end of the last edge.
  * In an inset, prefer a mouth away from the window boundary. */
@@ -11,17 +11,23 @@ export function mouth(p: Domain) {
   const { mesh: m, flow: f } = p
   let out = null,
     best = 0
-  for (const reach of rivers(p, Number.MIN_VALUE)) {
-    if (!f.ocean[reach.j] || !reach.primary) continue
-    let score = reach.q
+  // Match the traversal order and edge flux in rivers() without allocating
+  // the complete network just to locate one coastline crossing per frame.
+  for (let k = m.n - 1; k >= 0; k--) {
+    const i = f.order[k],
+      j = f.receiver[i]
+    if (j < 0 || !f.ocean[j] || f.discharge[i] <= 0) continue
+    let score = (f.weights[f.primaryEdge[i]] * f.discharge[i]) / YEAR
     if (p.projection) {
-      const x = m.xy[2 * reach.i] / m.width,
-        y = m.xy[2 * reach.i + 1] / m.height
+      const x = m.xy[2 * i] / m.width,
+        y = m.xy[2 * i + 1] / m.height
       score *= Math.min(1, Math.min(x, 1 - x, y, 1 - y) / 0.09)
     }
     if (score > best) {
+      const t = onshore(p, i, j)
+      if (!(t > 0)) continue
       best = score
-      out = place(segmentEnds(p, reach)[1])
+      out = place(segmentEnds(p, { i, j, t })[1])
     }
   }
   return out

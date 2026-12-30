@@ -15,6 +15,7 @@ import type { Landscape } from '../planet/world.ts'
 import type { ChannelTerrain } from './section.ts'
 
 export interface Domain extends Landscape {
+  rim?: Uint8Array
   readonly channel?: ChannelTerrain
   projection?: Projection
   level?: number

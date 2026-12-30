@@ -146,7 +146,7 @@ export function names(f: Frame) {
 export function modes(view: View) {
   const c = view.camera
   document.body.dataset.mode = c.mode
-  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-mode]')) {
+  for (const b of document.querySelectorAll<HTMLButtonElement>('button[data-mode]')) {
     const m = b.dataset.mode as Mode
     b.hidden = (!!c.plane && m === 'globe') || (!c.plane && m === 'terrain')
     b.setAttribute('aria-pressed', String(c.mode === m))

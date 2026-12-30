@@ -39,6 +39,17 @@ export interface Reach {
   bends: Float64Array
 }
 
+/** Include endpoints of sub-grid reaches even when no full edge remains. */
+export function marineTargets(reaches: Reach[]) {
+  const mouths = new Set<number>()
+  for (const r of reaches)
+    if (r.marine && (r.trunk || r.collapsedMouth)) {
+      if (r.b.site < 0) throw Error('入海段缺少细网格端点')
+      mouths.add(r.b.site)
+    }
+  return mouths
+}
+
 /** Diagnose the sediment passing through current edges. Use copies of all writable
  * stores so an exploration click does not advance erosion on the parent. */
 export function sedimentRates(parent: Domain) {

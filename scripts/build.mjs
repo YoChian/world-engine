@@ -16,6 +16,14 @@ async function bundle(entry, define = {}) {
   return outputFiles[0].text
 }
 const read = (p) => readFile(p, 'utf8')
+const examples = await Promise.all(
+  JSON.parse(await read('examples/catalog.json')).map(async (item) => {
+    if (!/^[a-z]+$/.test(item.id)) throw Error('Invalid example id')
+    const recipe = JSON.parse(await read('examples/' + item.id + '.world.json'))
+    const png = await readFile('examples/preview/' + item.id + '.png')
+    return { ...item, recipe, src: 'data:image/png;base64,' + png.toString('base64') }
+  }),
+)
 const credits = await Promise.all(
   ['delaunator', 'robust-predicates'].map(
     async (pkg) => pkg + '\n' + (await read('node_modules/' + pkg + '/LICENSE')),
@@ -28,7 +36,10 @@ const allLicenses = [
 async function offline(dir, destination) {
   const licenses = dir === 'src/atlas' ? allLicenses : credits
   const worker = await bundle(dir + '/worker.ts')
-  const main = await bundle(dir + '/app.ts', { WORKER_JS: JSON.stringify(worker) })
+  const main = await bundle(dir + '/app.ts', {
+    WORKER_JS: JSON.stringify(worker),
+    ...(dir === 'src/atlas' ? { SAMPLES: JSON.stringify(examples) } : {}),
+  })
   const css = await read(dir + '/style.css')
   const html = (await read(dir + '/index.html'))
     .replace('/*STYLE*/', () => css)

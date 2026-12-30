@@ -11,7 +11,14 @@ export function riverSite(p: Domain) {
   let best = -Infinity,
     id = -1
   for (let i = 0; i < m.n; i++) {
-    if (m.boundary[i] || f.receiver[i] < 0 || s.z[i] <= 0 || f.lakeFraction[i] > 0.5) continue
+    if (
+      m.boundary[i] ||
+      f.receiver[i] < 0 ||
+      s.z[i] <= 0 ||
+      f.lakeFraction[i] > 0.5 ||
+      f.discharge[i] <= 0
+    )
+      continue
     let score = portable.log1p(f.discharge[i] / f.activation)
     if (p.projection) {
       const x = m.xy[2 * i] / m.width,

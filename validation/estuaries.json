@@ -1,0 +1,5520 @@
+{
+  "baseline": false,
+  "steps": 65,
+  "summary": [
+    {
+      "level": 1,
+      "windows": 36,
+      "outlets": 189,
+      "isolated": 0,
+      "failedWindows": 0,
+      "failedSteps": 0,
+      "broken": 0,
+      "peakLost": 0
+    },
+    {
+      "level": 2,
+      "windows": 36,
+      "outlets": 190,
+      "isolated": 0,
+      "failedWindows": 0,
+      "failedSteps": 0,
+      "broken": 0,
+      "peakLost": 0
+    },
+    {
+      "level": 3,
+      "windows": 36,
+      "outlets": 155,
+      "isolated": 0,
+      "failedWindows": 0,
+      "failedSteps": 0,
+      "broken": 0,
+      "peakLost": 0
+    },
+    {
+      "level": 4,
+      "windows": 36,
+      "outlets": 106,
+      "isolated": 0,
+      "failedWindows": 0,
+      "failedSteps": 0,
+      "broken": 0,
+      "peakLost": 0
+    }
+  ],
+  "rows": [
+    {
+      "seed": 2026,
+      "quality": "standard",
+      "pattern": "continents",
+      "level": 1,
+      "lon": 84.15141220003177,
+      "lat": 7.801766964187404,
+      "n": 28075,
+      "inlets": {
+        "outlets": 7,
+        "linked": 7,
+        "protected": 69,
+        "lowered": 6,
+        "volume": 2333639030.2451067,
+        "maxCut": 52.04538874614131,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 7,
+        "isolated": 0,
+        "flux": 38638.927215661475,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 7,
+        "isolated": 0,
+        "flux": 38639.80796442185,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 2.053398762789822e-14,
+      "solid": 7.684024269860532e-15
+    },
+    {
+      "seed": 2026,
+      "quality": "standard",
+      "pattern": "continents",
+      "level": 2,
+      "lon": 84.15141220003177,
+      "lat": 7.801766964187404,
+      "n": 28104,
+      "inlets": {
+        "outlets": 3,
+        "linked": 3,
+        "protected": 86,
+        "lowered": 1,
+        "volume": 527319.7341068465,
+        "maxCut": 2.5209900140263812,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 36662.608035749196,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 36659.40225810006,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 2.4946715179893013e-14,
+      "solid": 1.7642204019651133e-14
+    },
+    {
+      "seed": 2026,
+      "quality": "standard",
+      "pattern": "continents",
+      "level": 3,
+      "lon": 84.15141220003177,
+      "lat": 7.801766964187404,
+      "n": 28110,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 90,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 36631.494559110804,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 36631.41596203575,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.920263662164706e-14,
+      "solid": 1.306370411145097e-14
+    },
+    {
+      "seed": 2026,
+      "quality": "standard",
+      "pattern": "continents",
+      "level": 4,
+      "lon": 84.15141220003177,
+      "lat": 7.801766964187404,
+      "n": 28207,
+      "inlets": {
+        "outlets": 3,
+        "linked": 3,
+        "protected": 152,
+        "lowered": 5,
+        "volume": 7.595185824671061,
+        "maxCut": 0.09480263487795355,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 36631.409021310865,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 36631.408167973495,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.944611296818937e-14,
+      "solid": 7.0394197973664206e-15
+    },
+    {
+      "seed": 1297,
+      "quality": "standard",
+      "pattern": "continents",
+      "level": 1,
+      "lon": 75.56360104080845,
+      "lat": -6.387193535821243,
+      "n": 28102,
+      "inlets": {
+        "outlets": 12,
+        "linked": 12,
+        "protected": 70,
+        "lowered": 1,
+        "volume": 755201624.6332258,
+        "maxCut": 57.19796221035986,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 12,
+        "isolated": 0,
+        "flux": 18292.92583911069,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 12,
+        "isolated": 0,
+        "flux": 18781.91131999354,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.1408103945047075e-14,
+      "solid": 8.763489923122311e-15
+    },
+    {
+      "seed": 1297,
+      "quality": "standard",
+      "pattern": "continents",
+      "level": 2,
+      "lon": 75.56360104080845,
+      "lat": -6.387193535821244,
+      "n": 28552,
+      "inlets": {
+        "outlets": 11,
+        "linked": 11,
+        "protected": 196,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 11,
+        "isolated": 0,
+        "flux": 12622.237679640002,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 11,
+        "isolated": 0,
+        "flux": 12620.752239780913,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.8842525789649446e-14,
+      "solid": 3.991230773296563e-15
+    },
+    {
+      "seed": 1297,
+      "quality": "standard",
+      "pattern": "continents",
+      "level": 3,
+      "lon": 75.56360104080845,
+      "lat": -6.387193535821244,
+      "n": 28457,
+      "inlets": {
+        "outlets": 9,
+        "linked": 9,
+        "protected": 290,
+        "lowered": 4,
+        "volume": 622.1435756057942,
+        "maxCut": 0.22339312080748924,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 9,
+        "isolated": 0,
+        "flux": 11412.446966633577,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 9,
+        "isolated": 0,
+        "flux": 11412.221496075943,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 2.954212199345799e-14,
+      "solid": 6.511428753837713e-15
+    },
+    {
+      "seed": 1297,
+      "quality": "standard",
+      "pattern": "continents",
+      "level": 4,
+      "lon": 75.56360104080845,
+      "lat": -6.387193535821244,
+      "n": 28337,
+      "inlets": {
+        "outlets": 8,
+        "linked": 8,
+        "protected": 306,
+        "lowered": 25,
+        "volume": 186.2351272708449,
+        "maxCut": 0.7255726449089821,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 8,
+        "isolated": 0,
+        "flux": 11411.697443008281,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 8,
+        "isolated": 0,
+        "flux": 11411.69654115548,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.4087018423318124e-14,
+      "solid": 8.780285349559165e-15
+    },
+    {
+      "seed": 4718,
+      "quality": "standard",
+      "pattern": "continents",
+      "level": 1,
+      "lon": 163.08978799816003,
+      "lat": -7.015745580598924,
+      "n": 27981,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 12,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 17369.62504660465,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 17230.452300116634,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.5623238343818937e-14,
+      "solid": 1.1878978440866175e-14
+    },
+    {
+      "seed": 4718,
+      "quality": "standard",
+      "pattern": "continents",
+      "level": 2,
+      "lon": 163.08978799816003,
+      "lat": -7.015745580598924,
+      "n": 27961,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 69,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 17234.70446619444,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 17234.61595012629,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.2957782472909818e-14,
+      "solid": 2.083441084788105e-14
+    },
+    {
+      "seed": 4718,
+      "quality": "standard",
+      "pattern": "continents",
+      "level": 3,
+      "lon": 163.08978799816003,
+      "lat": -7.015745580598924,
+      "n": 27100,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 111,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 17230.3101720129,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 17230.27295911764,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.1289876610756349e-14,
+      "solid": 6.7447984110800695e-15
+    },
+    {
+      "seed": 4718,
+      "quality": "standard",
+      "pattern": "continents",
+      "level": 4,
+      "lon": 163.08978799816003,
+      "lat": -7.015745580598924,
+      "n": 27155,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 68,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 17230.26897928519,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 17230.26897788245,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 6.9462454791822175e-15,
+      "solid": 2.603280943603644e-14
+    },
+    {
+      "seed": 8801,
+      "quality": "standard",
+      "pattern": "continents",
+      "level": 1,
+      "lon": 19.71471792906012,
+      "lat": -0.80591878239284,
+      "n": 28097,
+      "inlets": {
+        "outlets": 13,
+        "linked": 13,
+        "protected": 85,
+        "lowered": 4,
+        "volume": 2719778598.206024,
+        "maxCut": 43.56973916266489,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 13,
+        "isolated": 0,
+        "flux": 18485.329673771277,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 13,
+        "isolated": 0,
+        "flux": 18188.310083757984,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.2667009024140804e-14,
+      "solid": 1.2443634847183991e-14
+    },
+    {
+      "seed": 8801,
+      "quality": "standard",
+      "pattern": "continents",
+      "level": 2,
+      "lon": 19.714717929060125,
+      "lat": -0.8059187823928399,
+      "n": 28167,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 159,
+        "lowered": 2,
+        "volume": 1852404.3474339086,
+        "maxCut": 5.633915063249333,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 15119.496294994364,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 15118.308750682936,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.3898201956848239e-14,
+      "solid": 7.803827523881402e-15
+    },
+    {
+      "seed": 8801,
+      "quality": "standard",
+      "pattern": "continents",
+      "level": 3,
+      "lon": 19.714717929060125,
+      "lat": -0.8059187823928399,
+      "n": 28137,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 85,
+        "lowered": 3,
+        "volume": 1113.8553281877744,
+        "maxCut": 0.34640403753191434,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 15006.525500569718,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 15006.458831795011,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.636541426361428e-14,
+      "solid": 7.410923515529645e-15
+    },
+    {
+      "seed": 8801,
+      "quality": "standard",
+      "pattern": "continents",
+      "level": 4,
+      "lon": 19.714717929060125,
+      "lat": -0.8059187823928399,
+      "n": 28127,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 78,
+        "lowered": 11,
+        "volume": 12.775217112812637,
+        "maxCut": 0.10572730444629315,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 15003.463604653609,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 15003.46341256459,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.5019741362023063e-14,
+      "solid": 1.0440938732178235e-14
+    },
+    {
+      "seed": 46,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 1,
+      "lon": -146.404320122549,
+      "lat": 9.657704515509986,
+      "n": 11796,
+      "inlets": {
+        "outlets": 9,
+        "linked": 9,
+        "protected": 46,
+        "lowered": 3,
+        "volume": 7155864727.838104,
+        "maxCut": 85.83293560607714,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 9,
+        "isolated": 0,
+        "flux": 29879.661854820984,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 9,
+        "isolated": 0,
+        "flux": 30324.620865112236,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 9.008060943235983e-15,
+      "solid": 3.606373895655222e-15
+    },
+    {
+      "seed": 46,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 2,
+      "lon": -146.404320122549,
+      "lat": 9.657704515509984,
+      "n": 11964,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 113,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 21463.85365212236,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 21462.88057818576,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.1706399393584016e-14,
+      "solid": 5.2405760828707835e-15
+    },
+    {
+      "seed": 46,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 3,
+      "lon": -146.404320122549,
+      "lat": 9.657704515509984,
+      "n": 11828,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 62,
+        "lowered": 4,
+        "volume": 17799.44345630116,
+        "maxCut": 0.8689622420637142,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 18387.60327951236,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 18387.586113165427,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 8.096476378035433e-15,
+      "solid": 7.011038520847092e-15
+    },
+    {
+      "seed": 46,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 4,
+      "lon": -146.404320122549,
+      "lat": 9.657704515509984,
+      "n": 11817,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 43,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 18387.554153389916,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 18387.55334746193,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.4318812803203137e-14,
+      "solid": 9.123669201943265e-15
+    },
+    {
+      "seed": 2718,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 1,
+      "lon": -2.9089689226580067,
+      "lat": -8.436189948745172,
+      "n": 11789,
+      "inlets": {
+        "outlets": 5,
+        "linked": 5,
+        "protected": 48,
+        "lowered": 2,
+        "volume": 6314058978.048015,
+        "maxCut": 81.30319799123278,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 18715.049435553818,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 18656.936090814434,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 9.481770010649838e-15,
+      "solid": 7.035897216429498e-15
+    },
+    {
+      "seed": 2718,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 2,
+      "lon": -2.9089689226580075,
+      "lat": -8.436189948745172,
+      "n": 11860,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 59,
+        "lowered": 2,
+        "volume": 3715283.908905343,
+        "maxCut": 3.118780372445655,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 12115.139460112281,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 12112.852268803916,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.6360887043019842e-14,
+      "solid": 6.612499988523973e-15
+    },
+    {
+      "seed": 2718,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 3,
+      "lon": -2.9089689226580075,
+      "lat": -8.436189948745172,
+      "n": 11848,
+      "inlets": {
+        "outlets": 4,
+        "linked": 4,
+        "protected": 77,
+        "lowered": 18,
+        "volume": 78116.134685512,
+        "maxCut": 0.8996134450417279,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 12004.171480915478,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 12004.079289206316,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.1814305571103568e-14,
+      "solid": 6.393479009738575e-15
+    },
+    {
+      "seed": 2718,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 4,
+      "lon": -2.9089689226580075,
+      "lat": -8.436189948745172,
+      "n": 11851,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 79,
+        "lowered": 5,
+        "volume": 23.229753505422188,
+        "maxCut": 0.12309990886279394,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 12004.019900443096,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 12004.019435243792,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.1826035430211747e-14,
+      "solid": 2.983295875786925e-15
+    },
+    {
+      "seed": 78898,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 1,
+      "lon": -135.41998403341745,
+      "lat": 41.07828397824123,
+      "n": 11792,
+      "inlets": {
+        "outlets": 3,
+        "linked": 3,
+        "protected": 22,
+        "lowered": 1,
+        "volume": 1720153469.290366,
+        "maxCut": 49.07254214285686,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 24477.721132503328,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 24463.386281963423,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 8.95592592308955e-15,
+      "solid": 1.255552441152748e-14
+    },
+    {
+      "seed": 78898,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 2,
+      "lon": -135.41998403341748,
+      "lat": 41.07828397824123,
+      "n": 11762,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 50,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 23372.041141689435,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 23369.535143667134,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.519586285664765e-14,
+      "solid": 4.131174422169656e-15
+    },
+    {
+      "seed": 78898,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 3,
+      "lon": -135.41998403341748,
+      "lat": 41.07828397824123,
+      "n": 11848,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 46,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 23310.498248300606,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 23310.45392896013,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.0551085172382106e-14,
+      "solid": 4.336155240394975e-15
+    },
+    {
+      "seed": 78898,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 4,
+      "lon": -135.41998403341748,
+      "lat": 41.07828397824123,
+      "n": 11816,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 61,
+        "lowered": 7,
+        "volume": 40.971030796533796,
+        "maxCut": 0.13506970998332263,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 23310.467335765883,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 23310.46730491169,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.2870196362736551e-14,
+      "solid": 8.88813955764112e-15
+    },
+    {
+      "seed": 30305,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 1,
+      "lon": -112.0515680950864,
+      "lat": -4.9825483469243705,
+      "n": 11783,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 33,
+        "lowered": 1,
+        "volume": 698241076.6485344,
+        "maxCut": 16.70419611618677,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 16306.878534092704,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 16315.323377620101,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 9.24264897001045e-15,
+      "solid": 5.8378401094987635e-15
+    },
+    {
+      "seed": 30305,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 2,
+      "lon": -112.0515680950864,
+      "lat": -4.982548346924372,
+      "n": 11859,
+      "inlets": {
+        "outlets": 4,
+        "linked": 4,
+        "protected": 82,
+        "lowered": 2,
+        "volume": 2391550.5475417217,
+        "maxCut": 3.8671610434601638,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 14865.652301477878,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 14864.765589878365,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 7.697182055514588e-15,
+      "solid": 5.3806299994555906e-15
+    },
+    {
+      "seed": 30305,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 3,
+      "lon": -112.0515680950864,
+      "lat": -4.982548346924372,
+      "n": 11825,
+      "inlets": {
+        "outlets": 4,
+        "linked": 4,
+        "protected": 83,
+        "lowered": 1,
+        "volume": 2415.1805635574524,
+        "maxCut": 0.46014966166561555,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 14834.797871029756,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 14834.782705462929,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.3076690058220073e-14,
+      "solid": 5.907907973305912e-15
+    },
+    {
+      "seed": 30305,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 4,
+      "lon": -112.0515680950864,
+      "lat": -4.982548346924372,
+      "n": 11850,
+      "inlets": {
+        "outlets": 3,
+        "linked": 3,
+        "protected": 65,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 14834.729130767453,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 14834.729081864429,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.011278438874114e-14,
+      "solid": 4.74854640331254e-15
+    },
+    {
+      "seed": 120220,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 1,
+      "lon": 45.81357313543774,
+      "lat": 4.62908896132077,
+      "n": 11800,
+      "inlets": {
+        "outlets": 5,
+        "linked": 5,
+        "protected": 49,
+        "lowered": 5,
+        "volume": 11405672086.0451,
+        "maxCut": 83.55433161456821,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 24549.639386326944,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 25153.392618523412,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.222719203776085e-14,
+      "solid": 5.744448912357804e-15
+    },
+    {
+      "seed": 120220,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 2,
+      "lon": 45.813573135437736,
+      "lat": 4.629088961320771,
+      "n": 11936,
+      "inlets": {
+        "outlets": 9,
+        "linked": 9,
+        "protected": 183,
+        "lowered": 12,
+        "volume": 37410073.720282435,
+        "maxCut": 8.15197501981714,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 9,
+        "isolated": 0,
+        "flux": 22071.466304017995,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 9,
+        "isolated": 0,
+        "flux": 22069.009163942967,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 9.976664815871487e-15,
+      "solid": 3.534114019362393e-15
+    },
+    {
+      "seed": 120220,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 3,
+      "lon": 45.813573135437736,
+      "lat": 4.629088961320771,
+      "n": 11937,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 86,
+        "lowered": 38,
+        "volume": 258367.80986701872,
+        "maxCut": 2.37403622292358,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 21781.406795490668,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 21781.314377750747,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.5198642042653323e-14,
+      "solid": 4.45044613745578e-15
+    },
+    {
+      "seed": 120220,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 4,
+      "lon": 45.813573135437736,
+      "lat": 4.629088961320771,
+      "n": 11858,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 101,
+        "lowered": 14,
+        "volume": 173.38075686125222,
+        "maxCut": 0.14537356195049184,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 21777.682322755416,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 21777.680843888964,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.5765059936864942e-14,
+      "solid": 4.478989926784521e-15
+    },
+    {
+      "seed": 725,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 1,
+      "lon": -152.32269677895954,
+      "lat": 28.81358893463742,
+      "n": 11765,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 16,
+        "lowered": 2,
+        "volume": 1254746938.6330676,
+        "maxCut": 20.609095090808033,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 16596.09103659885,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 16567.090791995648,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.2231105211371234e-14,
+      "solid": 4.822572675204399e-15
+    },
+    {
+      "seed": 725,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 2,
+      "lon": -152.32269677895954,
+      "lat": 28.81358893463742,
+      "n": 11786,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 45,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 16398.29926366913,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 16398.063515041507,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 6.629432665341297e-15,
+      "solid": 6.756470114966743e-15
+    },
+    {
+      "seed": 725,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 3,
+      "lon": -152.32269677895954,
+      "lat": 28.81358893463742,
+      "n": 11714,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 55,
+        "lowered": 6,
+        "volume": 3530.5112820397962,
+        "maxCut": 0.809175777189997,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 16398.05642338638,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 16398.05641829732,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 8.124414457989588e-15,
+      "solid": 8.110456691820304e-15
+    },
+    {
+      "seed": 725,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 4,
+      "lon": -152.32269677895954,
+      "lat": 28.81358893463742,
+      "n": 11734,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 56,
+        "lowered": 9,
+        "volume": 183.06095810087095,
+        "maxCut": 0.3022394650256743,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 16398.0564180105,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 16398.056417919914,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 3.173916790958602e-15,
+      "solid": 1.884782249419096e-14
+    },
+    {
+      "seed": 16701,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 1,
+      "lon": 25.282971360753844,
+      "lat": -1.8289023275884435,
+      "n": 11794,
+      "inlets": {
+        "outlets": 3,
+        "linked": 3,
+        "protected": 21,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 18121.144896124104,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 18146.09173127399,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.5759792575703958e-14,
+      "solid": 1.2241387580484267e-14
+    },
+    {
+      "seed": 16701,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 2,
+      "lon": 25.282971360753844,
+      "lat": -1.8289023275884435,
+      "n": 11782,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 58,
+        "lowered": 4,
+        "volume": 5119257.607474477,
+        "maxCut": 7.158432184054326,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 17973.86765774924,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 17970.05534452494,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.536045777620311e-14,
+      "solid": 6.40691025487141e-15
+    },
+    {
+      "seed": 16701,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 3,
+      "lon": 25.282971360753844,
+      "lat": -1.8289023275884435,
+      "n": 11770,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 66,
+        "lowered": 6,
+        "volume": 20346.974511760098,
+        "maxCut": 1.151038187445804,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 17968.520489515762,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 17968.460740792816,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.6885418279581477e-14,
+      "solid": 4.7546464284102346e-15
+    },
+    {
+      "seed": 16701,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 4,
+      "lon": 25.282971360753844,
+      "lat": -1.8289023275884435,
+      "n": 11792,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 48,
+        "lowered": 11,
+        "volume": 169.16289886468448,
+        "maxCut": 0.27090471914577136,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 17968.184772641427,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 17968.184618052164,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 2.039520971934931e-14,
+      "solid": 7.910052385737476e-15
+    },
+    {
+      "seed": 2137,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 1,
+      "lon": 54.40434084190281,
+      "lat": -7.321733024643496,
+      "n": 11792,
+      "inlets": {
+        "outlets": 5,
+        "linked": 5,
+        "protected": 36,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 19173.927719087733,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 19123.29303696861,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 6.085168995040462e-15,
+      "solid": 7.085490630335577e-15
+    },
+    {
+      "seed": 2137,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 2,
+      "lon": 54.40434084190281,
+      "lat": -7.321733024643496,
+      "n": 11990,
+      "inlets": {
+        "outlets": 8,
+        "linked": 8,
+        "protected": 149,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 8,
+        "isolated": 0,
+        "flux": 12113.56924460635,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 8,
+        "isolated": 0,
+        "flux": 12113.655638430177,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.218540238235278e-14,
+      "solid": 5.2626938676166315e-15
+    },
+    {
+      "seed": 2137,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 3,
+      "lon": 54.40434084190281,
+      "lat": -7.321733024643496,
+      "n": 11901,
+      "inlets": {
+        "outlets": 4,
+        "linked": 4,
+        "protected": 140,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 11934.23147898214,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 11934.16411372322,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.2787376374169145e-14,
+      "solid": 6.06674578526738e-15
+    },
+    {
+      "seed": 2137,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 4,
+      "lon": 54.40434084190281,
+      "lat": -7.321733024643496,
+      "n": 11853,
+      "inlets": {
+        "outlets": 3,
+        "linked": 3,
+        "protected": 93,
+        "lowered": 4,
+        "volume": 20.00146645535566,
+        "maxCut": 0.11637118229330952,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 11933.400719113106,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 11933.400650769547,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.6111733261541937e-14,
+      "solid": 4.848461426038815e-15
+    },
+    {
+      "seed": 830639204,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 1,
+      "lon": -6.86626480320885,
+      "lat": 18.31639841461436,
+      "n": 11756,
+      "inlets": {
+        "outlets": 4,
+        "linked": 4,
+        "protected": 23,
+        "lowered": 1,
+        "volume": 2170495973.3869815,
+        "maxCut": 76.83763030950391,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 16683.83710259175,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 16715.75785143765,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 8.82752687744846e-15,
+      "solid": 6.653985123110789e-15
+    },
+    {
+      "seed": 830639204,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 2,
+      "lon": -6.86626480320885,
+      "lat": 18.31639841461435,
+      "n": 11927,
+      "inlets": {
+        "outlets": 9,
+        "linked": 9,
+        "protected": 162,
+        "lowered": 3,
+        "volume": 9620077.478677625,
+        "maxCut": 8.107045245033722,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 9,
+        "isolated": 0,
+        "flux": 7189.763515440954,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 9,
+        "isolated": 0,
+        "flux": 7190.27947600434,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 8.19600433427337e-15,
+      "solid": 1.2007004017038117e-14
+    },
+    {
+      "seed": 830639204,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 3,
+      "lon": -6.86626480320885,
+      "lat": 18.31639841461435,
+      "n": 11789,
+      "inlets": {
+        "outlets": 5,
+        "linked": 5,
+        "protected": 147,
+        "lowered": 2,
+        "volume": 4097.959814442033,
+        "maxCut": 0.5236375092726653,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 6852.563519204802,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 6852.515205278668,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 6.0533455389630175e-15,
+      "solid": 3.5024530251060866e-15
+    },
+    {
+      "seed": 830639204,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 4,
+      "lon": -6.86626480320885,
+      "lat": 18.31639841461435,
+      "n": 11760,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 44,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 6852.24048657839,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 6852.2404470317,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 5.1147147614289456e-15,
+      "solid": 5.0437634008655476e-15
+    },
+    {
+      "seed": 815775139,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 1,
+      "lon": 37.39794355162574,
+      "lat": 3.691327224606539,
+      "n": 11811,
+      "inlets": {
+        "outlets": 5,
+        "linked": 5,
+        "protected": 34,
+        "lowered": 3,
+        "volume": 12600056237.131157,
+        "maxCut": 90.40677912550764,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 20427.575907025937,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 20329.42718522342,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 8.149762571083887e-15,
+      "solid": 7.983593147587693e-15
+    },
+    {
+      "seed": 815775139,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 2,
+      "lon": 37.39794355162574,
+      "lat": 3.691327224606539,
+      "n": 12026,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 115,
+        "lowered": 8,
+        "volume": 27988827.91766377,
+        "maxCut": 6.090371613950345,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 15464.841956111006,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 15465.439231925951,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 7.186851858911723e-15,
+      "solid": 6.326775115313439e-15
+    },
+    {
+      "seed": 815775139,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 3,
+      "lon": 37.39794355162574,
+      "lat": 3.691327224606539,
+      "n": 12232,
+      "inlets": {
+        "outlets": 7,
+        "linked": 7,
+        "protected": 209,
+        "lowered": 77,
+        "volume": 122999.20503672176,
+        "maxCut": 0.9215441199646413,
+        "resampled": 225
+      },
+      "initial": {
+        "outlets": 7,
+        "isolated": 0,
+        "flux": 15414.620828093879,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 7,
+        "isolated": 0,
+        "flux": 15414.547347216283,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.124313175152386e-14,
+      "solid": 5.275550088731986e-15
+    },
+    {
+      "seed": 815775139,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 4,
+      "lon": 37.39794355162574,
+      "lat": 3.691327224606539,
+      "n": 11939,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 110,
+        "lowered": 28,
+        "volume": 541.3276644031963,
+        "maxCut": 0.47537095147794445,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 15413.721216983444,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 15413.721150149642,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.1164411935979257e-14,
+      "solid": 6.640447797533298e-15
+    },
+    {
+      "seed": 1984583479,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 1,
+      "lon": 84.82583175154316,
+      "lat": -17.099761903011466,
+      "n": 11770,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 37,
+        "lowered": 4,
+        "volume": 6707645884.205068,
+        "maxCut": 87.12794823338511,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 7947.82530997522,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 8037.169471331445,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 7.464545277838156e-15,
+      "solid": 5.848083932541488e-15
+    },
+    {
+      "seed": 1984583479,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 2,
+      "lon": 84.82583175154316,
+      "lat": -17.099761903011466,
+      "n": 12095,
+      "inlets": {
+        "outlets": 13,
+        "linked": 13,
+        "protected": 254,
+        "lowered": 11,
+        "volume": 168477921.73774678,
+        "maxCut": 26.494589375344297,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 13,
+        "isolated": 0,
+        "flux": 5227.321199762278,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 13,
+        "isolated": 0,
+        "flux": 5227.4173632271895,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.2008966520629133e-14,
+      "solid": 7.272439930514763e-15
+    },
+    {
+      "seed": 1984583479,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 3,
+      "lon": 84.82583175154316,
+      "lat": -17.099761903011466,
+      "n": 12216,
+      "inlets": {
+        "outlets": 8,
+        "linked": 8,
+        "protected": 196,
+        "lowered": 48,
+        "volume": 71325.25724876148,
+        "maxCut": 0.7552317525105017,
+        "resampled": 199
+      },
+      "initial": {
+        "outlets": 8,
+        "isolated": 0,
+        "flux": 4931.584684263551,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 8,
+        "isolated": 0,
+        "flux": 4931.583631946322,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 2.1959311508316408e-14,
+      "solid": 5.371708882367243e-15
+    },
+    {
+      "seed": 1984583479,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 4,
+      "lon": 84.82583175154316,
+      "lat": -17.099761903011466,
+      "n": 11952,
+      "inlets": {
+        "outlets": 11,
+        "linked": 11,
+        "protected": 267,
+        "lowered": 26,
+        "volume": 186.47968498948765,
+        "maxCut": 0.132279272118285,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 11,
+        "isolated": 0,
+        "flux": 4930.305464967119,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 11,
+        "isolated": 0,
+        "flux": 4930.305400331881,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.3838616591695414e-14,
+      "solid": 5.831833739723692e-15
+    },
+    {
+      "seed": 188173952,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 1,
+      "lon": 35.08945597618255,
+      "lat": 21.447927289746165,
+      "n": 11754,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 13,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 23023.14936355478,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 23038.657462634485,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 6.534555854081084e-15,
+      "solid": 7.333575552337935e-15
+    },
+    {
+      "seed": 188173952,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 2,
+      "lon": 35.08945597618256,
+      "lat": 21.447927289746165,
+      "n": 11760,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 42,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 20300.62909110307,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 20300.61295419465,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 9.412689981723713e-15,
+      "solid": 5.0388339672824664e-15
+    },
+    {
+      "seed": 188173952,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 3,
+      "lon": 35.08945597618256,
+      "lat": 21.447927289746165,
+      "n": 11768,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 44,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 20300.611387923407,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 20300.611356288235,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 5.906886814343288e-15,
+      "solid": 5.261813899672854e-15
+    },
+    {
+      "seed": 188173952,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 4,
+      "lon": 35.08945597618256,
+      "lat": 21.447927289746165,
+      "n": 11775,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 41,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 20300.611337056773,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 20300.611335742255,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 3.4298053834370276e-15,
+      "solid": 1.0231067803990765e-14
+    },
+    {
+      "seed": 446283315,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 1,
+      "lon": -174.4784262087156,
+      "lat": -9.440102535526846,
+      "n": 11791,
+      "inlets": {
+        "outlets": 4,
+        "linked": 4,
+        "protected": 30,
+        "lowered": 1,
+        "volume": 450249457.5953693,
+        "maxCut": 11.077456234259586,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 21976.371135636386,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 21839.323162880297,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 7.084891061936267e-15,
+      "solid": 8.574727216091899e-15
+    },
+    {
+      "seed": 446283315,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 2,
+      "lon": -174.4784262087156,
+      "lat": -9.440102535526847,
+      "n": 12028,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 116,
+        "lowered": 2,
+        "volume": 2272856.8884421657,
+        "maxCut": 1.854210431791947,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 16006.321806946946,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 16006.27136319267,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 8.554591308658711e-15,
+      "solid": 5.149520543044176e-15
+    },
+    {
+      "seed": 446283315,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 3,
+      "lon": -174.4784262087156,
+      "lat": -9.440102535526847,
+      "n": 11970,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 79,
+        "lowered": 9,
+        "volume": 70036.54504254802,
+        "maxCut": 0.9195580060919375,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 15456.92522072913,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 15456.815451711023,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.1648176625499575e-14,
+      "solid": 5.486885378181429e-15
+    },
+    {
+      "seed": 446283315,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 4,
+      "lon": -174.4784262087156,
+      "lat": -9.440102535526847,
+      "n": 11865,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 53,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 15456.50132772123,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 15456.501272483374,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 9.050568487313796e-15,
+      "solid": 4.345480895100305e-15
+    },
+    {
+      "seed": 598507122,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 1,
+      "lon": 29.46042356507529,
+      "lat": 0.7153040677768449,
+      "n": 11773,
+      "inlets": {
+        "outlets": 4,
+        "linked": 4,
+        "protected": 24,
+        "lowered": 2,
+        "volume": 2618276855.8613625,
+        "maxCut": 77.50280334261659,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 21958.869115242873,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 21226.29470254785,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 7.434714571094315e-15,
+      "solid": 4.215199709952895e-15
+    },
+    {
+      "seed": 598507122,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 2,
+      "lon": 29.46042356507529,
+      "lat": 0.7153040677768449,
+      "n": 12182,
+      "inlets": {
+        "outlets": 12,
+        "linked": 12,
+        "protected": 184,
+        "lowered": 1,
+        "volume": 4276840.669550017,
+        "maxCut": 4.118502271375706,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 12,
+        "isolated": 0,
+        "flux": 10158.488768841937,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 12,
+        "isolated": 0,
+        "flux": 10157.845693248992,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 9.879374055727853e-15,
+      "solid": 5.504519790138519e-15
+    },
+    {
+      "seed": 598507122,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 3,
+      "lon": 29.46042356507529,
+      "lat": 0.7153040677768449,
+      "n": 12153,
+      "inlets": {
+        "outlets": 13,
+        "linked": 13,
+        "protected": 132,
+        "lowered": 21,
+        "volume": 61256.15022640614,
+        "maxCut": 0.8486122363342878,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 13,
+        "isolated": 0,
+        "flux": 9978.768990687502,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 13,
+        "isolated": 0,
+        "flux": 9978.796527648328,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.6692685425876243e-14,
+      "solid": 5.241922827571689e-15
+    },
+    {
+      "seed": 598507122,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 4,
+      "lon": 29.46042356507529,
+      "lat": 0.7153040677768449,
+      "n": 12020,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 118,
+        "lowered": 4,
+        "volume": 24.45970520204499,
+        "maxCut": 0.09291879220391337,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 9968.929375600204,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 9968.929269403145,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.3165986445670516e-14,
+      "solid": 5.769822306472788e-15
+    },
+    {
+      "seed": 1162441808,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 1,
+      "lon": 111.22744264805264,
+      "lat": -6.6010931832843935,
+      "n": 11798,
+      "inlets": {
+        "outlets": 7,
+        "linked": 7,
+        "protected": 36,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 7,
+        "isolated": 0,
+        "flux": 24353.42434702194,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 7,
+        "isolated": 0,
+        "flux": 24253.327446025956,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 8.722461303028631e-15,
+      "solid": 1.2492390979165776e-14
+    },
+    {
+      "seed": 1162441808,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 2,
+      "lon": 111.22744264805264,
+      "lat": -6.6010931832843935,
+      "n": 11881,
+      "inlets": {
+        "outlets": 3,
+        "linked": 3,
+        "protected": 77,
+        "lowered": 5,
+        "volume": 29675966.135235958,
+        "maxCut": 8.832629988569648,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 22102.90627002801,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 22102.728507362357,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 9.439374896723283e-15,
+      "solid": 4.4968187270736824e-15
+    },
+    {
+      "seed": 1162441808,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 3,
+      "lon": 111.22744264805264,
+      "lat": -6.6010931832843935,
+      "n": 11865,
+      "inlets": {
+        "outlets": 5,
+        "linked": 5,
+        "protected": 63,
+        "lowered": 51,
+        "volume": 277397.60105732386,
+        "maxCut": 0.9277869979261353,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 20948.301697499774,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 20948.23903766293,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.3354988430171687e-14,
+      "solid": 5.423708475300933e-15
+    },
+    {
+      "seed": 1162441808,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 4,
+      "lon": 111.22744264805264,
+      "lat": -6.6010931832843935,
+      "n": 11819,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 49,
+        "lowered": 22,
+        "volume": 443.47917641623883,
+        "maxCut": 0.5423294508978389,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 20947.953995297816,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 20947.953509584124,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.5236503412973977e-14,
+      "solid": 1.1040651679823087e-14
+    },
+    {
+      "seed": 68451003,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 1,
+      "lon": -29.90238062731589,
+      "lat": -11.505176594334605,
+      "n": 11788,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 14,
+        "lowered": 1,
+        "volume": 1316591192.6671278,
+        "maxCut": 26.146729934305398,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 25774.594061954147,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 25723.12856990635,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 7.618517235631405e-15,
+      "solid": 4.56882476578022e-15
+    },
+    {
+      "seed": 68451003,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 2,
+      "lon": -29.90238062731589,
+      "lat": -11.505176594334602,
+      "n": 11849,
+      "inlets": {
+        "outlets": 4,
+        "linked": 4,
+        "protected": 52,
+        "lowered": 9,
+        "volume": 42239843.5787573,
+        "maxCut": 8.833972773888766,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 23159.489976986108,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 23159.185252750427,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.3605797974265231e-14,
+      "solid": 6.937109138622229e-15
+    },
+    {
+      "seed": 68451003,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 3,
+      "lon": -29.90238062731589,
+      "lat": -11.505176594334602,
+      "n": 11863,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 73,
+        "lowered": 3,
+        "volume": 13954.300418443549,
+        "maxCut": 0.9139816891767558,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 23153.567957281175,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 23153.53521652395,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.1548123411365382e-14,
+      "solid": 9.946605733997815e-15
+    },
+    {
+      "seed": 68451003,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 4,
+      "lon": -29.90238062731589,
+      "lat": -11.505176594334602,
+      "n": 11820,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 49,
+        "lowered": 12,
+        "volume": 150.71854998197853,
+        "maxCut": 0.13483240223480947,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 23153.44541258158,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 23153.445363399762,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.5319428135346393e-14,
+      "solid": 6.806743199364269e-15
+    },
+    {
+      "seed": 1961113023,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 1,
+      "lon": 168.73241200542094,
+      "lat": 6.749511349282439,
+      "n": 11786,
+      "inlets": {
+        "outlets": 7,
+        "linked": 7,
+        "protected": 69,
+        "lowered": 4,
+        "volume": 11974087220.072678,
+        "maxCut": 78.0908445466959,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 7,
+        "isolated": 0,
+        "flux": 12855.301495009731,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 7,
+        "isolated": 0,
+        "flux": 12770.301087326552,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 7.58847408751475e-15,
+      "solid": 6.198434884659713e-15
+    },
+    {
+      "seed": 1961113023,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 2,
+      "lon": 166.84325471720868,
+      "lat": 9.704245667354495,
+      "n": 11841,
+      "inlets": {
+        "outlets": 5,
+        "linked": 5,
+        "protected": 112,
+        "lowered": 4,
+        "volume": 5958711.702423846,
+        "maxCut": 7.622831840692764,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 5055.061569347995,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 5055.027401214418,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.2318185855644538e-14,
+      "solid": 5.87526717283255e-15
+    },
+    {
+      "seed": 1961113023,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 3,
+      "lon": 166.84325471720868,
+      "lat": 9.704245667354495,
+      "n": 11921,
+      "inlets": {
+        "outlets": 4,
+        "linked": 4,
+        "protected": 71,
+        "lowered": 8,
+        "volume": 90494.23131407528,
+        "maxCut": 1.352912117968145,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 4632.075635129366,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 4632.006302002273,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.1587869263488425e-14,
+      "solid": 4.5740695339781986e-15
+    },
+    {
+      "seed": 1961113023,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 4,
+      "lon": 166.84325471720868,
+      "lat": 9.704245667354495,
+      "n": 11824,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 83,
+        "lowered": 6,
+        "volume": 13.55472335348573,
+        "maxCut": 0.12725040347012867,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 4631.949087944097,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 4631.949019177282,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.1447774223108522e-14,
+      "solid": 1.1785969536175668e-14
+    },
+    {
+      "seed": 1487100097,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 1,
+      "lon": -13.740921271173635,
+      "lat": 8.695729210136204,
+      "n": 11754,
+      "inlets": {
+        "outlets": 5,
+        "linked": 5,
+        "protected": 30,
+        "lowered": 4,
+        "volume": 4043072168.509938,
+        "maxCut": 78.91354930352088,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 8662.617231652514,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 8763.376245803704,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 7.278644637312469e-15,
+      "solid": 6.6142893535166825e-15
+    },
+    {
+      "seed": 1487100097,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 2,
+      "lon": -13.61720828092912,
+      "lat": 8.609290971679012,
+      "n": 12063,
+      "inlets": {
+        "outlets": 10,
+        "linked": 10,
+        "protected": 144,
+        "lowered": 3,
+        "volume": 10424144.706823116,
+        "maxCut": 7.488396790128628,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 10,
+        "isolated": 0,
+        "flux": 10645.333534562196,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 10,
+        "isolated": 0,
+        "flux": 10644.0348401381,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.5769396785541054e-14,
+      "solid": 2.951284161927561e-15
+    },
+    {
+      "seed": 1487100097,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 3,
+      "lon": -13.61720828092912,
+      "lat": 8.609290971679012,
+      "n": 12041,
+      "inlets": {
+        "outlets": 9,
+        "linked": 9,
+        "protected": 183,
+        "lowered": 1,
+        "volume": 465.01562259344706,
+        "maxCut": 0.07673899423365557,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 9,
+        "isolated": 0,
+        "flux": 5966.981912640544,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 9,
+        "isolated": 0,
+        "flux": 5966.980741193178,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.2768266161357131e-14,
+      "solid": 4.638753650617479e-15
+    },
+    {
+      "seed": 1487100097,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 4,
+      "lon": -13.61720828092912,
+      "lat": 8.609290971679012,
+      "n": 12035,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 124,
+        "lowered": 9,
+        "volume": 119.57845216345386,
+        "maxCut": 0.30593602728707764,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 5964.710042271842,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 5964.709978695831,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 9.850491282306745e-15,
+      "solid": 7.490007731361096e-15
+    },
+    {
+      "seed": 1433763849,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 1,
+      "lon": -71.5043958904426,
+      "lat": 27.351488995986166,
+      "n": 11778,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 18,
+        "lowered": 4,
+        "volume": 5631916864.658773,
+        "maxCut": 90.50440537776673,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 18444.054123744554,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 18411.729607617865,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.4376867048329494e-14,
+      "solid": 5.24185383718296e-15
+    },
+    {
+      "seed": 1433763849,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 2,
+      "lon": -71.5043958904426,
+      "lat": 27.35148899598616,
+      "n": 11706,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 48,
+        "lowered": 24,
+        "volume": 157457788.17108762,
+        "maxCut": 17.545754016477012,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 17972.25801194267,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 17972.149106421643,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.5149346902298177e-14,
+      "solid": 5.751536890979861e-15
+    },
+    {
+      "seed": 1433763849,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 3,
+      "lon": -71.5043958904426,
+      "lat": 27.35148899598616,
+      "n": 11769,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 65,
+        "lowered": 10,
+        "volume": 78093.39447787195,
+        "maxCut": 1.6830313554624374,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 17972.155874799704,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 17972.13793126267,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.9070780263617873e-14,
+      "solid": 7.13385119891672e-15
+    },
+    {
+      "seed": 1433763849,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 4,
+      "lon": -71.5043958904426,
+      "lat": 27.35148899598616,
+      "n": 11781,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 55,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 17972.13875925884,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 17972.13862631055,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 6.180056723587159e-15,
+      "solid": 1.2413856571194756e-14
+    },
+    {
+      "seed": 1925169200,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 1,
+      "lon": 143.96235796215294,
+      "lat": 0.6462619781206778,
+      "n": 11769,
+      "inlets": {
+        "outlets": 5,
+        "linked": 5,
+        "protected": 29,
+        "lowered": 1,
+        "volume": 478924305.0898214,
+        "maxCut": 16.044416230781927,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 21151.79713097368,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 21060.117086333168,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 7.650454185570517e-15,
+      "solid": 3.557673741331641e-15
+    },
+    {
+      "seed": 1925169200,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 2,
+      "lon": 143.96235796215294,
+      "lat": 0.6462619781206776,
+      "n": 11922,
+      "inlets": {
+        "outlets": 7,
+        "linked": 7,
+        "protected": 137,
+        "lowered": 4,
+        "volume": 9135070.403345415,
+        "maxCut": 8.80318130223836,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 7,
+        "isolated": 0,
+        "flux": 9938.426488317613,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 7,
+        "isolated": 0,
+        "flux": 9938.176301402289,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.0212210684445769e-14,
+      "solid": 5.520885488964701e-15
+    },
+    {
+      "seed": 1925169200,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 3,
+      "lon": 143.96235796215294,
+      "lat": 0.6462619781206776,
+      "n": 11909,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 51,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 9901.862627486737,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 9901.802053549849,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.0759422347849424e-14,
+      "solid": 5.451991614449266e-15
+    },
+    {
+      "seed": 1925169200,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 4,
+      "lon": 143.96235796215294,
+      "lat": 0.6462619781206776,
+      "n": 11875,
+      "inlets": {
+        "outlets": 3,
+        "linked": 3,
+        "protected": 67,
+        "lowered": 1,
+        "volume": 2.401034130743825,
+        "maxCut": 0.08675530714781417,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 9901.62976524783,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 9901.629285542103,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.0231618481405614e-14,
+      "solid": 2.518225655692437e-15
+    },
+    {
+      "seed": 1530125792,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 1,
+      "lon": 121.85239666745173,
+      "lat": -10.504542237300614,
+      "n": 11826,
+      "inlets": {
+        "outlets": 10,
+        "linked": 10,
+        "protected": 45,
+        "lowered": 2,
+        "volume": 2796714713.487964,
+        "maxCut": 28.98115270659335,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 10,
+        "isolated": 0,
+        "flux": 30889.542730983703,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 10,
+        "isolated": 0,
+        "flux": 32866.801158590555,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 9.472179014694355e-15,
+      "solid": 7.915623782301773e-15
+    },
+    {
+      "seed": 1530125792,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 2,
+      "lon": 121.85239666745173,
+      "lat": -10.504542237300612,
+      "n": 11854,
+      "inlets": {
+        "outlets": 5,
+        "linked": 5,
+        "protected": 54,
+        "lowered": 2,
+        "volume": 3693297.7512607025,
+        "maxCut": 5.343997919509838,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 19723.57483070736,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 5,
+        "isolated": 0,
+        "flux": 19724.38084578985,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.23405875952531e-14,
+      "solid": 4.550103372180339e-15
+    },
+    {
+      "seed": 1530125792,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 3,
+      "lon": 121.85239666745173,
+      "lat": -10.504542237300612,
+      "n": 11860,
+      "inlets": {
+        "outlets": 3,
+        "linked": 3,
+        "protected": 51,
+        "lowered": 17,
+        "volume": 80561.80121399596,
+        "maxCut": 0.9176484375302087,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 19716.743739502377,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 19716.7941923925,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.3065118693355447e-14,
+      "solid": 3.577443422657125e-15
+    },
+    {
+      "seed": 1530125792,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 4,
+      "lon": 121.85239666745173,
+      "lat": -10.504542237300612,
+      "n": 11838,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 57,
+        "lowered": 26,
+        "volume": 704.4211404967292,
+        "maxCut": 0.6412687325374009,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 19716.686206805745,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 19716.686103352542,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.2683716163532695e-14,
+      "solid": 5.2343556801977115e-15
+    },
+    {
+      "seed": 677553334,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 1,
+      "lon": 75.92725344829434,
+      "lat": -2.0100705936622227,
+      "n": 11794,
+      "inlets": {
+        "outlets": 7,
+        "linked": 7,
+        "protected": 40,
+        "lowered": 2,
+        "volume": 3638150046.9392943,
+        "maxCut": 50.53390804887753,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 7,
+        "isolated": 0,
+        "flux": 15742.20049801012,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 7,
+        "isolated": 0,
+        "flux": 16583.614083866934,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 6.296079718256529e-15,
+      "solid": 8.247581759641033e-15
+    },
+    {
+      "seed": 677553334,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 2,
+      "lon": 78.98509312609698,
+      "lat": 0.5745070008844184,
+      "n": 12162,
+      "inlets": {
+        "outlets": 9,
+        "linked": 9,
+        "protected": 179,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 9,
+        "isolated": 0,
+        "flux": 9969.520071285833,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 9,
+        "isolated": 0,
+        "flux": 9968.454551778246,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.3886530607365725e-14,
+      "solid": 6.260617791022501e-15
+    },
+    {
+      "seed": 677553334,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 3,
+      "lon": 78.98509312609698,
+      "lat": 0.5745070008844184,
+      "n": 12106,
+      "inlets": {
+        "outlets": 12,
+        "linked": 12,
+        "protected": 185,
+        "lowered": 11,
+        "volume": 55938.25166314258,
+        "maxCut": 0.8338264138378444,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 12,
+        "isolated": 0,
+        "flux": 8344.130230044655,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 12,
+        "isolated": 0,
+        "flux": 8344.136700797293,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 8.337447077849675e-15,
+      "solid": 5.004419488091825e-15
+    },
+    {
+      "seed": 677553334,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 4,
+      "lon": 78.98509312609698,
+      "lat": 0.5745070008844184,
+      "n": 11998,
+      "inlets": {
+        "outlets": 8,
+        "linked": 8,
+        "protected": 148,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 8,
+        "isolated": 0,
+        "flux": 8341.144325885092,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 8,
+        "isolated": 0,
+        "flux": 8341.144266933607,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 7.72077608540117e-15,
+      "solid": 6.203453223443111e-15
+    },
+    {
+      "seed": 606024351,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 1,
+      "lon": 99.12855536332027,
+      "lat": -5.515576740387055,
+      "n": 11773,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 10,
+        "lowered": 1,
+        "volume": 599781768.3131511,
+        "maxCut": 25.22117245574015,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 38811.54221335481,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 38814.93307524098,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.4054597359095842e-14,
+      "solid": 7.678751285818587e-15
+    },
+    {
+      "seed": 606024351,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 2,
+      "lon": 99.12855536332026,
+      "lat": -5.515576740387054,
+      "n": 11763,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 54,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 38814.717010019,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 38814.39245272981,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.2548943329573073e-14,
+      "solid": 4.30797164582227e-15
+    },
+    {
+      "seed": 606024351,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 3,
+      "lon": 99.12855536332026,
+      "lat": -5.515576740387054,
+      "n": 11845,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 110,
+        "lowered": 9,
+        "volume": 19839.663390862206,
+        "maxCut": 0.9105822515685253,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 38814.430228004916,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 38814.40284129038,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.5440160111200012e-14,
+      "solid": 9.126212284990605e-15
+    },
+    {
+      "seed": 606024351,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 4,
+      "lon": 99.12855536332026,
+      "lat": -5.515576740387054,
+      "n": 11777,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 58,
+        "lowered": 18,
+        "volume": 207.62432168641993,
+        "maxCut": 0.4428000019600972,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 38814.36275593831,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 38814.36273474985,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 9.455566052460962e-15,
+      "solid": 1.3251737565525868e-14
+    },
+    {
+      "seed": 579930879,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 1,
+      "lon": -178.93261381185718,
+      "lat": 5.509385735902327,
+      "n": 11753,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 12,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 35037.31274523976,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 35029.56602004753,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.518700406055181e-14,
+      "solid": 6.478064267907213e-15
+    },
+    {
+      "seed": 579930879,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 2,
+      "lon": -178.93261381185718,
+      "lat": 5.509385735902327,
+      "n": 11758,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 40,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 35030.155988993625,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 35030.04094588681,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.5379232803365188e-14,
+      "solid": 7.600757770149139e-15
+    },
+    {
+      "seed": 579930879,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 3,
+      "lon": -178.93261381185718,
+      "lat": 5.509385735902327,
+      "n": 11765,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 45,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 35030.03693892341,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 35030.03478317947,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 9.271102094358666e-15,
+      "solid": 5.532431615095136e-15
+    },
+    {
+      "seed": 579930879,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 4,
+      "lon": -178.93261381185718,
+      "lat": 5.509385735902327,
+      "n": 11772,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 41,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 35030.03477147673,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 35030.034769828395,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 5.9629240883794915e-15,
+      "solid": 1.8927679959554826e-14
+    },
+    {
+      "seed": 1965104856,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 1,
+      "lon": 76.82562773760999,
+      "lat": -6.047919102187526,
+      "n": 11782,
+      "inlets": {
+        "outlets": 4,
+        "linked": 4,
+        "protected": 26,
+        "lowered": 4,
+        "volume": 14921451563.153961,
+        "maxCut": 87.25131098062944,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 30759.663387757348,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 30816.45514330773,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.4697119670931928e-14,
+      "solid": 6.225868070024773e-15
+    },
+    {
+      "seed": 1965104856,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 2,
+      "lon": 76.82562773760999,
+      "lat": -6.047919102187525,
+      "n": 11762,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 46,
+        "lowered": 5,
+        "volume": 2640078.227415826,
+        "maxCut": 2.2577078342284755,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 29127.48248010053,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 29127.581323790928,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.0198015330989999e-14,
+      "solid": 6.9502065781442674e-15
+    },
+    {
+      "seed": 1965104856,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 3,
+      "lon": 76.82562773760999,
+      "lat": -6.047919102187525,
+      "n": 11964,
+      "inlets": {
+        "outlets": 4,
+        "linked": 4,
+        "protected": 86,
+        "lowered": 27,
+        "volume": 163377.96667438303,
+        "maxCut": 0.8953907996568993,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 29128.080717669047,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 29128.049084933326,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 8.381478114026577e-15,
+      "solid": 6.3287876329219476e-15
+    },
+    {
+      "seed": 1965104856,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 4,
+      "lon": 76.82562773760999,
+      "lat": -6.047919102187525,
+      "n": 11802,
+      "inlets": {
+        "outlets": 3,
+        "linked": 3,
+        "protected": 106,
+        "lowered": 17,
+        "volume": 331.784293860386,
+        "maxCut": 0.3709055922532684,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 29127.882783279096,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 29127.88275437559,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 7.814307450346262e-15,
+      "solid": 5.492773759797797e-15
+    },
+    {
+      "seed": 1409609913,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 1,
+      "lon": -21.152885929996707,
+      "lat": -6.86065252358229,
+      "n": 11756,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 35,
+        "lowered": 4,
+        "volume": 5038147280.432874,
+        "maxCut": 66.44044595329827,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 21617.84455527557,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 21555.15224991583,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 8.056612105250144e-15,
+      "solid": 5.388176213625303e-15
+    },
+    {
+      "seed": 1409609913,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 2,
+      "lon": -21.15288592999671,
+      "lat": -6.860652523582291,
+      "n": 11971,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 125,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 15742.24111061352,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 15742.190032745908,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 9.16208986610365e-15,
+      "solid": 5.588749443431053e-15
+    },
+    {
+      "seed": 1409609913,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 3,
+      "lon": -21.15288592999671,
+      "lat": -6.860652523582291,
+      "n": 11867,
+      "inlets": {
+        "outlets": 3,
+        "linked": 3,
+        "protected": 97,
+        "lowered": 1,
+        "volume": 1482.2608516878267,
+        "maxCut": 0.30750476261632675,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 15648.632846405864,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 15648.574758037674,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 8.237689436675427e-15,
+      "solid": 6.883708116826991e-15
+    },
+    {
+      "seed": 1409609913,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 4,
+      "lon": -21.15288592999671,
+      "lat": -6.860652523582291,
+      "n": 11857,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 38,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 15648.544211311264,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 15648.54393721673,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 8.735085779132916e-15,
+      "solid": 1.322620604238865e-14
+    },
+    {
+      "seed": 2090874634,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 1,
+      "lon": 157.10908128925357,
+      "lat": 7.449462792098691,
+      "n": 11788,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 38,
+        "lowered": 3,
+        "volume": 4872959028.755604,
+        "maxCut": 61.472554852776305,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 50306.41719445799,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 50243.30488625727,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 8.956121344052495e-15,
+      "solid": 8.724154959168733e-15
+    },
+    {
+      "seed": 2090874634,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 2,
+      "lon": 157.10908128925357,
+      "lat": 7.449462792098691,
+      "n": 11871,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 31,
+        "lowered": 6,
+        "volume": 73063598.4540108,
+        "maxCut": 33.00435391208219,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 47298.73754373355,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 47296.22324552124,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 9.931077981752238e-15,
+      "solid": 5.598219264924263e-15
+    },
+    {
+      "seed": 2090874634,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 3,
+      "lon": 157.10908128925357,
+      "lat": 7.449462792098691,
+      "n": 12285,
+      "inlets": {
+        "outlets": 7,
+        "linked": 7,
+        "protected": 253,
+        "lowered": 161,
+        "volume": 286413.07524275495,
+        "maxCut": 0.8968377061061736,
+        "resampled": 433
+      },
+      "initial": {
+        "outlets": 7,
+        "isolated": 0,
+        "flux": 47295.7128388402,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 7,
+        "isolated": 0,
+        "flux": 47295.636455044056,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.2049696020941797e-14,
+      "solid": 7.021068062558536e-15
+    },
+    {
+      "seed": 2090874634,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 4,
+      "lon": 157.10908128925357,
+      "lat": 7.449462792098691,
+      "n": 11909,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 53,
+        "lowered": 27,
+        "volume": 618.3529525849445,
+        "maxCut": 0.6513268424562171,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 47295.492903760976,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 47295.492630479865,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.6632445103046135e-14,
+      "solid": 6.697063105434369e-15
+    },
+    {
+      "seed": 1135002176,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 1,
+      "lon": -96.25119859617666,
+      "lat": -11.374085225372308,
+      "n": 11775,
+      "inlets": {
+        "outlets": 4,
+        "linked": 4,
+        "protected": 18,
+        "lowered": 1,
+        "volume": 3332017382.7983313,
+        "maxCut": 73.79269946589397,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 16401.385440182938,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 20222.877848687745,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 7.087437950999876e-15,
+      "solid": 5.801943762553887e-15
+    },
+    {
+      "seed": 1135002176,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 2,
+      "lon": -96.45052905759489,
+      "lat": -14.813683169852723,
+      "n": 12031,
+      "inlets": {
+        "outlets": 9,
+        "linked": 9,
+        "protected": 119,
+        "lowered": 1,
+        "volume": 538583.5120518655,
+        "maxCut": 1.0720452340688442,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 9,
+        "isolated": 0,
+        "flux": 6741.784361580535,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 9,
+        "isolated": 0,
+        "flux": 6740.056614241894,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 9.131585455865995e-15,
+      "solid": 9.68991683107643e-15
+    },
+    {
+      "seed": 1135002176,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 3,
+      "lon": -96.45052905759489,
+      "lat": -14.813683169852723,
+      "n": 11931,
+      "inlets": {
+        "outlets": 7,
+        "linked": 7,
+        "protected": 85,
+        "lowered": 4,
+        "volume": 9841.32141339866,
+        "maxCut": 0.48417745084528496,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 7,
+        "isolated": 0,
+        "flux": 6689.391054117332,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 7,
+        "isolated": 0,
+        "flux": 6689.357017716755,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 9.935345221824367e-15,
+      "solid": 4.672750326036938e-15
+    },
+    {
+      "seed": 1135002176,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 4,
+      "lon": -96.45052905759489,
+      "lat": -14.813683169852723,
+      "n": 11908,
+      "inlets": {
+        "outlets": 4,
+        "linked": 4,
+        "protected": 75,
+        "lowered": 16,
+        "volume": 148.58773546895122,
+        "maxCut": 0.13460585929210395,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 6688.67817329044,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 6688.677695523878,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.215618191189608e-14,
+      "solid": 2.9976584809548855e-15
+    },
+    {
+      "seed": 1184644591,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 1,
+      "lon": 103.47494564124463,
+      "lat": 3.7361852661164128,
+      "n": 11805,
+      "inlets": {
+        "outlets": 9,
+        "linked": 9,
+        "protected": 50,
+        "lowered": 2,
+        "volume": 3331569877.9343667,
+        "maxCut": 73.52907579406512,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 9,
+        "isolated": 0,
+        "flux": 7249.689965314023,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 9,
+        "isolated": 0,
+        "flux": 7178.4022143423335,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 8.535941450233987e-15,
+      "solid": 7.760881730956076e-15
+    },
+    {
+      "seed": 1184644591,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 2,
+      "lon": 103.47494564124463,
+      "lat": 3.736185266116413,
+      "n": 11950,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 114,
+        "lowered": 4,
+        "volume": 17810285.68724066,
+        "maxCut": 8.47095198364925,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 5079.114845292384,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 5070.38375020482,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.3262108346251327e-14,
+      "solid": 4.128843524064764e-15
+    },
+    {
+      "seed": 1184644591,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 3,
+      "lon": 103.47494564124463,
+      "lat": 3.736185266116413,
+      "n": 11846,
+      "inlets": {
+        "outlets": 3,
+        "linked": 3,
+        "protected": 71,
+        "lowered": 18,
+        "volume": 151915.23721601756,
+        "maxCut": 1.0095469546197005,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 5023.321202651844,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 5023.240683266812,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.9979441283370553e-14,
+      "solid": 5.566206525390508e-15
+    },
+    {
+      "seed": 1184644591,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 4,
+      "lon": 103.47494564124463,
+      "lat": 3.736185266116413,
+      "n": 11805,
+      "inlets": {
+        "outlets": 2,
+        "linked": 2,
+        "protected": 84,
+        "lowered": 5,
+        "volume": 24.252153118150762,
+        "maxCut": 0.12434401076036146,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 5023.197243811167,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 2,
+        "isolated": 0,
+        "flux": 5023.197091802743,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.3071101816556936e-14,
+      "solid": 6.121983611430204e-15
+    },
+    {
+      "seed": 1314664762,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 1,
+      "lon": 126.37928017672144,
+      "lat": -8.597543539119629,
+      "n": 11759,
+      "inlets": {
+        "outlets": 4,
+        "linked": 4,
+        "protected": 22,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 13998.31674437952,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 13729.66242561224,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 8.09903593351104e-15,
+      "solid": 5.236717262821901e-15
+    },
+    {
+      "seed": 1314664762,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 2,
+      "lon": 126.37928017672144,
+      "lat": -8.597543539119627,
+      "n": 11953,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 109,
+        "lowered": 8,
+        "volume": 41703091.11342531,
+        "maxCut": 9.244556077041201,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 12063.455614536155,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 12064.900610704874,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.0451528258341117e-14,
+      "solid": 8.736825240567614e-15
+    },
+    {
+      "seed": 1314664762,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 3,
+      "lon": 126.37928017672144,
+      "lat": -8.597543539119627,
+      "n": 11977,
+      "inlets": {
+        "outlets": 4,
+        "linked": 4,
+        "protected": 71,
+        "lowered": 40,
+        "volume": 463392.96273029456,
+        "maxCut": 4.190342552468143,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 12027.459939800914,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 12027.355849839156,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.3442211298865823e-14,
+      "solid": 3.826717766917642e-15
+    },
+    {
+      "seed": 1314664762,
+      "quality": "quick",
+      "pattern": "continents",
+      "level": 4,
+      "lon": 126.37928017672144,
+      "lat": -8.597543539119627,
+      "n": 11911,
+      "inlets": {
+        "outlets": 4,
+        "linked": 4,
+        "protected": 64,
+        "lowered": 43,
+        "volume": 1254.4313025050992,
+        "maxCut": 1.1416430559241804,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 12027.20254885338,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 4,
+        "isolated": 0,
+        "flux": 12027.201734905255,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.592944895897718e-14,
+      "solid": 4.466179058792159e-15
+    },
+    {
+      "seed": 637838259,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 1,
+      "lon": -113.0732340458253,
+      "lat": -7.210749598545777,
+      "n": 11800,
+      "inlets": {
+        "outlets": 3,
+        "linked": 3,
+        "protected": 45,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 34893.14183022711,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 34850.612007412565,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.0852192825393859e-14,
+      "solid": 9.92404416390806e-15
+    },
+    {
+      "seed": 637838259,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 2,
+      "lon": -113.07323404582529,
+      "lat": -7.210749598545779,
+      "n": 11781,
+      "inlets": {
+        "outlets": 3,
+        "linked": 3,
+        "protected": 126,
+        "lowered": 5,
+        "volume": 8274541.817749289,
+        "maxCut": 7.504294417871711,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 34639.58881334882,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 3,
+        "isolated": 0,
+        "flux": 34639.1832103036,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 7.297616342738213e-15,
+      "solid": 5.437278860603553e-15
+    },
+    {
+      "seed": 637838259,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 3,
+      "lon": -113.07323404582529,
+      "lat": -7.210749598545779,
+      "n": 11807,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 41,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 33564.77080365218,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 33564.705770922934,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 6.776432753136629e-15,
+      "solid": 5.15893004152795e-15
+    },
+    {
+      "seed": 637838259,
+      "quality": "quick",
+      "pattern": "supercontinent",
+      "level": 4,
+      "lon": -113.07323404582529,
+      "lat": -7.210749598545779,
+      "n": 11773,
+      "inlets": {
+        "outlets": 1,
+        "linked": 1,
+        "protected": 44,
+        "lowered": 2,
+        "volume": 5.14979503594375,
+        "maxCut": 0.10816038361075471,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 33564.7054418114,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 1,
+        "isolated": 0,
+        "flux": 33564.705384061424,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 5.242330862498183e-15,
+      "solid": 1.602266733318423e-14
+    },
+    {
+      "seed": 710231813,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 1,
+      "lon": 99.7338427981792,
+      "lat": -5.710040431287761,
+      "n": 11788,
+      "inlets": {
+        "outlets": 10,
+        "linked": 10,
+        "protected": 49,
+        "lowered": 2,
+        "volume": 10146143596.012903,
+        "maxCut": 86.50192179339093,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 10,
+        "isolated": 0,
+        "flux": 13916.59251310702,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 10,
+        "isolated": 0,
+        "flux": 14907.210100443985,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 6.320089301688474e-15,
+      "solid": 5.7919536949104145e-15
+    },
+    {
+      "seed": 710231813,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 2,
+      "lon": 99.7338427981792,
+      "lat": -5.710040431287762,
+      "n": 12009,
+      "inlets": {
+        "outlets": 8,
+        "linked": 8,
+        "protected": 163,
+        "lowered": 0,
+        "volume": 0,
+        "maxCut": 0,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 8,
+        "isolated": 0,
+        "flux": 5329.721738086228,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 8,
+        "isolated": 0,
+        "flux": 5326.707068901676,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.1229398606203997e-14,
+      "solid": 3.9723235729287266e-15
+    },
+    {
+      "seed": 710231813,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 3,
+      "lon": 99.7338427981792,
+      "lat": -5.710040431287762,
+      "n": 11879,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 84,
+        "lowered": 3,
+        "volume": 7498.714123097522,
+        "maxCut": 0.46157032133853226,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 5049.917621082832,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 5049.916851218211,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.0508380543554018e-14,
+      "solid": 3.633344408340915e-15
+    },
+    {
+      "seed": 710231813,
+      "quality": "quick",
+      "pattern": "islands",
+      "level": 4,
+      "lon": 99.7338427981792,
+      "lat": -5.710040431287762,
+      "n": 11871,
+      "inlets": {
+        "outlets": 6,
+        "linked": 6,
+        "protected": 165,
+        "lowered": 10,
+        "volume": 304.7110361084862,
+        "maxCut": 1.4009736109451183,
+        "resampled": 0
+      },
+      "initial": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 5049.31357967435,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "at16": {
+        "outlets": 6,
+        "isolated": 0,
+        "flux": 5049.313559769233,
+        "disconnected": 0,
+        "peak": 0
+      },
+      "worst": 0,
+      "maxLost": 0,
+      "failedSteps": 0,
+      "disjoint": 0,
+      "water": 1.2048142226747138e-14,
+      "solid": 6.9347237589439654e-15
+    }
+  ]
+}

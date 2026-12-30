@@ -3,6 +3,7 @@ import { makeMesh, relaxMesh } from '../engine/mesh.ts'
 import { refineNear } from '../engine/refine.ts'
 import { type Anchor, type Reach, sketch } from './transfer.ts'
 import type { WindowPlan } from './window.ts'
+import type { InletSample } from './inlets.ts'
 
 /** Preserve exact perimeter geometry, including corners. Crossings and major
  * junctions have priority over routine sampling. Only the perimeter is pinned
@@ -13,6 +14,7 @@ export function patchMesh(
   n: number,
   reaches: Reach[],
   corridors: Reach[] = [],
+  sea: InletSample[] = [],
 ) {
   const { width, height } = win.spec
   const spacing = Math.sqrt((width * height) / n)
@@ -57,6 +59,9 @@ export function patchMesh(
     if (r.incoming && r.a.site < 0) pin(r.a, 0.25)
     if (r.outgoing && r.b.site < 0) pin(r.b, 0.25)
   }
+  const preRim = xy.length
+  for (const p of sea) if (p.rim) mark(p.x, p.y, 0.008)
+  const addedRim = xy.length - preRim
   for (let i = 1; i < nx; i++) for (const y of [0, height]) mark((i * width) / nx, y, 0.55)
   for (let i = 1; i < ny; i++) for (const x of [0, width]) mark(x, (i * height) / ny, 0.55)
   const perimeter = xy.length / 2
@@ -70,6 +75,9 @@ export function patchMesh(
       if (r.a.site < 0) pin(r.a, 0.016)
       r.b.site = r.a.site
     }
+  const preSea = xy.length
+  for (const p of sea) if (!p.rim) mark(p.x, p.y, 0.08)
+  const inserted = (xy.length - preSea + addedRim) / 2
   // Give consecutive branches distinct approaches at a crowded junction or inlet.
   for (const r of reaches)
     if (r.trunk) {
@@ -112,5 +120,5 @@ export function patchMesh(
   const rim = new Uint8Array(m.n)
   rim.fill(1, 0, perimeter)
   m.boundary.set(rim)
-  return { m, rim, spacing, perimeter }
+  return { m, rim, spacing, perimeter, inserted }
 }

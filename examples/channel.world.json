@@ -1,0 +1,38 @@
+{
+  "format": "world-engine",
+  "version": 1,
+  "config": {
+    "seed": 2026,
+    "quality": "standard",
+    "pattern": "continents",
+    "plates": 14,
+    "crust": 42,
+    "sea": 0,
+    "motion": 100,
+    "warmth": 27,
+    "humidity": 100,
+    "incision": 100
+  },
+  "worldStep": 12,
+  "windows": [
+    {
+      "lon": 83.58779076915191,
+      "lat": 8.00322236583314,
+      "step": 16
+    },
+    {
+      "lon": 83.58779076915191,
+      "lat": 8.00322236583314,
+      "step": 16
+    },
+    {
+      "lon": 83.58779076915191,
+      "lat": 8.00322236583314,
+      "step": 16
+    }
+  ],
+  "focus": {
+    "lon": 83.58779076915191,
+    "lat": 8.00322236583314
+  }
+}

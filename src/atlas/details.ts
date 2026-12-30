@@ -199,6 +199,22 @@ export function summaryReport(view: View) {
           ['边界最大高程差', a.margin.toExponential(2) + ' m'],
         ]) + note('河段按当前主要流向追踪。个别相邻支流可共用河槽。局部来水、降雨和蒸发会改变河口流量。')
       : '') +
+    (a && a.estuaries.outlets
+      ? table('出海通道', [
+          [
+            '与外海连通的继承河口',
+            a.estuaries.outlets - a.estuaries.isolated + ' / ' + a.estuaries.outlets,
+          ],
+          ['受保护的水下节点', format(a.inlets.protected)],
+          ['初始化调整的节点', format(a.inlets.lowered)],
+          ['最大下调高差', a.inlets.maxCut.toFixed(3) + ' m'],
+        ]) +
+        note(
+          a.estuaries.isolated
+            ? '有河口未能沿水下地形接到图边海水或继承深海，需检查局部边界。'
+            : '沿水下地形复查至图边海水或继承深海。通道在初始化时设定，不参与后续冲淤。',
+        )
+      : '') +
     table('泥沙体积收支', [
       ['初始储量', volume(s.initial)],
       ['河流与坡面产沙', volume(s.rock)],

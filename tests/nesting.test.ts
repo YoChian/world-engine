@@ -69,6 +69,7 @@ test('A subgrid estuary keeps the marine outlet at its merged anchor for every t
   const mouth = p.reaches.find((r) => r.collapsedMouth)!
   assert.ok(mouth && mouth.a.site === mouth.b.site && !mouth.trunk)
   assert.equal(p.mesh.boundary[mouth.a.site], 1)
+  assert.ok(p.audit().estuaries.outlets > 0)
   assert.ok(transit(p).segments > 0)
   for (let k = 0; k <= 64; k++) {
     if (k) p.advance()
@@ -76,9 +77,16 @@ test('A subgrid estuary keeps the marine outlet at its merged anchor for every t
     assert.equal(result.connected, result.segments)
     assert.ok(result.traces.every((t) => t.arrived))
     assert.equal(p.flow.ocean[mouth.a.site], 1)
+    assert.equal(p.audit().estuaries.isolated, 0)
     assert.equal(p.audit().drop, 0)
     checkBalance(statistics(p))
   }
+  // The old single-point outlet would have passed the receiver and ocean
+  // checks above. Breaking the negative-depth corridor must fail this one.
+  const k = mouth.b.site
+  for (let e = p.mesh.offsets[k]; e < p.mesh.offsets[k + 1]; e++) p.state.z[p.mesh.neighbors[e]] = 1
+  assert.equal(p.flow.ocean[k], 1)
+  assert.ok(p.audit().estuaries.isolated >= 1)
 })
 test('Directed clipping, dateline window and shelf model preserve endpoints', () => {
   assert.deepEqual(clip(15, 3, -5, 3, 10, 10), [0.25, 0.75])

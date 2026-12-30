@@ -2,6 +2,12 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { CoastSurvey, lowlands, mouth } from '../src/analysis/coast.ts'
 import { flowState } from '../src/engine/hydrology.ts'
+import { frame } from '../src/atlas/frame.ts'
+import { recipe, enter } from '../src/atlas/recipe.ts'
+import { Grid } from '../src/cartography/grid.ts'
+import { Texture } from '../src/cartography/texture.ts'
+import { rivers, segmentEnds } from '../src/cartography/rivers.ts'
+import { place } from '../src/planet/geo.ts'
 import { YEAR } from '../src/engine/fields.ts'
 import type { Mesh } from '../src/engine/mesh.ts'
 import { Planet } from '../src/planet/world.ts'
@@ -29,6 +35,40 @@ test('Coastal sample matches an exhaustive metric distance search', () => {
   }
   assert.deepEqual(sites, brute)
   assert.throws(() => lowlands(w.mesh, w.state.z, w.flow, 52000, 500))
+})
+test('Quick links in the atlas and CLI select the same shoreline intersection and skip dry rivers', () => {
+  const w = new Planet(worldDefaults, 2600)
+  w.advance(2)
+  const focus = mouth(w)!
+  assert.ok(focus)
+  const r = recipe(worldDefaults, 2)
+  const child = new Patch(w, focus, 1800)
+  for (const p of [w, child]) {
+    const map = new Texture(new Grid(p.mesh, 128)).draw(p, 'natural')
+    const f = frame(p, p === w ? r : enter(r, focus, 0), map, 'natural', 1, true)
+    assert.deepEqual(f.sites.coast, mouth(p))
+    const candidates = rivers(p, Number.MIN_VALUE).filter((v) => v.primary && p.flow.ocean[v.j])
+    const score = (v: (typeof candidates)[number]) => {
+      if (!p.projection) return v.q
+      const x = p.mesh.xy[v.i * 2] / p.mesh.width,
+        y = p.mesh.xy[v.i * 2 + 1] / p.mesh.height
+      return v.q * Math.min(1, Math.min(x, y, 1 - x, 1 - y) / 0.09)
+    }
+    const best = candidates.sort((a, b) => score(b) - score(a))[0]
+    assert.ok(best && score(best) > 0)
+    assert.deepEqual(f.sites.coast, place(segmentEnds(p, best)[1]))
+  }
+  const dry = new Planet({ ...worldDefaults, humidity: 0 }, 2200)
+  const f = frame(
+    dry,
+    recipe(dry.config, 0),
+    new Texture(new Grid(dry.mesh, 128)).draw(dry, 'height'),
+    'height',
+    1,
+    true,
+  )
+  assert.equal(f.sites.coast, null)
+  assert.equal(f.sites.river, null)
 })
 test('The survey separates reversion, remote mouth displacement and threshold disappearance', () => {
   const m: Mesh = {

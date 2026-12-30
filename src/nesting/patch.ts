@@ -1,4 +1,6 @@
 import * as portable from '../planet/math.ts'
+import { estuaries } from '../analysis/estuary.ts'
+import { type InletSample, inletSamples } from './inlets.ts'
 import { initialState, surface, type Params, type State } from '../engine/fields.ts'
 import type { Mesh } from '../engine/mesh.ts'
 import { erode, scratch } from '../engine/erosion.ts'
@@ -46,7 +48,7 @@ export class Patch implements Domain {
   balance = balance()
   private work: ReturnType<typeof scratch>
   private slope: ReturnType<typeof slopeWork>
-  private routing: RoutingOptions
+  readonly routing: Readonly<RoutingOptions>
   private parentChannel?: ChannelTerrain
   private channelCache?: ChannelTerrain
   get channel() {
@@ -66,25 +68,53 @@ export class Patch implements Domain {
       Math.imul(0x37421be7, win.level) ^
       Math.round(win.center.lon * 10000) ^
       Math.imul(0x7fc541, Math.round(win.center.lat * 10000))
-    const build = (reinforce: Reach[]) => {
+    const build = (reinforce: Reach[], sea: InletSample[] = []) => {
       const reaches = crossings(parent, win)
-      const { m, spacing, rim } = patchMesh(
+      const { m, spacing, rim, inserted } = patchMesh(
         win,
         seed,
         n ?? levels[this.config.quality].patch,
         reaches,
         reinforce,
+        sea,
       )
       const state = initialState(m.n),
         climate = climateState(m.n)
       const inherited = inherit(parent, win, m, state, climate, spacing)
       const boundary = valleys(m, state, inherited, reaches, rim, spacing, reinforce.length > 0)
-      return { m, spacing, rim, reaches, state, climate, inherited, boundary }
+      const flow = flowState(m.n, m.neighbors.length)
+      const preparation = condition(m, state, flow, inherited, boundary, spacing, rim, reaches)
+      preparation.sea.resampled = inserted
+      return {
+        m,
+        spacing,
+        rim,
+        reaches,
+        state,
+        climate,
+        inherited,
+        boundary,
+        flow,
+        preparation,
+        reinforce,
+      }
     }
     let result = build([])
     if (result.boundary.missed.length) {
       const refined = build(result.boundary.missed)
       if (refined.boundary.missed.length < result.boundary.missed.length) result = refined
+    }
+    const outlets = result.preparation.sea
+    if (outlets.linked < outlets.outlets) {
+      const samples = inletSamples(parent, win, result.reaches, result.spacing)
+      if (samples.length) {
+        const retry = build(result.reinforce, samples)
+        if (
+          retry.preparation.sea.linked > outlets.linked &&
+          retry.boundary.missed.length <= result.boundary.missed.length
+        )
+          result = retry
+      }
     }
     const { m, spacing, rim } = result
     this.reaches = result.reaches
@@ -93,17 +123,18 @@ export class Patch implements Domain {
     this.rim = rim
     this.dt = localDt[win.level]
     this.state = result.state
-    this.flow = flowState(m.n, m.neighbors.length)
+    this.flow = result.flow
     this.climate = result.climate
     this.inherited = result.inherited
     this.boundary = result.boundary
-    this.preparation = condition(m, this.state, this.flow, this.inherited, this.boundary, spacing)
+    this.preparation = result.preparation
     this.locked = this.boundary.lock
     this.grade = this.boundary.grade
     this.sedimentInput = this.boundary.sediment
     this.waterInput = this.boundary.inflow
     this.routing = {
       ...routingScale(spacing, this.gradedFlats),
+      strictSea: true,
       guide: this.boundary,
       stage: this.preparation.stage,
       terminal: this.boundary.terminal,
@@ -226,6 +257,8 @@ export class Patch implements Domain {
       water,
       sediment,
       margin,
+      estuaries: estuaries(this),
+      inlets: this.preparation.sea,
       rainError: Math.abs(integral - target) / Math.max(1, target),
     }
   }

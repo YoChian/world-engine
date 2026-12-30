@@ -1,0 +1,22 @@
+{
+  "format": "world-engine",
+  "version": 1,
+  "config": {
+    "seed": 17,
+    "quality": "quick",
+    "pattern": "islands",
+    "plates": 14,
+    "crust": 31,
+    "sea": 0,
+    "motion": 100,
+    "warmth": 27,
+    "humidity": 100,
+    "incision": 100
+  },
+  "worldStep": 12,
+  "windows": [],
+  "focus": {
+    "lon": 91.3264322272524,
+    "lat": 62.656662388654624
+  }
+}

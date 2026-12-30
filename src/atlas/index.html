@@ -46,6 +46,16 @@
           aria-label="使用与模型说明"
         ></button>
         <span class="divider"></span>
+        <button
+          id="examples"
+          class="bare"
+          title="打开地貌示例"
+          data-icon="gallery"
+          aria-label="打开地貌示例"
+          disabled
+        >
+          <span>示例</span>
+        </button>
         <button id="import" class="bare" title="导入配方" data-icon="upload" aria-label="导入配方">
           <span>导入</span>
         </button>
@@ -351,12 +361,26 @@
         <button type="button" id="go-station" class="primary">定位剖面点</button>
       </div>
     </dialog>
+    <dialog id="gallery" aria-labelledby="gallery-title">
+      <div class="dialog-head">
+        <h2 id="gallery-title">地貌示例</h2>
+        <button class="icon-btn dismiss" data-icon="close" aria-label="关闭"></button>
+      </div>
+      <div class="dialog-body">
+        <div id="gallery-grid"></div>
+        <p class="note">
+          选择一幅地图，用配方逐层生成。首次打开示例前的地图和选点会保留到你切回原图或关闭页面。
+        </p>
+        <button id="previous-map" class="outlined" hidden></button>
+      </div>
+    </dialog>
     <dialog id="guide">
       <div class="dialog-head">
         <h2>探索你的世界</h2>
         <button class="icon-btn dismiss" data-icon="close" aria-label="关闭"></button>
       </div>
       <div class="dialog-body prose">
+        <button id="guide-examples" class="outlined" data-icon="gallery" disabled>打开地貌示例</button>
         <h3>从星球到一片山谷</h3>
         <p>
           拖动星球，滚轮或双指缩放。点一处地表，虚线框标出下一层范围。点击「进入大区」开始细化，再依次进入区域、局部和地块。顶部路径可以返回任意上层。想看水系，可以在每一层用「干流」找到一条大河。

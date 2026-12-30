@@ -9,6 +9,8 @@ export interface RoutingOptions {
   pow?: typeof Math.pow
   /** Resolve flats with virtual drainage gradients instead of flood insertion order. */
   gradedFlats?: boolean
+  /** A shoreline pinned exactly to datum is a receiving coast, not a strait. */
+  strictSea?: boolean
   /** Downhill trunk and inherited component of discharge on that trunk. */
   guide?: { to: Int32Array; carried: Float64Array }
   /** Exogenous supply at each receiving node, m³/yr. */
@@ -52,6 +54,33 @@ export function flowState(n: number, edges = 0) {
   }
 }
 export type Flow = ReturnType<typeof flowState>
+
+/** Priority flood alone cannot distinguish a lagoon spilling at sea level
+ * from a strait. On nested coasts propagate seawater through strictly wet
+ * sites only. An adjacent zero-depth endpoint may receive a river but may
+ * not convey marine connectivity to the far side of a sill. */
+function marineMask(m: Mesh, z: Float64Array, f: Flow) {
+  const { offsets, neighbors, boundary } = m
+  const { ocean, level, heap: queue, order } = f
+  ocean.fill(0)
+  let tail = 0
+  for (const i of order) {
+    if (level[i] > 0) break
+    if (boundary[i] && z[i] < 0) {
+      ocean[i] = 1
+      queue[tail++] = i
+    }
+  }
+  for (let k = 0; k < tail; k++) {
+    const i = queue[k]
+    for (let e = offsets[i]; e < offsets[i + 1]; e++) {
+      const j = neighbors[e]
+      if (level[j] > 0 || ocean[j]) continue
+      ocean[j] = 1
+      if (z[j] < 0) queue[tail++] = j
+    }
+  }
+}
 
 /** Priority flood from the open perimeter. The spill surface is virtual: the bed is never filled here.
  * order is downstream-first. On a flat, an earlier flood parent is always a valid receiver.
@@ -129,6 +158,7 @@ export function route(
     }
   }
   if (count !== n) throw Error('网格与开边界不连通')
+  if (options.strictSea) marineMask(m, z, f)
   f.input = 0
   f.external = 0
   for (let i = 0; i < n; i++) {
@@ -136,7 +166,7 @@ export function route(
     if (!(extra >= 0 && Number.isFinite(extra))) throw Error('来水必须是有限非负值')
     f.external += extra
     // Only below-datum sites connected to open sea are marine.
-    ocean[i] = Number(level[i] <= 0)
+    if (!options.strictSea) ocean[i] = Number(level[i] <= 0)
     if (ocean[i] || boundary[i]) {
       receiver[i] = -1
       length[i] = 0

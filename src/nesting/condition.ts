@@ -5,11 +5,22 @@ import type { Mesh } from '../engine/mesh.ts'
 import type { Inherited } from './fields.ts'
 import { Frontier } from './frontier.ts'
 import type { Valleys } from './valleys.ts'
+import type { Reach } from './transfer.ts'
+import { keepInlets } from './inlets.ts'
 
 /** Only during initial synthesis. Resolve pits invented by sub-grid detail with
  * short low-cost cuts. Use a graded floor in residual bowls, preserving inherited
  * lake depressions, ocean, all trunk anchors and the original perimeter. */
-export function condition(m: Mesh, s: State, f: Flow, base: Inherited, b: Valleys, spacing: number) {
+export function condition(
+  m: Mesh,
+  s: State,
+  f: Flow,
+  base: Inherited,
+  b: Valleys,
+  spacing: number,
+  rim: Uint8Array,
+  reaches: Reach[],
+) {
   const { n, offsets, neighbors, lengths } = m
   const stage = new Float64Array(n),
     wet = new Uint8Array(n)
@@ -33,7 +44,8 @@ export function condition(m: Mesh, s: State, f: Flow, base: Inherited, b: Valley
       wet[i] = 1
     }
   }
-  const solve = () => route(m, z, s.runoff, f, 'single', s, { stage })
+  const sea = keepInlets(m, s, base, b, rim, reaches, stage, spacing)
+  const solve = () => route(m, z, s.runoff, f, 'single', s, { stage, strictSea: true })
   solve()
   const pits: number[] = []
   const keep = (i: number) => b.fixed[i] || wet[i] || f.ocean[i] || base.lakeCover[i] > 0.26
@@ -120,5 +132,5 @@ export function condition(m: Mesh, s: State, f: Flow, base: Inherited, b: Valley
     raised++
   }
   surface(s)
-  return { stage, pits: pits.length, breached, raised, cutVolume, fillVolume }
+  return { stage, sea, pits: pits.length, breached, raised, cutVolume, fillVolume }
 }

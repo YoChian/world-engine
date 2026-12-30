@@ -1,0 +1,8 @@
+[
+  {"id":"islands","title":"海岛与板块","hint":"切到板块图，观察岛链和边界的关系。","mode":"globe"},
+  {"id":"range","title":"临海雪山","hint":"旋转三维地形，寻找分水岭和背风坡。","mode":"terrain"},
+  {"id":"south","title":"极地海岸","hint":"打开方格网，检查跨南极的地形。","mode":"flat"},
+  {"id":"estuary","title":"河口平原","hint":"播放时间轴，观察河口两岸的支流。","mode":"flat"},
+  {"id":"channel","title":"大河弯道","hint":"点选河道，追踪来水和下游去向。","mode":"flat"},
+  {"id":"bank","title":"河岸剖面","hint":"进入三维并关闭水面，查看估算河床。","mode":"flat"}
+]

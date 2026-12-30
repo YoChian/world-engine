@@ -1,4 +1,5 @@
 import { type Result, type Job, type Settings } from './protocol.ts'
+import { gallery, type Sample } from './gallery.ts'
 import {
   type Recipe,
   recipe,
@@ -51,6 +52,9 @@ let busy: Job | undefined, worker: Worker | undefined
 let reset = false,
   target: Place | undefined
 let cinematic = false
+type Bookmark = Sample & { layer: Layer }
+let previous: Bookmark | undefined
+let galleryRequest: { target: Mode; keep?: Bookmark } | undefined
 let tracing = false
 let overlayBackup: Pick<View['overlays'], 'rivers' | 'borders' | 'velocity' | 'wind'> | undefined
 let pendingStep: number | undefined,
@@ -62,7 +66,16 @@ function refresh() {
   const ready = !!view.frame,
     locked = !ready || !!busy || playing
   document.body.dataset.busy = String(!!busy)
-  for (const id of ['settings', 'random', 'export', 'import', 'enter', 'mobile-enter'])
+  for (const id of [
+    'settings',
+    'random',
+    'export',
+    'import',
+    'enter',
+    'mobile-enter',
+    'examples',
+    'guide-examples',
+  ])
     button(id).disabled = locked
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-layer],#trail button'))
     b.disabled = locked
@@ -100,6 +113,7 @@ function complete() {
   refresh()
 }
 function fail(e: unknown) {
+  galleryRequest = undefined
   const msg = e instanceof Error ? e.message : String(e)
   playing = false
   pendingStep = undefined
@@ -168,6 +182,11 @@ function ready(f: Frame, job: Job) {
     Object.assign(view.overlays, overlayBackup)
     overlayBackup = undefined
   }
+  if (galleryRequest) {
+    previous = galleryRequest.keep
+    view.camera.mode = galleryRequest.target
+    galleryRequest = undefined
+  }
   view.show(f, reset, target)
   target = undefined
   reset = false
@@ -181,6 +200,7 @@ function ready(f: Frame, job: Job) {
   complete()
   if (f.coverage && (f.coverage.connected < f.coverage.trunks || f.coverage.arrived < f.coverage.entries))
     toast('部分上层河道没有接通，可在概览查看。', 6800)
+  else if (f.coverage?.estuaries.isolated) toast('部分继承河口未连接至外海，可在概览查看。', 6800)
   else if (entered && f.level === MAX_LEVEL && f.terrain.area > f.summary.total * 0.9)
     toast('这片地块大多在河中。返回局部选「河岸」，或切到三维关闭水面看河床。', 7200)
   continueRender()
@@ -345,7 +365,7 @@ function changeLayer(l: Layer) {
 makeLayers(view, changeLayer, () => {
   if (view.frame) render(frame().recipe)
 })
-for (const b of document.querySelectorAll<HTMLButtonElement>('[data-mode]')) {
+for (const b of document.querySelectorAll<HTMLButtonElement>('button[data-mode]')) {
   b.onclick = () => {
     view.switchMode(b.dataset.mode as Mode)
     modes(view)
@@ -442,6 +462,28 @@ button('more').onclick = () => {
 }
 button('enter').onclick = button('mobile-enter').onclick = enterPlace
 button('export').onclick = () => openExport(frame())
+const openGallery = gallery((item) => {
+  const next = item ? { ...item, layer: 'natural' as const } : previous
+  if (!next || busy || playing) return
+  const f = frame()
+  galleryRequest = {
+    target: next.mode,
+    keep: item
+      ? (previous ?? {
+          recipe: decode({ ...f.recipe, focus: view.selected }),
+          mode: view.camera.mode,
+          layer: f.layer,
+        })
+      : undefined,
+  }
+  const r = next.recipe
+  render(r, true, r.focus ?? r.windows.at(-1), false, next.layer)
+})
+button('examples').onclick = button('guide-examples').onclick = () => {
+  fold()
+  dialog('guide').close()
+  openGallery(previous?.recipe)
+}
 button('import').onclick = () => input('file').click()
 input('file').onchange = async () => {
   const file = input('file').files?.[0]

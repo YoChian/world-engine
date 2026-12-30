@@ -5,6 +5,7 @@ import type { Texture } from '../cartography/texture.ts'
 import { rivers, segmentEnds } from '../cartography/rivers.ts'
 import { gates } from '../nesting/transfer.ts'
 import { transit, riverSite, bankSite } from '../nesting/inspect.ts'
+import { mouth } from '../analysis/coast.ts'
 import { nodePosition } from '../nesting/window.ts'
 import { type MarginType } from '../planet/margins.ts'
 import { type Vec, basis, cross, dot, minus, place, unit, vec } from '../planet/geo.ts'
@@ -105,9 +106,7 @@ export function frame(
     wind = new Float32Array(m.n * 2)
   const site = (i: number) => place(nodePosition(model, i))
   let change = -1,
-    front = -1,
-    coast = -1,
-    load = -1
+    front = -1
   for (let i = 0; i < m.n; i++) {
     uv[2 * i] = m.xy[2 * i] / m.width
     if (z[i] > z[peak]) peak = i
@@ -126,10 +125,6 @@ export function frame(
     if (s.forcing[i] > change && s.z[i] > 0) {
       change = s.forcing[i]
       front = i
-    }
-    if (f.receiver[i] >= 0 && s.z[i] > 0 && f.ocean[f.receiver[i]] && f.discharge[i] > load) {
-      coast = i
-      load = f.discharge[i]
     }
   }
   const river = riverSite(model)
@@ -170,7 +165,7 @@ export function frame(
       peak: site(peak),
       river,
       bank: bankSite(model),
-      coast: coast < 0 ? null : site(coast),
+      coast: mouth(model),
       uplift: front < 0 || change <= 0 ? null : site(front),
     },
     fields: {
