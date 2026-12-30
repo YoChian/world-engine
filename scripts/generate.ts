@@ -159,7 +159,9 @@ async function generate() {
     const item = await files.encode(f)
     record(item.suffix, item.contents)
   }
-  writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest(files, entries), null, 2) + '\n', {
+  const report = manifest(files, entries)
+  if (report.connections?.warnings.length) console.warn('请核对跨界河网', ...report.connections.warnings)
+  writeFileSync(join(out, 'manifest.json'), JSON.stringify(report, null, 2) + '\n', {
     flag: 'wx',
   })
   console.log('生成完毕 ' + out)

@@ -106,3 +106,25 @@ export function transit(p: Patch) {
   traces.sort((a, b) => b.q - a.q)
   return { segments, connected, water, linked, furthest, traces }
 }
+
+/** Evaluate the solved graph as well as the planned centreline. A lost
+ * dedicated channel does not necessarily imply that the river was cut. */
+export function connections(p: Patch) {
+  const a = p.audit(),
+    t = transit(p)
+  const arrived = t.traces.filter((r) => r.arrived).length
+  const warnings: string[] = []
+  if (t.connected < t.segments) warnings.push('disconnected_trunk')
+  if (arrived < t.traces.length) warnings.push('missed_destination')
+  if (a.estuaries.isolated) warnings.push('isolated_mouth')
+  if (a.routed < a.trunks) warnings.push('missing_channel')
+  return {
+    ...a,
+    connected: t.connected,
+    arrived,
+    entries: t.traces.length,
+    linked: t.linked,
+    traced: t.water,
+    warnings,
+  }
+}

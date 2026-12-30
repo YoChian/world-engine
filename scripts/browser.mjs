@@ -465,6 +465,10 @@ async function compareCLI() {
   assert.equal('tile-' + filename(decode(manifest.recipe)) + '.world.json', file)
   assert.deepEqual(manifest.recipe, await read(join(output, file)))
   assert.equal(manifest.files.length, 9)
+  assert.deepEqual(manifest.connections.warnings, [])
+  assert.equal(manifest.connections.connected, manifest.connections.trunks)
+  assert.equal(manifest.connections.arrived, manifest.connections.entries)
+  assert.equal(manifest.connections.isolated, 0)
   for (const item of manifest.files) {
     const [a, b] = await Promise.all([
       readFile(join(dest, item.name)),

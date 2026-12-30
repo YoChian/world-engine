@@ -11,6 +11,35 @@ import { Planet } from '../src/planet/world.ts'
 import { Patch } from '../src/nesting/patch.ts'
 import { pngTexture } from '../src/export/elevation.ts'
 import { worldDefaults } from '../src/planet/settings.ts'
+import { connections, mouth } from '../src/api.ts'
+import { manifest } from '../src/export/manifest.ts'
+
+test('A terrain manifest distinguishes a cut channel and a closed mouth from a successful replay', () => {
+  const p = new Planet(worldDefaults, 3200)
+  p.advance(2)
+  const at = mouth(p)!
+  const child = new Patch(p, at, 3200)
+  const r = enter(recipe(p.config, 2), at, 0)
+  const files = new Files(child, r)
+  const before = connections(child)
+  assert.ok(before.trunks > 0 && before.estuaries.outlets > 0)
+  assert.deepEqual(before.warnings, [])
+  const report = manifest(files, []).connections!
+  assert.equal(report.trunks, before.trunks)
+  assert.equal(report.arrived_m3_s, before.linked)
+  assert.equal(report.mouths, before.estuaries.outlets)
+  // Damaging the solved graph must be detectable even if all the planned
+  // centrelines still exist. The synthetic damage stays on this test model.
+  child.flow.receiver.fill(-1)
+  child.flow.ocean.fill(0)
+  const broken = manifest(files, []).connections!
+  assert.ok(broken.warnings.includes('disconnected_trunk'))
+  assert.ok(broken.warnings.includes('isolated_mouth'))
+  assert.ok(!broken.warnings.includes('missing_channel'))
+  assert.equal(broken.isolated, report.mouths)
+  assert.equal(broken.routed, report.routed)
+  assert.ok(broken.connected < report.connected)
+})
 
 test('An RGB basemap encodes every pixel and preserves its independent description', async () => {
   const width = 7,
@@ -111,6 +140,12 @@ test('Command line writes only new output directories and accepts repeatable vis
     const original = readFileSync(name, 'utf8')
     const manifest = JSON.parse(original)
     assert.equal(manifest.level, 2)
+    const link = manifest.connections
+    assert.deepEqual(link.warnings, [])
+    assert.equal(link.connected, link.trunks)
+    assert.equal(link.arrived, link.entries)
+    assert.equal(link.isolated, 0)
+    assert.ok(link.max_rim_error_m < 1e-7 && link.relative_rain_error < 1e-7)
     assert.equal(manifest.files.length, 4)
     const delta = JSON.parse(
       readFileSync(join(out, filename(manifest.recipe) + '-from-2-changes.json'), 'utf8'),

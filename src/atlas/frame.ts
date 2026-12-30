@@ -4,7 +4,7 @@ import type { Layer } from '../cartography/colors.ts'
 import type { Texture } from '../cartography/texture.ts'
 import { rivers, segmentEnds } from '../cartography/rivers.ts'
 import { gates } from '../nesting/transfer.ts'
-import { transit, riverSite, bankSite } from '../nesting/inspect.ts'
+import { connections, riverSite, bankSite } from '../nesting/inspect.ts'
 import { mouth } from '../analysis/coast.ts'
 import { riverFrame } from './epochs.ts'
 import { nodePosition } from '../nesting/window.ts'
@@ -130,19 +130,7 @@ export function frame(
     }
   }
   const river = riverSite(model)
-  let coverage = null
-  if ('boundary' in model) {
-    const audit = model.audit(),
-      check = transit(model)
-    coverage = {
-      ...audit,
-      connected: check.connected,
-      arrived: check.traces.filter((t) => t.arrived).length,
-      entries: check.traces.length,
-      linked: check.linked,
-      traced: check.water,
-    }
-  }
+  const coverage = 'boundary' in model ? connections(model) : null
   return {
     ...calendar,
     map,

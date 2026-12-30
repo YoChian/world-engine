@@ -28,6 +28,8 @@ node world-engine.mjs --out output/delta --recipe examples/estuary.world.json --
 | `--density` | 河网提取流量门槛的乘数，可选 0.25、1、4、12，越小保留越多支流。 |
 | `--compare-step` | 额外写出最后一层的[河网变化 JSON](changes.md)。参照步数在全球取 0 至 30，子窗口取 0 至 64。其它层的时间和选点保持不变。 |
 
+批量处理局部地形时，可从清单读取 [connections.warnings](exports.md)。单独河槽缺失、实际主支断开、入口未到达目标、河口隔离会分别记录并在终端提示。文件均写完后命令仍正常返回，便于保留问题现场。
+
 ## 接入应用
 
 也可从 [TypeScript 入口](../src/api.ts) 使用相同接口。下面的例子保存地形并提取流域数据。

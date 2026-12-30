@@ -59,6 +59,7 @@ test('Archive validates every central entry against local bytes, independent che
   assert.equal(manifest.version, version)
   assert.deepEqual(manifest.recipe, r)
   assert.equal(manifest.nodes, p.mesh.n)
+  assert.equal(manifest.connections, null)
   assert.equal(manifest.files.length, assets.length + 1)
   for (const entry of manifest.files) {
     const bytes = extracted.get(entry.name)!

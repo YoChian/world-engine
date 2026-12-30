@@ -6,6 +6,19 @@
 
 打包遵循 [ZIP 文件规范](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)，使用浏览器的 [CompressionStream](https://developer.mozilla.org/en-US/docs/Web/API/CompressionStream/CompressionStream)。缺少裸 DEFLATE 支持时以原字节写入。浏览器需允许本地文件或安全页面使用校验接口。内存有限时可调低输出尺寸或分项保存。导出不会改变模拟网格。
 
+## 检查河流是否接通
+
+网页概览、命令行和整套 ZIP 使用[同一组诊断](../src/nesting/inspect.ts)。在 `manifest.json` 中读取 `connections`。行星没有父层，该项为 null。子图记录最后一层在导出时刻的结果。比较两种地形前先查看 `warnings`。
+
+| 提示 | 核对内容 |
+| --- | --- |
+| `missing_channel` | 独立铺设的河槽数 routed 小于所需干流数 trunks。可能与邻近支流共用一段。 |
+| `disconnected_trunk` | 沿求解后的主支从起点到达终点的段数 connected 小于 trunks。 |
+| `missed_destination` | 从外部进入并沿主支走到预定目标的入口数 arrived 小于追踪入口数 entries。 |
+| `isolated_mouth` | 继承的 mouths 个河口中有 isolated 个未找到通往外海的水下路径。 |
+
+`traced_m3_s` 和 `arrived_m3_s` 分别是参与追踪的入口流量与成功到达的入口原始流量之和，单位 m³/s。河道途中还会分流、汇流和蒸发。另记录水下保护点、初始化下调点、最大下调深度、边界高差与降水积分相对误差。空提示只表示这四项检查通过，不代表真实河流的预测误差为零。
+
 ## 位置、精度与插值
 
 经度向东、纬度向北为正。全球图横向覆盖 −180° 至 180°，纵向从北极到南极。局部地图共用第一个窗口的[球心投影](https://gdal.org/en/stable/proj_list/gnomonic.html)，元数据里的平面偏移量向东、向南为正，GeoTIFF 中则使用标准的东坐标和北坐标。跨换日线的河段在经线处切开，共享大圆交点的纬度。

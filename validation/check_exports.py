@@ -90,9 +90,56 @@ def inspect(folder, prefix):
           "rivers", len(features), "PNG max error (m)", f"{err:.7g}")
 
 
+def check_connections(manifest):
+    status = manifest["connections"]
+    if manifest["level"] == 0:
+        if status is not None:
+            raise ValueError("Unexpected parent boundary on sphere")
+        return
+    expected = []
+    for observed, target, warning in (
+        ("connected", "trunks", "disconnected_trunk"),
+        ("arrived", "entries", "missed_destination"),
+        ("routed", "trunks", "missing_channel"),
+    ):
+        if not 0 <= status[observed] <= status[target]:
+            raise ValueError(f"Invalid count of {observed}")
+        if status[observed] < status[target]:
+            expected.append(warning)
+    if not 0 <= status["isolated"] <= status["mouths"]:
+        raise ValueError("Invalid count of isolated mouths")
+    if status["isolated"]:
+        expected.append("isolated_mouth")
+    if sorted(status["warnings"]) != sorted(expected):
+        raise ValueError("River audit warnings and counts differ")
+    if not 0 <= status["arrived_m3_s"] <= status["traced_m3_s"] + 1e-9:
+        raise ValueError("Invalid transferred flow")
+    print("River connections", status["connected"], "/", status["trunks"],
+          "mouths", status["mouths"], "warnings", status["warnings"])
+
+
+def check_directory(folder):
+    report = json.loads((folder / "manifest.json").read_text(encoding="utf8"))
+    check_connections(report)
+    for member in report["files"]:
+        name = member["name"]
+        if Path(name).name != name:
+            raise ValueError("Expected a local filename in manifest")
+        data = (folder / name).read_bytes()
+        if len(data) != member["bytes"] or sha256(data).hexdigest() != member["sha256"]:
+            raise ValueError(f"Size or digest mismatch in {name}")
+    print("CLI files match manifest", len(report["files"]))
+
+
 def check_package(path):
     with zipfile.ZipFile(path) as archive:
         manifest = json.loads(archive.read("manifest.json"))
+        check_connections(manifest)
+        cli = path.parent / "cli" / "manifest.json"
+        if cli.exists():
+            other = json.loads(cli.read_text(encoding="utf8"))
+            if any(manifest[k] != other[k] for k in ("version", "recipe", "level", "connections")):
+                raise ValueError("CLI and ZIP replay or river connection reports differ")
         expected = {i["name"] for i in manifest["files"]}
         if len(expected) != 9 or len(archive.namelist()) != 10 or expected | {"manifest.json"} != set(archive.namelist()):
             raise ValueError("ZIP members do not match the manifest")
@@ -118,6 +165,9 @@ def main():
         inspect(folder, path.name.removesuffix("-elevation.tif"))
     for path in sorted(folder.glob("tile-*-terrain.zip")):
         check_package(path)
+    for output in (folder, folder / "cli"):
+        if (output / "manifest.json").exists():
+            check_directory(output)
 
 
 if __name__ == "__main__":
