@@ -32,8 +32,8 @@
       "segments": 807,
       "routed": 807,
       "connected": 807,
-      "edges": 8349,
-      "active": 8349,
+      "edges": 8346,
+      "active": 8346,
       "incoming": 91,
       "arrived": 91,
       "fraction": 1,
@@ -42,13 +42,13 @@
     {
       "level": 4,
       "scenes": 12,
-      "segments": 661,
-      "routed": 661,
-      "connected": 661,
-      "edges": 6946,
-      "active": 6946,
-      "incoming": 72,
-      "arrived": 72,
+      "segments": 659,
+      "routed": 659,
+      "connected": 659,
+      "edges": 6935,
+      "active": 6935,
+      "incoming": 71,
+      "arrived": 71,
       "fraction": 1,
       "mainMiss": 0
     }
@@ -76,7 +76,7 @@
       "estuaries": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 50749.85066561748,
+        "flux": 50929.19137087081,
         "disconnected": 0,
         "peak": 0
       },
@@ -89,7 +89,7 @@
         "maxCut": 68.86851170900897,
         "resampled": 0
       },
-      "rainError": 4.4771278487204414e-15,
+      "rainError": 4.671785581273504e-15,
       "connected": 18,
       "incoming": 2,
       "arrived": 2,
@@ -104,8 +104,8 @@
         "steps": 114,
         "end": 436
       },
-      "waterError": 1.6850347021321226e-15,
-      "solidsError": 4.2000108483280054e-15
+      "waterError": 1.28274834379756e-16,
+      "solidsError": 3.9381015827863525e-15
     },
     {
       "config": {
@@ -123,13 +123,13 @@
       "proposed": 971,
       "active": 971,
       "drop": 0,
-      "water": 1542523189200.3254,
-      "sediment": 47376475.73749911,
+      "water": 1547511454641.8552,
+      "sediment": 47419076.30951726,
       "margin": 2.842170943040401e-14,
       "estuaries": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 48973.05425237128,
+        "flux": 49131.613246365814,
         "disconnected": 0,
         "peak": 0
       },
@@ -138,18 +138,18 @@
         "linked": 1,
         "protected": 6,
         "lowered": 3,
-        "volume": 4642614.19621001,
-        "maxCut": 2.5286389741741777,
+        "volume": 3582752.023297433,
+        "maxCut": 1.7558693531301433,
         "resampled": 0
       },
-      "rainError": 1.9318838734244186e-15,
+      "rainError": 2.9721562482803247e-15,
       "connected": 92,
       "incoming": 8,
       "arrived": 8,
-      "q": 48864.12920712819,
-      "linked": 48864.12920712819,
+      "q": 49022.19803378724,
+      "linked": 49022.19803378724,
       "main": {
-        "q": 47999.44269346763,
+        "q": 48155.27549993862,
         "start": 6,
         "expected": 431,
         "arrived": true,
@@ -157,8 +157,8 @@
         "steps": 177,
         "end": 431
       },
-      "waterError": 4.934993955984493e-15,
-      "solidsError": 2.2852551019220365e-16
+      "waterError": 2.3603303878949244e-15,
+      "solidsError": 1.2181603811673477e-15
     },
     {
       "config": {
@@ -173,11 +173,11 @@
       "initialConnected": 42,
       "trunks": 42,
       "routed": 42,
-      "proposed": 462,
-      "active": 462,
+      "proposed": 463,
+      "active": 463,
       "drop": 0,
-      "water": 1528284811318.1353,
-      "sediment": 47114043.561987996,
+      "water": 1533392699435.2644,
+      "sediment": 47157328.98170443,
       "margin": 1.4210854715202004e-14,
       "estuaries": {
         "outlets": 0,
@@ -195,23 +195,23 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 2.271532188281689e-15,
+      "rainError": 7.770729140003002e-15,
       "connected": 42,
       "incoming": 5,
       "arrived": 5,
-      "q": 48428.24896584965,
-      "linked": 48428.24896584965,
+      "q": 48590.10816102388,
+      "linked": 48590.10816102388,
       "main": {
-        "q": 48422.17254211632,
+        "q": 48582.159440541785,
         "start": 8,
         "expected": 4,
         "arrived": true,
-        "distance": 13990.026258739983,
+        "distance": 14011.667402733678,
         "steps": 201,
         "end": 4
       },
-      "waterError": 5.765337383879741e-15,
-      "solidsError": 1.3524221493200899e-15
+      "waterError": 7.379407179849774e-15,
+      "solidsError": 2.7024745102870285e-15
     },
     {
       "config": {
@@ -229,8 +229,8 @@
       "proposed": 478,
       "active": 478,
       "drop": 0,
-      "water": 1528220917841.3826,
-      "sediment": 47112591.204470195,
+      "water": 1533328653235.3506,
+      "sediment": 47155876.27773679,
       "margin": 1.4210854715202004e-14,
       "estuaries": {
         "outlets": 0,
@@ -248,14 +248,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 1.100275851576177e-14,
+      "rainError": 6.8289400819050384e-15,
       "connected": 47,
       "incoming": 5,
       "arrived": 5,
-      "q": 48426.39675107752,
-      "linked": 48426.39675107752,
+      "q": 48588.25111868605,
+      "linked": 48588.25111868605,
       "main": {
-        "q": 48426.260343461676,
+        "q": 48588.11963157136,
         "start": 7,
         "expected": 6,
         "arrived": true,
@@ -263,8 +263,8 @@
         "steps": 206,
         "end": 6
       },
-      "waterError": 3.152507110003969e-15,
-      "solidsError": 3.932462248728382e-15
+      "waterError": 6.609941705740001e-16,
+      "solidsError": 1.7287036234151134e-15
     },
     {
       "config": {
@@ -279,8 +279,8 @@
       "initialConnected": 25,
       "trunks": 25,
       "routed": 25,
-      "proposed": 596,
-      "active": 596,
+      "proposed": 595,
+      "active": 595,
       "drop": 0,
       "water": 419872204254.4022,
       "sediment": 18576309.000441536,
@@ -288,7 +288,7 @@
       "estuaries": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 17009.689126276637,
+        "flux": 17016.4975681654,
         "disconnected": 0,
         "peak": 0
       },
@@ -301,7 +301,7 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 1.4846941949456567e-15,
+      "rainError": 2.7219393574003703e-15,
       "connected": 25,
       "incoming": 6,
       "arrived": 6,
@@ -316,8 +316,8 @@
         "steps": 72,
         "end": 435
       },
-      "waterError": 1.6025724685867199e-15,
-      "solidsError": 3.1388681684106882e-15
+      "waterError": 2.468984118749686e-15,
+      "solidsError": 1.7003970530514348e-15
     },
     {
       "config": {
@@ -332,11 +332,11 @@
       "initialConnected": 55,
       "trunks": 55,
       "routed": 55,
-      "proposed": 594,
-      "active": 594,
+      "proposed": 595,
+      "active": 595,
       "drop": 0,
-      "water": 513985913857.2416,
-      "sediment": 22864513.034388013,
+      "water": 514250227644.649,
+      "sediment": 22775187.402488787,
       "margin": 2.842170943040401e-14,
       "estuaries": {
         "outlets": 0,
@@ -354,14 +354,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 5.828819921106667e-15,
+      "rainError": 4.101334638119265e-15,
       "connected": 55,
       "incoming": 5,
       "arrived": 5,
-      "q": 16272.853920295114,
-      "linked": 16272.853920295114,
+      "q": 16281.223438384246,
+      "linked": 16281.223438384246,
       "main": {
-        "q": 7018.496862710093,
+        "q": 7024.203665160747,
         "start": 9,
         "expected": 4,
         "arrived": true,
@@ -369,8 +369,8 @@
         "steps": 212,
         "end": 4
       },
-      "waterError": 9.226347238528497e-15,
-      "solidsError": 0
+      "waterError": 1.6737344873497808e-15,
+      "solidsError": 9.293018274854104e-16
     },
     {
       "config": {
@@ -388,8 +388,8 @@
       "proposed": 526,
       "active": 526,
       "drop": 0,
-      "water": 514438936155.69995,
-      "sediment": 22857264.887816668,
+      "water": 514729492729.14716,
+      "sediment": 22768046.219457604,
       "margin": 0,
       "estuaries": {
         "outlets": 0,
@@ -407,14 +407,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 5.8275915992915116e-15,
+      "rainError": 3.708142049135999e-15,
       "connected": 56,
       "incoming": 5,
       "arrived": 5,
-      "q": 16301.424832112196,
-      "linked": 16301.424832112196,
+      "q": 16310.631981540153,
+      "linked": 16310.631981540153,
       "main": {
-        "q": 7027.488976460643,
+        "q": 7033.369598453043,
         "start": 8,
         "expected": 4,
         "arrived": true,
@@ -422,8 +422,8 @@
         "steps": 219,
         "end": 4
       },
-      "waterError": 8.86654551140364e-17,
-      "solidsError": 1.793969761987964e-16
+      "waterError": 7.340849437337042e-16,
+      "solidsError": 7.200047677714466e-16
     },
     {
       "config": {
@@ -441,8 +441,8 @@
       "proposed": 581,
       "active": 581,
       "drop": 0,
-      "water": 514442309366.53125,
-      "sediment": 22857087.571882665,
+      "water": 514733270080.01434,
+      "sediment": 22767869.061461974,
       "margin": 0,
       "estuaries": {
         "outlets": 0,
@@ -460,14 +460,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 1.5321373849522504e-15,
+      "rainError": 6.1279532836410206e-15,
       "connected": 62,
       "incoming": 6,
       "arrived": 6,
-      "q": 16301.691456262026,
-      "linked": 16301.691456262026,
+      "q": 16310.911444510224,
+      "linked": 16310.911444510224,
       "main": {
-        "q": 7027.55614015807,
+        "q": 7033.432068801324,
         "start": 9,
         "expected": 4,
         "arrived": true,
@@ -475,8 +475,8 @@
         "steps": 202,
         "end": 4
       },
-      "waterError": 7.837258969299812e-17,
-      "solidsError": 4.793926957775195e-16
+      "waterError": 2.634668007183186e-15,
+      "solidsError": 1.2832917602093969e-15
     },
     {
       "config": {
@@ -491,8 +491,8 @@
       "initialConnected": 22,
       "trunks": 22,
       "routed": 22,
-      "proposed": 577,
-      "active": 577,
+      "proposed": 576,
+      "active": 576,
       "drop": 0,
       "water": 163999420478.37073,
       "sediment": 4400714.479688433,
@@ -500,7 +500,7 @@
       "estuaries": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 14811.29069029889,
+        "flux": 14813.741481900273,
         "disconnected": 0,
         "peak": 0
       },
@@ -513,7 +513,7 @@
         "maxCut": 37.122300394964995,
         "resampled": 0
       },
-      "rainError": 5.815178593316219e-15,
+      "rainError": 1.615327387032283e-16,
       "connected": 22,
       "incoming": 5,
       "arrived": 5,
@@ -524,12 +524,12 @@
         "start": 10,
         "expected": 433,
         "arrived": true,
-        "distance": 965038.3969270756,
-        "steps": 124,
+        "distance": 960717.7544823677,
+        "steps": 123,
         "end": 433
       },
-      "waterError": 4.073479312111295e-15,
-      "solidsError": 7.322044335932889e-15
+      "waterError": 3.794830363914271e-16,
+      "solidsError": 4.580353458083044e-15
     },
     {
       "config": {
@@ -547,8 +547,8 @@
       "proposed": 408,
       "active": 408,
       "drop": 0,
-      "water": 446341819225.1723,
-      "sediment": 22325718.428039826,
+      "water": 444511668033.76495,
+      "sediment": 22043997.960377675,
       "margin": 2.842170943040401e-14,
       "estuaries": {
         "outlets": 0,
@@ -566,14 +566,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 1.424049097673603e-15,
+      "rainError": 2.240267855153117e-15,
       "connected": 35,
       "incoming": 4,
       "arrived": 4,
-      "q": 14139.412750085836,
-      "linked": 14139.412750085836,
+      "q": 14081.427770701366,
+      "linked": 14081.427770701366,
       "main": {
-        "q": 12252.79397885779,
+        "q": 12201.82829607953,
         "start": 9,
         "expected": 4,
         "arrived": true,
@@ -581,8 +581,8 @@
         "steps": 190,
         "end": 4
       },
-      "waterError": 3.2427917355066635e-16,
-      "solidsError": 1.8335436521012907e-15
+      "waterError": 1.947696816987363e-15,
+      "solidsError": 4.8517037884187816e-15
     },
     {
       "config": {
@@ -600,8 +600,8 @@
       "proposed": 542,
       "active": 542,
       "drop": 0,
-      "water": 387434290960.3408,
-      "sediment": 18092524.947416104,
+      "water": 385825518666.1883,
+      "sediment": 17821768.986963294,
       "margin": 2.842170943040401e-14,
       "estuaries": {
         "outlets": 0,
@@ -619,14 +619,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 3.810838378441031e-15,
+      "rainError": 9.017330028854754e-15,
       "connected": 54,
       "incoming": 5,
       "arrived": 5,
-      "q": 12276.818407238188,
-      "linked": 12276.818407238188,
+      "q": 12225.840025868307,
+      "linked": 12225.840025868307,
       "main": {
-        "q": 12274.15282833297,
+        "q": 12223.181674412033,
         "start": 8,
         "expected": 4,
         "arrived": true,
@@ -634,8 +634,8 @@
         "steps": 190,
         "end": 4
       },
-      "waterError": 1.1380356209576527e-15,
-      "solidsError": 2.839789000677566e-15
+      "waterError": 2.1187283032275383e-15,
+      "solidsError": 3.452272977385357e-16
     },
     {
       "config": {
@@ -653,8 +653,8 @@
       "proposed": 570,
       "active": 570,
       "drop": 0,
-      "water": 387432065383.85077,
-      "sediment": 18092102.97583173,
+      "water": 385824090322.7996,
+      "sediment": 17821347.300013877,
       "margin": 0,
       "estuaries": {
         "outlets": 0,
@@ -672,14 +672,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 1.3680658038394893e-16,
+      "rainError": 4.793490506238135e-15,
       "connected": 54,
       "incoming": 6,
       "arrived": 6,
-      "q": 12276.98035255913,
-      "linked": 12276.98035255913,
+      "q": 12226.02669992337,
+      "linked": 12226.02669992337,
       "main": {
-        "q": 12274.30215915689,
+        "q": 12223.345960354334,
         "start": 6,
         "expected": 4,
         "arrived": true,
@@ -687,8 +687,8 @@
         "steps": 177,
         "end": 4
       },
-      "waterError": 5.4368019709421665e-15,
-      "solidsError": 1.0091491124356453e-15
+      "waterError": 3.760281494801111e-15,
+      "solidsError": 1.229007457468836e-15
     },
     {
       "config": {
@@ -712,7 +712,7 @@
       "estuaries": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 20393.1653798973,
+        "flux": 20446.884938630275,
         "disconnected": 0,
         "peak": 0
       },
@@ -725,7 +725,7 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 5.832866677064727e-15,
+      "rainError": 4.860722230887272e-15,
       "connected": 15,
       "incoming": 4,
       "arrived": 4,
@@ -740,8 +740,8 @@
         "steps": 147,
         "end": 433
       },
-      "waterError": 2.8014105097164055e-15,
-      "solidsError": 8.495722632893816e-16
+      "waterError": 4.166087826131356e-16,
+      "solidsError": 6.052186911407177e-16
     },
     {
       "config": {
@@ -759,13 +759,13 @@
       "proposed": 461,
       "active": 461,
       "drop": 0,
-      "water": 613127185724.1527,
-      "sediment": 10204299.212456027,
+      "water": 614658563023.3248,
+      "sediment": 10163231.284749908,
       "margin": 5.684341886080802e-14,
       "estuaries": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 19468.219633482906,
+        "flux": 19517.676964703052,
         "disconnected": 0,
         "peak": 0
       },
@@ -778,14 +778,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 6.617567730761823e-15,
+      "rainError": 1.7390834972797212e-16,
       "connected": 44,
       "incoming": 4,
       "arrived": 4,
-      "q": 19419.518659038808,
-      "linked": 19419.518659038808,
+      "q": 19468.021028445914,
+      "linked": 19468.021028445914,
       "main": {
-        "q": 16779.01154847496,
+        "q": 16834.800596636425,
         "start": 7,
         "expected": 432,
         "arrived": true,
@@ -793,8 +793,8 @@
         "steps": 207,
         "end": 432
       },
-      "waterError": 5.742886362341046e-16,
-      "solidsError": 1.2318710247145008e-15
+      "waterError": 9.813278155405848e-16,
+      "solidsError": 3.9968908734462375e-15
     },
     {
       "config": {
@@ -812,8 +812,8 @@
       "proposed": 582,
       "active": 582,
       "drop": 0,
-      "water": 613958257841.71,
-      "sediment": 10210410.481526827,
+      "water": 615517969421.4446,
+      "sediment": 10169701.687689452,
       "margin": 1.4210854715202004e-14,
       "estuaries": {
         "outlets": 0,
@@ -831,14 +831,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 3.95516275121178e-15,
+      "rainError": 2.6801835625546746e-15,
       "connected": 63,
       "incoming": 6,
       "arrived": 6,
-      "q": 19455.00839022452,
-      "linked": 19455.00839022452,
+      "q": 19504.436592381706,
+      "linked": 19504.436592381706,
       "main": {
-        "q": 16791.369185858908,
+        "q": 16847.124721627395,
         "start": 7,
         "expected": 4,
         "arrived": true,
@@ -846,8 +846,8 @@
         "steps": 187,
         "end": 4
       },
-      "waterError": 3.819775034378654e-15,
-      "solidsError": 5.879998862624596e-16
+      "waterError": 1.0891529990664127e-15,
+      "solidsError": 7.866696098826835e-16
     },
     {
       "config": {
@@ -865,8 +865,8 @@
       "proposed": 455,
       "active": 455,
       "drop": 0,
-      "water": 613961389532.5961,
-      "sediment": 10210185.555372877,
+      "water": 615521414907.2059,
+      "sediment": 10169478.919104422,
       "margin": 0,
       "estuaries": {
         "outlets": 0,
@@ -884,14 +884,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 5.557427253570176e-15,
+      "rainError": 6.659698320205305e-16,
       "connected": 44,
       "incoming": 5,
       "arrived": 5,
-      "q": 19455.260319775247,
-      "linked": 19455.260319775247,
+      "q": 19504.694535556504,
+      "linked": 19504.694535556504,
       "main": {
-        "q": 16791.520672868905,
+        "q": 16847.282319583028,
         "start": 6,
         "expected": 4,
         "arrived": true,
@@ -899,8 +899,8 @@
         "steps": 221,
         "end": 4
       },
-      "waterError": 5.686488637660996e-15,
-      "solidsError": 3.565869709008925e-16
+      "waterError": 2.088469913394568e-14,
+      "solidsError": 1.4319274135879272e-15
     },
     {
       "config": {
@@ -915,8 +915,8 @@
       "initialConnected": 26,
       "trunks": 26,
       "routed": 26,
-      "proposed": 565,
-      "active": 565,
+      "proposed": 566,
+      "active": 566,
       "drop": 0,
       "water": 170231635158.45856,
       "sediment": 1493613.3082201476,
@@ -924,7 +924,7 @@
       "estuaries": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 13131.615716610271,
+        "flux": 13135.373763897685,
         "disconnected": 0,
         "peak": 0
       },
@@ -937,7 +937,7 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 4.3170624873191236e-15,
+      "rainError": 5.66614451460635e-15,
       "connected": 26,
       "incoming": 3,
       "arrived": 3,
@@ -948,12 +948,12 @@
         "start": 5,
         "expected": 4,
         "arrived": true,
-        "distance": 271881.32038581616,
-        "steps": 34,
+        "distance": 269762.8925380599,
+        "steps": 35,
         "end": 4
       },
-      "waterError": 5.038630561185309e-16,
-      "solidsError": 5.687663205686982e-16
+      "waterError": 2.780397098541577e-15,
+      "solidsError": 1.2829076650293817e-15
     },
     {
       "config": {
@@ -968,11 +968,11 @@
       "initialConnected": 163,
       "trunks": 163,
       "routed": 163,
-      "proposed": 1647,
-      "active": 1647,
+      "proposed": 1648,
+      "active": 1648,
       "drop": 0,
-      "water": 335297394986.3303,
-      "sediment": 14298784.823539285,
+      "water": 335345517456.5125,
+      "sediment": 14164212.034931757,
       "margin": 1.1368683772161603e-13,
       "estuaries": {
         "outlets": 0,
@@ -990,14 +990,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 3.582284030925403e-15,
+      "rainError": 5.136617882137216e-15,
       "connected": 163,
       "incoming": 14,
       "arrived": 14,
-      "q": 10622.186365250987,
-      "linked": 10622.186365250987,
+      "q": 10623.711149857003,
+      "linked": 10623.711149857003,
       "main": {
-        "q": 8251.75890651414,
+        "q": 8251.272972347399,
         "start": 14,
         "expected": 5,
         "arrived": true,
@@ -1005,8 +1005,8 @@
         "steps": 143,
         "end": 5
       },
-      "waterError": 2.0488887793181105e-15,
-      "solidsError": 1.7036073671430298e-15
+      "waterError": 4.129915245996404e-15,
+      "solidsError": 9.228068372570855e-16
     },
     {
       "config": {
@@ -1021,11 +1021,11 @@
       "initialConnected": 117,
       "trunks": 117,
       "routed": 117,
-      "proposed": 1354,
-      "active": 1354,
+      "proposed": 1355,
+      "active": 1355,
       "drop": 0,
-      "water": 342384391856.5331,
-      "sediment": 14435192.640501997,
+      "water": 342461848560.1403,
+      "sediment": 14299966.811534973,
       "margin": 1.1368683772161603e-13,
       "estuaries": {
         "outlets": 0,
@@ -1043,23 +1043,23 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 2.220723953491737e-15,
+      "rainError": 1.8493914031639085e-15,
       "connected": 117,
       "incoming": 13,
       "arrived": 13,
-      "q": 10849.430518446137,
-      "linked": 10849.430518446137,
+      "q": 10851.884907085294,
+      "linked": 10851.884907085294,
       "main": {
-        "q": 8866.539452181993,
+        "q": 8868.001345692599,
         "start": 13,
         "expected": 4,
         "arrived": true,
-        "distance": 14002.457844725312,
-        "steps": 165,
+        "distance": 14050.582196316784,
+        "steps": 166,
         "end": 4
       },
-      "waterError": 3.674032409770398e-15,
-      "solidsError": 1.6430081395441573e-15
+      "waterError": 2.7153869806682937e-15,
+      "solidsError": 2.410395280806573e-15
     },
     {
       "config": {
@@ -1074,11 +1074,11 @@
       "initialConnected": 94,
       "trunks": 94,
       "routed": 94,
-      "proposed": 1047,
-      "active": 1047,
+      "proposed": 1046,
+      "active": 1046,
       "drop": 0,
-      "water": 342431256057.3906,
-      "sediment": 14434880.495867092,
+      "water": 342508025662.4541,
+      "sediment": 14299650.994567495,
       "margin": 1.1368683772161603e-13,
       "estuaries": {
         "outlets": 0,
@@ -1096,14 +1096,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 4.646462414013186e-15,
+      "rainError": 2.708393161265719e-15,
       "connected": 94,
       "incoming": 13,
       "arrived": 13,
-      "q": 10850.990015314836,
-      "linked": 10850.990015314836,
+      "q": 10853.422695952984,
+      "linked": 10853.422695952984,
       "main": {
-        "q": 8871.594821492345,
+        "q": 8873.035605123116,
         "start": 9,
         "expected": 5,
         "arrived": true,
@@ -1111,8 +1111,8 @@
         "steps": 139,
         "end": 5
       },
-      "waterError": 1.6862783070205985e-15,
-      "solidsError": 1.270446523314995e-15
+      "waterError": 2.265244896855807e-15,
+      "solidsError": 2.0516400846747684e-15
     },
     {
       "config": {
@@ -1136,7 +1136,7 @@
       "estuaries": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 41908.95624891688,
+        "flux": 41993.479497943146,
         "disconnected": 0,
         "peak": 0
       },
@@ -1145,11 +1145,11 @@
         "linked": 2,
         "protected": 25,
         "lowered": 5,
-        "volume": 13020447207.212942,
-        "maxCut": 61.168355160461644,
+        "volume": 13020139907.88951,
+        "maxCut": 61.165160725598525,
         "resampled": 0
       },
-      "rainError": 5.013059236433008e-15,
+      "rainError": 6.113486873698791e-15,
       "connected": 12,
       "incoming": 5,
       "arrived": 5,
@@ -1164,8 +1164,8 @@
         "steps": 177,
         "end": 436
       },
-      "waterError": 3.3467810083557864e-15,
-      "solidsError": 2.1991515317075513e-15
+      "waterError": 2.7278424574548932e-16,
+      "solidsError": 2.4606503389951184e-15
     },
     {
       "config": {
@@ -1183,8 +1183,8 @@
       "proposed": 230,
       "active": 230,
       "drop": 0,
-      "water": 1303710795683.576,
-      "sediment": 17999332.361148894,
+      "water": 1306386328527.3542,
+      "sediment": 18022557.29708887,
       "margin": 5.684341886080802e-14,
       "estuaries": {
         "outlets": 0,
@@ -1202,14 +1202,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 4.993608579100427e-15,
+      "rainError": 4.277077953304933e-15,
       "connected": 18,
       "incoming": 1,
       "arrived": 1,
-      "q": 41311.19180506077,
-      "linked": 41311.19180506077,
+      "q": 41395.97088238514,
+      "linked": 41395.97088238514,
       "main": {
-        "q": 41311.19180506077,
+        "q": 41395.97088238514,
         "start": 5,
         "expected": 4,
         "arrived": true,
@@ -1217,8 +1217,8 @@
         "steps": 230,
         "end": 4
       },
-      "waterError": 1.1870250307486856e-14,
-      "solidsError": 1.4290991066265522e-15
+      "waterError": 9.196703282280734e-15,
+      "solidsError": 2.196805579702329e-15
     },
     {
       "config": {
@@ -1236,8 +1236,8 @@
       "proposed": 287,
       "active": 287,
       "drop": 0,
-      "water": 1303689777402.11,
-      "sediment": 17997723.738352444,
+      "water": 1306365215209.5676,
+      "sediment": 18020946.460330497,
       "margin": 5.684341886080802e-14,
       "estuaries": {
         "outlets": 0,
@@ -1255,14 +1255,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 1.912622956772974e-15,
+      "rainError": 2.1025032910075303e-15,
       "connected": 30,
       "incoming": 1,
       "arrived": 1,
-      "q": 41311.41316180954,
-      "linked": 41311.41316180954,
+      "q": 41396.19263601373,
+      "linked": 41396.19263601373,
       "main": {
-        "q": 41311.41316180954,
+        "q": 41396.19263601373,
         "start": 5,
         "expected": 4,
         "arrived": true,
@@ -1270,8 +1270,8 @@
         "steps": 287,
         "end": 4
       },
-      "waterError": 1.8588348261286678e-16,
-      "solidsError": 7.554505008889193e-16
+      "waterError": 1.1084400669223818e-14,
+      "solidsError": 1.2575455589575528e-15
     },
     {
       "config": {
@@ -1282,15 +1282,15 @@
         "lon": 168.34866230137698,
         "lat": 9.910558954852977
       },
-      "n": 11814,
+      "n": 11823,
       "initialConnected": 31,
       "trunks": 31,
       "routed": 31,
-      "proposed": 318,
-      "active": 318,
+      "proposed": 319,
+      "active": 319,
       "drop": 0,
-      "water": 1303689351766.944,
-      "sediment": 17997653.0472452,
+      "water": 1306364792446.1814,
+      "sediment": 18020875.69492167,
       "margin": 5.684341886080802e-14,
       "estuaries": {
         "outlets": 0,
@@ -1308,23 +1308,23 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 1.2104946714706296e-15,
+      "rainError": 4.9900817021423e-15,
       "connected": 31,
       "incoming": 2,
       "arrived": 2,
-      "q": 41311.42127696993,
-      "linked": 41311.42127696993,
+      "q": 41396.20102234481,
+      "linked": 41396.20102234481,
       "main": {
-        "q": 41311.41894708512,
+        "q": 41396.198582822675,
         "start": 5,
         "expected": 4,
         "arrived": true,
-        "distance": 1157.5402481653762,
-        "steps": 198,
+        "distance": 1158.4604402897312,
+        "steps": 196,
         "end": 4
       },
-      "waterError": 6.769239064614302e-15,
-      "solidsError": 8.228982568149237e-16
+      "waterError": 7.594345656769281e-15,
+      "solidsError": 2.0546108270365627e-16
     },
     {
       "config": {
@@ -1341,8 +1341,8 @@
       "initialConnected": 13,
       "trunks": 13,
       "routed": 13,
-      "proposed": 279,
-      "active": 279,
+      "proposed": 280,
+      "active": 280,
       "drop": 0,
       "water": 133530830914.44351,
       "sediment": 4510816.771360963,
@@ -1350,20 +1350,20 @@
       "estuaries": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 16537.450898208575,
+        "flux": 16484.797764480176,
         "disconnected": 0,
         "peak": 0
       },
       "inlets": {
         "outlets": 6,
         "linked": 6,
-        "protected": 47,
-        "lowered": 13,
-        "volume": 29709192948.213097,
+        "protected": 46,
+        "lowered": 12,
+        "volume": 29260777151.018196,
         "maxCut": 89.95715921090978,
         "resampled": 0
       },
-      "rainError": 1.0012423772728726e-15,
+      "rainError": 2.002484754545745e-15,
       "connected": 13,
       "incoming": 1,
       "arrived": 1,
@@ -1378,8 +1378,8 @@
         "steps": 7,
         "end": 432
       },
-      "waterError": 3.6354305924408274e-16,
-      "solidsError": 1.3174245782750467e-15
+      "waterError": 1.1827865798862296e-15,
+      "solidsError": 9.347244293110477e-16
     },
     {
       "config": {
@@ -1396,11 +1396,11 @@
       "initialConnected": 81,
       "trunks": 81,
       "routed": 81,
-      "proposed": 762,
-      "active": 762,
+      "proposed": 761,
+      "active": 761,
       "drop": 0,
-      "water": 208451592980.86032,
-      "sediment": 17116555.25246145,
+      "water": 208026401120.8595,
+      "sediment": 17018843.32727408,
       "margin": 1.1368683772161603e-13,
       "estuaries": {
         "outlets": 0,
@@ -1418,14 +1418,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 2.1509744777799718e-15,
+      "rainError": 1.7237667716693839e-15,
       "connected": 81,
       "incoming": 13,
       "arrived": 13,
-      "q": 6585.674578113273,
-      "linked": 6585.674578113273,
+      "q": 6572.250903574163,
+      "linked": 6572.250903574163,
       "main": {
-        "q": 2377.106969261298,
+        "q": 2371.891639654532,
         "start": 15,
         "expected": 5,
         "arrived": true,
@@ -1433,8 +1433,8 @@
         "steps": 213,
         "end": 5
       },
-      "waterError": 3.420017028363342e-16,
-      "solidsError": 4.116502164684309e-15
+      "waterError": 5.107641693335339e-15,
+      "solidsError": 2.6843413609517906e-15
     },
     {
       "config": {
@@ -1451,11 +1451,11 @@
       "initialConnected": 66,
       "trunks": 66,
       "routed": 66,
-      "proposed": 645,
-      "active": 645,
+      "proposed": 643,
+      "active": 643,
       "drop": 0,
-      "water": 202397718392.91968,
-      "sediment": 15960692.63099135,
+      "water": 201870221989.5883,
+      "sediment": 15931158.339093508,
       "margin": 1.1368683772161603e-13,
       "estuaries": {
         "outlets": 0,
@@ -1473,14 +1473,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 2.124409070387686e-15,
+      "rainError": 7.166421875758334e-15,
       "connected": 66,
       "incoming": 8,
       "arrived": 8,
-      "q": 6413.357086026865,
-      "linked": 6413.357086026865,
+      "q": 6396.643228087597,
+      "linked": 6396.643228087597,
       "main": {
-        "q": 3893.710263810913,
+        "q": 3885.0310573865854,
         "start": 11,
         "expected": 4,
         "arrived": true,
@@ -1488,8 +1488,8 @@
         "steps": 209,
         "end": 4
       },
-      "waterError": 1.943322726394373e-15,
-      "solidsError": 3.2352558850789204e-15
+      "waterError": 5.031632141734977e-16,
+      "solidsError": 1.485306703543585e-15
     },
     {
       "config": {
@@ -1509,8 +1509,8 @@
       "proposed": 465,
       "active": 465,
       "drop": 0,
-      "water": 202353368236.24484,
-      "sediment": 15957203.698627323,
+      "water": 201825928219.0006,
+      "sediment": 15927685.137783056,
       "margin": 5.684341886080802e-14,
       "estuaries": {
         "outlets": 0,
@@ -1528,23 +1528,23 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 4.867193242248994e-15,
+      "rainError": 1.1248205840753352e-15,
       "connected": 46,
       "incoming": 4,
       "arrived": 4,
-      "q": 6412.190515519735,
-      "linked": 6412.190515519735,
+      "q": 6395.476952490194,
+      "linked": 6395.476952490194,
       "main": {
-        "q": 3893.800179091551,
+        "q": 3885.1069138812786,
         "start": 8,
         "expected": 4,
         "arrived": true,
-        "distance": 1565.1011637933793,
+        "distance": 1564.9147551632495,
         "steps": 234,
         "end": 4
       },
-      "waterError": 4.21899481406435e-15,
-      "solidsError": 2.192510700039472e-15
+      "waterError": 1.4484134243283299e-15,
+      "solidsError": 2.1965274485947546e-15
     },
     {
       "config": {
@@ -1570,7 +1570,7 @@
       "estuaries": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 17468.598424880347,
+        "flux": 17431.689489302877,
         "disconnected": 0,
         "peak": 0
       },
@@ -1578,12 +1578,12 @@
         "outlets": 5,
         "linked": 5,
         "protected": 40,
-        "lowered": 8,
-        "volume": 21778942644.45357,
+        "lowered": 7,
+        "volume": 19378899067.77547,
         "maxCut": 89.3063414337107,
         "resampled": 0
       },
-      "rainError": 1.2058851739623132e-14,
+      "rainError": 5.54429965040144e-16,
       "connected": 17,
       "incoming": 2,
       "arrived": 2,
@@ -1594,12 +1594,12 @@
         "start": 8,
         "expected": 435,
         "arrived": true,
-        "distance": 636705.5621142298,
+        "distance": 635373.2336003372,
         "steps": 93,
         "end": 435
       },
-      "waterError": 1.5944582058835098e-15,
-      "solidsError": 3.007573092404922e-15
+      "waterError": 2.4111412450662057e-15,
+      "solidsError": 4.801380827835794e-15
     },
     {
       "config": {
@@ -1616,16 +1616,16 @@
       "initialConnected": 46,
       "trunks": 46,
       "routed": 46,
-      "proposed": 475,
-      "active": 475,
+      "proposed": 474,
+      "active": 474,
       "drop": 0,
-      "water": 376239492094.862,
-      "sediment": 18115206.661778025,
+      "water": 375171053680.7936,
+      "sediment": 18087494.221840072,
       "margin": 2.2737367544323206e-13,
       "estuaries": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 11926.908966095158,
+        "flux": 11892.982040863813,
         "disconnected": 0,
         "peak": 0
       },
@@ -1633,19 +1633,19 @@
         "outlets": 1,
         "linked": 1,
         "protected": 10,
-        "lowered": 8,
-        "volume": 39647599.10999338,
-        "maxCut": 9.017184333929285,
+        "lowered": 7,
+        "volume": 35462827.41016283,
+        "maxCut": 9.01718221821769,
         "resampled": 0
       },
-      "rainError": 4.405649974575557e-15,
+      "rainError": 1.762118824545051e-15,
       "connected": 46,
       "incoming": 6,
       "arrived": 6,
-      "q": 11914.632783162895,
-      "linked": 11914.632783162895,
+      "q": 11880.774904560014,
+      "linked": 11880.774904560014,
       "main": {
-        "q": 11751.928868128292,
+        "q": 11718.051312090616,
         "start": 4,
         "expected": 430,
         "arrived": true,
@@ -1653,8 +1653,8 @@
         "steps": 172,
         "end": 430
       },
-      "waterError": 2.2024838772123067e-15,
-      "solidsError": 1.1616177064420667e-15
+      "waterError": 3.921820467143055e-15,
+      "solidsError": 2.625571023915172e-15
     },
     {
       "config": {
@@ -1671,11 +1671,11 @@
       "initialConnected": 60,
       "trunks": 60,
       "routed": 60,
-      "proposed": 532,
-      "active": 532,
+      "proposed": 530,
+      "active": 530,
       "drop": 0,
-      "water": 376287559759.47485,
-      "sediment": 18074394.680098526,
+      "water": 375221810643.4143,
+      "sediment": 18045600.439530138,
       "margin": 2.842170943040401e-14,
       "estuaries": {
         "outlets": 0,
@@ -1693,14 +1693,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 6.152327951542889e-15,
+      "rainError": 1.495370300409233e-14,
       "connected": 60,
       "incoming": 5,
       "arrived": 5,
-      "q": 11923.777399562028,
-      "linked": 11923.777399562028,
+      "q": 11890.005814800787,
+      "linked": 11890.005814800787,
       "main": {
-        "q": 11752.873246253896,
+        "q": 11719.037226269873,
         "start": 7,
         "expected": 4,
         "arrived": true,
@@ -1708,8 +1708,8 @@
         "steps": 202,
         "end": 4
       },
-      "waterError": 4.866956447875477e-15,
-      "solidsError": 2.227339382163433e-15
+      "waterError": 7.611810687992113e-15,
+      "solidsError": 1.6723822697759353e-15
     },
     {
       "config": {
@@ -1729,8 +1729,8 @@
       "proposed": 472,
       "active": 472,
       "drop": 0,
-      "water": 376285054774.6448,
-      "sediment": 18071035.516659543,
+      "water": 375219353011.53516,
+      "sediment": 18042241.633214947,
       "margin": 0,
       "estuaries": {
         "outlets": 0,
@@ -1748,14 +1748,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 4.12293848004803e-16,
+      "rainError": 1.2364547519479624e-15,
       "connected": 49,
       "incoming": 4,
       "arrived": 4,
-      "q": 11923.753168597026,
-      "linked": 11923.753168597026,
+      "q": 11889.98311705439,
+      "linked": 11889.98311705439,
       "main": {
-        "q": 11752.884481613879,
+        "q": 11719.049464743533,
         "start": 5,
         "expected": 4,
         "arrived": true,
@@ -1763,8 +1763,8 @@
         "steps": 194,
         "end": 4
       },
-      "waterError": 2.403570738565829e-15,
-      "solidsError": 1.1743692296069044e-15
+      "waterError": 1.7445390381462947e-15,
+      "solidsError": 2.1562723920250712e-15
     },
     {
       "config": {
@@ -1789,7 +1789,7 @@
       "estuaries": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 21579.95579258758,
+        "flux": 21621.400413889758,
         "disconnected": 0,
         "peak": 0
       },
@@ -1802,7 +1802,7 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 6.657650641948812e-16,
+      "rainError": 1.9972951925846436e-15,
       "connected": 12,
       "incoming": 2,
       "arrived": 2,
@@ -1817,8 +1817,8 @@
         "steps": 157,
         "end": 432
       },
-      "waterError": 2.0139812599376656e-15,
-      "solidsError": 3.7624353123364014e-15
+      "waterError": 4.8736330348195975e-15,
+      "solidsError": 2.5136029972350373e-15
     },
     {
       "config": {
@@ -1830,15 +1830,15 @@
         "lon": -82.00388785202517,
         "lat": 9.773183258627906
       },
-      "n": 11789,
+      "n": 11790,
       "initialConnected": 28,
       "trunks": 28,
       "routed": 28,
       "proposed": 333,
       "active": 333,
       "drop": 0,
-      "water": 660326979105.4545,
-      "sediment": 12246108.575945785,
+      "water": 660477717410.2628,
+      "sediment": 12246289.80219025,
       "margin": 5.684341886080802e-14,
       "estuaries": {
         "outlets": 0,
@@ -1856,14 +1856,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 7.741305701846113e-15,
+      "rainError": 5.39987902760031e-15,
       "connected": 28,
       "incoming": 2,
       "arrived": 2,
-      "q": 20920.737421598184,
-      "linked": 20920.737421598184,
+      "q": 20925.50064120837,
+      "linked": 20925.50064120837,
       "main": {
-        "q": 20916.272313801237,
+        "q": 20921.033276161947,
         "start": 9,
         "expected": 8,
         "arrived": true,
@@ -1871,8 +1871,8 @@
         "steps": 225,
         "end": 8
       },
-      "waterError": 7.070171969158949e-15,
-      "solidsError": 2.018961912376678e-15
+      "waterError": 6.358856944232557e-15,
+      "solidsError": 3.3647987942596245e-16
     },
     {
       "config": {
@@ -1884,15 +1884,15 @@
         "lon": -82.00388785202517,
         "lat": 9.773183258627906
       },
-      "n": 11790,
+      "n": 11786,
       "initialConnected": 28,
       "trunks": 28,
       "routed": 28,
-      "proposed": 324,
-      "active": 324,
+      "proposed": 326,
+      "active": 326,
       "drop": 0,
-      "water": 660070357568.3618,
-      "sediment": 12243235.424932882,
+      "water": 660220604950.1992,
+      "sediment": 12243853.544647953,
       "margin": 5.684341886080802e-14,
       "estuaries": {
         "outlets": 0,
@@ -1910,23 +1910,23 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 3.0786772649871497e-15,
+      "rainError": 4.615988194059058e-15,
       "connected": 28,
       "incoming": 1,
       "arrived": 1,
-      "q": 20916.32826014082,
-      "linked": 20916.32826014082,
+      "q": 20921.089272562087,
+      "linked": 20921.089272562087,
       "main": {
-        "q": 20916.32826014082,
+        "q": 20921.089272562087,
         "start": 7,
         "expected": 6,
         "arrived": true,
-        "distance": 12816.365980132383,
-        "steps": 209,
+        "distance": 12822.001253190623,
+        "steps": 216,
         "end": 6
       },
-      "waterError": 6.4674774330480974e-15,
-      "solidsError": 5.109482148387262e-16
+      "waterError": 3.969610590534573e-15,
+      "solidsError": 5.109262293053301e-16
     },
     {
       "config": {
@@ -1938,15 +1938,15 @@
         "lon": -82.00388785202517,
         "lat": 9.773183258627906
       },
-      "n": 11787,
-      "initialConnected": 22,
-      "trunks": 22,
-      "routed": 22,
-      "proposed": 239,
-      "active": 239,
+      "n": 11783,
+      "initialConnected": 21,
+      "trunks": 21,
+      "routed": 21,
+      "proposed": 241,
+      "active": 241,
       "drop": 0,
-      "water": 660069141762.8477,
-      "sediment": 12243130.237893704,
+      "water": 660219388298.6718,
+      "sediment": 12243748.313266538,
       "margin": 5.684341886080802e-14,
       "estuaries": {
         "outlets": 0,
@@ -1964,23 +1964,23 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 1.5299958294915523e-15,
-      "connected": 22,
+      "rainError": 2.621658297343204e-15,
+      "connected": 21,
       "incoming": 1,
       "arrived": 1,
-      "q": 20916.328805318175,
-      "linked": 20916.328805318175,
+      "q": 20921.089823538678,
+      "linked": 20921.089823538678,
       "main": {
-        "q": 20916.328805318175,
+        "q": 20921.089823538678,
         "start": 5,
         "expected": 4,
         "arrived": true,
-        "distance": 1258.9263993615543,
-        "steps": 239,
+        "distance": 1233.2179587405278,
+        "steps": 241,
         "end": 4
       },
-      "waterError": 5.2961533788053144e-15,
-      "solidsError": 1.3451154382871034e-15
+      "waterError": 1.3993808787673483e-15,
+      "solidsError": 5.977994776646061e-16
     },
     {
       "config": {
@@ -1996,8 +1996,8 @@
       "initialConnected": 13,
       "trunks": 13,
       "routed": 13,
-      "proposed": 369,
-      "active": 369,
+      "proposed": 370,
+      "active": 370,
       "drop": 0,
       "water": 250497865667.07208,
       "sediment": 2788017.1514417008,
@@ -2005,7 +2005,7 @@
       "estuaries": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 12073.22929266709,
+        "flux": 12216.396859581071,
         "disconnected": 0,
         "peak": 0
       },
@@ -2018,7 +2018,7 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 5.498686623743551e-15,
+      "rainError": 3.9521810108156775e-15,
       "connected": 13,
       "incoming": 4,
       "arrived": 4,
@@ -2033,8 +2033,8 @@
         "steps": 126,
         "end": 433
       },
-      "waterError": 1.801312808359938e-15,
-      "solidsError": 5.914213651098192e-15
+      "waterError": 3.167830130266876e-15,
+      "solidsError": 4.794428230749803e-15
     },
     {
       "config": {
@@ -2050,12 +2050,12 @@
       "initialConnected": 104,
       "trunks": 104,
       "routed": 104,
-      "proposed": 1031,
-      "active": 1031,
+      "proposed": 1030,
+      "active": 1030,
       "drop": 0,
-      "water": 289875542270.7873,
-      "sediment": 4293584.411342718,
-      "margin": 5.684341886080802e-14,
+      "water": 293578241257.07196,
+      "sediment": 4377172.653042446,
+      "margin": 2.842170943040401e-14,
       "estuaries": {
         "outlets": 0,
         "isolated": 0,
@@ -2072,14 +2072,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 6.077244259299435e-15,
+      "rainError": 1.1912189489894912e-16,
       "connected": 104,
       "incoming": 8,
       "arrived": 8,
-      "q": 9175.838163559389,
-      "linked": 9175.838163559389,
+      "q": 9293.16501718783,
+      "linked": 9293.16501718783,
       "main": {
-        "q": 4805.824663062683,
+        "q": 4916.973306796206,
         "start": 18,
         "expected": 4,
         "arrived": true,
@@ -2087,8 +2087,8 @@
         "steps": 186,
         "end": 4
       },
-      "waterError": 4.375385553516477e-15,
-      "solidsError": 2.8411787162608202e-15
+      "waterError": 1.1287217114623502e-14,
+      "solidsError": 1.1038920555514018e-15
     },
     {
       "config": {
@@ -2107,8 +2107,8 @@
       "proposed": 620,
       "active": 620,
       "drop": 0,
-      "water": 289452249434.90094,
-      "sediment": 4259075.87859638,
+      "water": 293246450499.0545,
+      "sediment": 4343401.769352402,
       "margin": 2.842170943040401e-14,
       "estuaries": {
         "outlets": 0,
@@ -2126,14 +2126,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 6.3167390313190294e-15,
+      "rainError": 1.2071728216393505e-14,
       "connected": 57,
       "incoming": 4,
       "arrived": 4,
-      "q": 9172.042211529219,
-      "linked": 9172.042211529219,
+      "q": 9292.273103567106,
+      "linked": 9292.273103567106,
       "main": {
-        "q": 4839.345497959825,
+        "q": 4952.88086814245,
         "start": 8,
         "expected": 4,
         "arrived": true,
@@ -2141,8 +2141,8 @@
         "steps": 208,
         "end": 4
       },
-      "waterError": 1.1895496538264774e-16,
-      "solidsError": 9.304366401721742e-16
+      "waterError": 5.244286841621835e-15,
+      "solidsError": 5.21787730014418e-16
     },
     {
       "config": {
@@ -2155,14 +2155,14 @@
         "lat": 3.463440692816415
       },
       "n": 11879,
-      "initialConnected": 58,
-      "trunks": 58,
-      "routed": 58,
-      "proposed": 591,
-      "active": 591,
+      "initialConnected": 57,
+      "trunks": 57,
+      "routed": 57,
+      "proposed": 578,
+      "active": 578,
       "drop": 0,
-      "water": 289464749441.2714,
-      "sediment": 4258944.807659724,
+      "water": 293258982142.7871,
+      "sediment": 4343270.976516564,
       "margin": 2.842170943040401e-14,
       "estuaries": {
         "outlets": 0,
@@ -2180,23 +2180,23 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 4.108982351132868e-15,
-      "connected": 58,
-      "incoming": 5,
-      "arrived": 5,
-      "q": 9172.581757318298,
-      "linked": 9172.581757318298,
+      "rainError": 0,
+      "connected": 57,
+      "incoming": 4,
+      "arrived": 4,
+      "q": 9292.813724436615,
+      "linked": 9292.813724436615,
       "main": {
-        "q": 4841.182881226612,
-        "start": 11,
-        "expected": 7,
+        "q": 4954.7213390835495,
+        "start": 10,
+        "expected": 6,
         "arrived": true,
-        "distance": 1450.8472268193361,
+        "distance": 1450.1114036431973,
         "steps": 205,
-        "end": 7
+        "end": 6
       },
-      "waterError": 8.663056519009877e-15,
-      "solidsError": 2.1727694038161167e-16
+      "waterError": 6.621865162350511e-15,
+      "solidsError": 1.4915897604773688e-15
     },
     {
       "config": {
@@ -2221,7 +2221,7 @@
       "estuaries": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 23327.603839120693,
+        "flux": 24013.109015228525,
         "disconnected": 0,
         "peak": 0
       },
@@ -2234,7 +2234,7 @@
         "maxCut": 51.74458911125435,
         "resampled": 0
       },
-      "rainError": 3.1536879604234386e-15,
+      "rainError": 3.2970374131699584e-15,
       "connected": 18,
       "incoming": 4,
       "arrived": 4,
@@ -2249,8 +2249,8 @@
         "steps": 143,
         "end": 435
       },
-      "waterError": 2.914262706375268e-16,
-      "solidsError": 2.5023158719123084e-15
+      "waterError": 3.6810513111258464e-15,
+      "solidsError": 1.5655704995405862e-15
     },
     {
       "config": {
@@ -2269,8 +2269,8 @@
       "proposed": 1414,
       "active": 1414,
       "drop": 0,
-      "water": 578758768497.0481,
-      "sediment": 17765352.372664012,
+      "water": 599935137930.6832,
+      "sediment": 18969653.197410107,
       "margin": 5.684341886080802e-14,
       "estuaries": {
         "outlets": 0,
@@ -2288,14 +2288,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 5.586333275707137e-15,
+      "rainError": 7.232908987197977e-15,
       "connected": 142,
       "incoming": 16,
       "arrived": 16,
-      "q": 18330.223305814638,
-      "linked": 18330.223305814638,
+      "q": 19001.246073868588,
+      "linked": 19001.246073868588,
       "main": {
-        "q": 17870.107153091256,
+        "q": 18540.237954062137,
         "start": 16,
         "expected": 4,
         "arrived": true,
@@ -2303,8 +2303,8 @@
         "steps": 161,
         "end": 4
       },
-      "waterError": 6.680969407333628e-15,
-      "solidsError": 3.704596389686807e-16
+      "waterError": 9.95611435298501e-16,
+      "solidsError": 2.3547808627724393e-16
     },
     {
       "config": {
@@ -2320,11 +2320,11 @@
       "initialConnected": 96,
       "trunks": 96,
       "routed": 96,
-      "proposed": 1043,
-      "active": 1043,
+      "proposed": 1042,
+      "active": 1042,
       "drop": 0,
-      "water": 577263807900.2258,
-      "sediment": 17515433.786456637,
+      "water": 598448108893.4175,
+      "sediment": 18719470.09077882,
       "margin": 2.842170943040401e-14,
       "estuaries": {
         "outlets": 0,
@@ -2342,14 +2342,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 1.449617569880639e-14,
+      "rainError": 6.472751993504184e-15,
       "connected": 96,
       "incoming": 18,
       "arrived": 18,
-      "q": 18292.068603699867,
-      "linked": 18292.068603699867,
+      "q": 18963.357880888347,
+      "linked": 18963.357880888347,
       "main": {
-        "q": 18277.18075406474,
+        "q": 18948.433885714378,
         "start": 12,
         "expected": 4,
         "arrived": true,
@@ -2357,8 +2357,8 @@
         "steps": 165,
         "end": 4
       },
-      "waterError": 6.5087431687084015e-15,
-      "solidsError": 2.053012575132974e-15
+      "waterError": 9.837792990730538e-15,
+      "solidsError": 7.2303241724579e-16
     },
     {
       "config": {
@@ -2377,8 +2377,8 @@
       "proposed": 596,
       "active": 596,
       "drop": 0,
-      "water": 576999931533.0623,
-      "sediment": 17510833.86886661,
+      "water": 598183232690.1005,
+      "sediment": 18714862.58831424,
       "margin": 2.842170943040401e-14,
       "estuaries": {
         "outlets": 0,
@@ -2396,14 +2396,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 6.588500360232031e-15,
+      "rainError": 2.954479123968496e-15,
       "connected": 52,
       "incoming": 7,
       "arrived": 7,
-      "q": 18284.022233591048,
-      "linked": 18284.022233591048,
+      "q": 18955.280535901868,
+      "linked": 18955.280535901868,
       "main": {
-        "q": 18279.045284420143,
+        "q": 18950.288868981715,
         "start": 12,
         "expected": 7,
         "arrived": true,
@@ -2411,8 +2411,8 @@
         "steps": 197,
         "end": 7
       },
-      "waterError": 6.5598970272136854e-15,
-      "solidsError": 2.321950227674517e-15
+      "waterError": 5.525785193654321e-15,
+      "solidsError": 1.778445077369634e-15
     },
     {
       "config": {
@@ -2428,8 +2428,8 @@
       "initialConnected": 17,
       "trunks": 17,
       "routed": 17,
-      "proposed": 368,
-      "active": 368,
+      "proposed": 367,
+      "active": 367,
       "drop": 0,
       "water": 114124501070.99358,
       "sediment": 1157050.552581284,
@@ -2437,7 +2437,7 @@
       "estuaries": {
         "outlets": 7,
         "isolated": 0,
-        "flux": 17682.59715684462,
+        "flux": 17667.0065831638,
         "disconnected": 0,
         "peak": 0
       },
@@ -2445,12 +2445,12 @@
         "outlets": 7,
         "linked": 7,
         "protected": 40,
-        "lowered": 5,
-        "volume": 7807637653.310975,
+        "lowered": 4,
+        "volume": 7643975320.714597,
         "maxCut": 76.98129020316362,
         "resampled": 0
       },
-      "rainError": 8.97561956721693e-16,
+      "rainError": 6.731714675412698e-16,
       "connected": 17,
       "incoming": 2,
       "arrived": 2,
@@ -2461,12 +2461,12 @@
         "start": 6,
         "expected": 441,
         "arrived": true,
-        "distance": 399895.1182493288,
-        "steps": 54,
+        "distance": 397151.6051113,
+        "steps": 53,
         "end": 441
       },
-      "waterError": 3.495006946507643e-15,
-      "solidsError": 1.8108272854056484e-15
+      "waterError": 3.526831970130639e-15,
+      "solidsError": 1.0188462125515198e-15
     },
     {
       "config": {
@@ -2482,12 +2482,12 @@
       "initialConnected": 215,
       "trunks": 215,
       "routed": 215,
-      "proposed": 1914,
-      "active": 1914,
+      "proposed": 1915,
+      "active": 1915,
       "drop": 0,
-      "water": 295777875218.76465,
-      "sediment": 13365425.243206607,
-      "margin": 5.684341886080802e-14,
+      "water": 295938583808.677,
+      "sediment": 13369088.911050329,
+      "margin": 2.842170943040401e-14,
       "estuaries": {
         "outlets": 0,
         "isolated": 0,
@@ -2504,14 +2504,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 4.093580766533816e-15,
+      "rainError": 2.7279026752281355e-16,
       "connected": 215,
       "incoming": 25,
       "arrived": 25,
-      "q": 9366.364574131698,
-      "linked": 9366.364574131698,
+      "q": 9371.455168554445,
+      "linked": 9371.455168554445,
       "main": {
-        "q": 6914.518738982625,
+        "q": 6918.309233538913,
         "start": 16,
         "expected": 5,
         "arrived": true,
@@ -2519,8 +2519,8 @@
         "steps": 174,
         "end": 5
       },
-      "waterError": 1.5213126917976166e-14,
-      "solidsError": 0
+      "waterError": 1.3472653574319962e-14,
+      "solidsError": 7.338280968598783e-16
     },
     {
       "config": {
@@ -2536,11 +2536,11 @@
       "initialConnected": 138,
       "trunks": 138,
       "routed": 138,
-      "proposed": 1432,
-      "active": 1432,
+      "proposed": 1430,
+      "active": 1430,
       "drop": 0,
-      "water": 300532587401.4019,
-      "sediment": 13544315.024016954,
+      "water": 300694765761.2681,
+      "sediment": 13546764.078037767,
       "margin": 1.1368683772161603e-13,
       "estuaries": {
         "outlets": 0,
@@ -2558,14 +2558,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 7.434700763071555e-15,
+      "rainError": 8.557424572339e-15,
       "connected": 138,
       "incoming": 20,
       "arrived": 20,
-      "q": 9523.239039323169,
-      "linked": 9523.239039323169,
+      "q": 9528.378140699211,
+      "linked": 9528.378140699211,
       "main": {
-        "q": 7250.392367898573,
+        "q": 7254.51815612836,
         "start": 11,
         "expected": 4,
         "arrived": true,
@@ -2573,8 +2573,8 @@
         "steps": 188,
         "end": 4
       },
-      "waterError": 3.943576942795285e-15,
-      "solidsError": 3.4592302255907277e-16
+      "waterError": 1.8220403714290928e-15,
+      "solidsError": 1.7293104806746316e-16
     },
     {
       "config": {
@@ -2593,8 +2593,8 @@
       "proposed": 1134,
       "active": 1134,
       "drop": 0,
-      "water": 300137193021.37744,
-      "sediment": 13526438.363277104,
+      "water": 300306430627.44855,
+      "sediment": 13529113.721209632,
       "margin": 1.1368683772161603e-13,
       "estuaries": {
         "outlets": 0,
@@ -2612,14 +2612,14 @@
         "maxCut": 0,
         "resampled": 0
       },
-      "rainError": 5.668460239829078e-15,
+      "rainError": 5.6658963535173074e-15,
       "connected": 102,
       "incoming": 14,
       "arrived": 14,
-      "q": 9510.77203155405,
-      "linked": 9510.77203155405,
+      "q": 9516.134846830533,
+      "linked": 9516.134846830533,
       "main": {
-        "q": 7253.8507698736985,
+        "q": 7257.981715383585,
         "start": 10,
         "expected": 4,
         "arrived": true,
@@ -2627,8 +2627,8 @@
         "steps": 179,
         "end": 4
       },
-      "waterError": 2.3603076662732245e-16,
-      "solidsError": 2.8849117905266986e-15
+      "waterError": 1.6413282555656155e-15,
+      "solidsError": 1.64819587196878e-15
     }
   ]
 }

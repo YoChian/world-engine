@@ -35,7 +35,7 @@
     {
       "level": 4,
       "windows": 36,
-      "outlets": 106,
+      "outlets": 108,
       "isolated": 0,
       "failedWindows": 0,
       "failedSteps": 0,
@@ -57,21 +57,21 @@
         "linked": 7,
         "protected": 69,
         "lowered": 6,
-        "volume": 2333639030.2451067,
+        "volume": 2333635653.3825426,
         "maxCut": 52.04538874614131,
         "resampled": 0
       },
       "initial": {
         "outlets": 7,
         "isolated": 0,
-        "flux": 38638.927215661475,
+        "flux": 38638.5079572017,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 7,
         "isolated": 0,
-        "flux": 38639.80796442185,
+        "flux": 38633.5813538841,
         "disconnected": 0,
         "peak": 0
       },
@@ -79,8 +79,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 2.053398762789822e-14,
-      "solid": 7.684024269860532e-15
+      "water": 1.784882135802007e-14,
+      "solid": 1.408162975805935e-14
     },
     {
       "seed": 2026,
@@ -95,21 +95,21 @@
         "linked": 3,
         "protected": 86,
         "lowered": 1,
-        "volume": 527319.7341068465,
-        "maxCut": 2.5209900140263812,
+        "volume": 527321.8179537809,
+        "maxCut": 2.520999976402095,
         "resampled": 0
       },
       "initial": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 36662.608035749196,
+        "flux": 36633.0231157635,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 36659.40225810006,
+        "flux": 36629.853014156935,
         "disconnected": 0,
         "peak": 0
       },
@@ -117,8 +117,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 2.4946715179893013e-14,
-      "solid": 1.7642204019651133e-14
+      "water": 1.8858184814514917e-14,
+      "solid": 1.1289324911536842e-14
     },
     {
       "seed": 2026,
@@ -140,14 +140,14 @@
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 36631.494559110804,
+        "flux": 36602.39473036402,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 36631.41596203575,
+        "flux": 36602.29711526869,
         "disconnected": 0,
         "peak": 0
       },
@@ -155,8 +155,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.920263662164706e-14,
-      "solid": 1.306370411145097e-14
+      "water": 2.511296556358364e-14,
+      "solid": 8.529957926473777e-15
     },
     {
       "seed": 2026,
@@ -171,21 +171,21 @@
         "linked": 3,
         "protected": 152,
         "lowered": 5,
-        "volume": 7.595185824671061,
-        "maxCut": 0.09480263487795355,
+        "volume": 7.595205008849491,
+        "maxCut": 0.09480263799263185,
         "resampled": 0
       },
       "initial": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 36631.409021310865,
+        "flux": 36602.289902224016,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 36631.408167973495,
+        "flux": 36602.28905934837,
         "disconnected": 0,
         "peak": 0
       },
@@ -193,8 +193,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.944611296818937e-14,
-      "solid": 7.0394197973664206e-15
+      "water": 3.1192369189528945e-14,
+      "solid": 7.91862205994578e-15
     },
     {
       "seed": 1297,
@@ -216,14 +216,14 @@
       "initial": {
         "outlets": 12,
         "isolated": 0,
-        "flux": 18292.92583911069,
+        "flux": 18306.23300605384,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 12,
         "isolated": 0,
-        "flux": 18781.91131999354,
+        "flux": 18797.258094698802,
         "disconnected": 0,
         "peak": 0
       },
@@ -231,8 +231,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.1408103945047075e-14,
-      "solid": 8.763489923122311e-15
+      "water": 7.376717057390466e-15,
+      "solid": 6.945289965332757e-15
     },
     {
       "seed": 1297,
@@ -254,14 +254,14 @@
       "initial": {
         "outlets": 11,
         "isolated": 0,
-        "flux": 12622.237679640002,
+        "flux": 12634.283224236051,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 11,
         "isolated": 0,
-        "flux": 12620.752239780913,
+        "flux": 12632.663302149662,
         "disconnected": 0,
         "peak": 0
       },
@@ -269,8 +269,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.8842525789649446e-14,
-      "solid": 3.991230773296563e-15
+      "water": 1.5790408785151414e-14,
+      "solid": 1.0556900919678737e-14
     },
     {
       "seed": 1297,
@@ -285,21 +285,21 @@
         "linked": 9,
         "protected": 290,
         "lowered": 4,
-        "volume": 622.1435756057942,
-        "maxCut": 0.22339312080748924,
+        "volume": 621.6352570844582,
+        "maxCut": 0.2233381889132346,
         "resampled": 0
       },
       "initial": {
         "outlets": 9,
         "isolated": 0,
-        "flux": 11412.446966633577,
+        "flux": 11423.3110662309,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 9,
         "isolated": 0,
-        "flux": 11412.221496075943,
+        "flux": 11423.051522493759,
         "disconnected": 0,
         "peak": 0
       },
@@ -307,8 +307,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 2.954212199345799e-14,
-      "solid": 6.511428753837713e-15
+      "water": 2.3539523516671112e-14,
+      "solid": 3.36944778238659e-15
     },
     {
       "seed": 1297,
@@ -317,27 +317,27 @@
       "level": 4,
       "lon": 75.56360104080845,
       "lat": -6.387193535821244,
-      "n": 28337,
+      "n": 28339,
       "inlets": {
         "outlets": 8,
         "linked": 8,
         "protected": 306,
         "lowered": 25,
-        "volume": 186.2351272708449,
-        "maxCut": 0.7255726449089821,
+        "volume": 186.20302056827273,
+        "maxCut": 0.725568987031042,
         "resampled": 0
       },
       "initial": {
         "outlets": 8,
         "isolated": 0,
-        "flux": 11411.697443008281,
+        "flux": 11422.526033593502,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 8,
         "isolated": 0,
-        "flux": 11411.69654115548,
+        "flux": 11422.5252568793,
         "disconnected": 0,
         "peak": 0
       },
@@ -345,8 +345,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.4087018423318124e-14,
-      "solid": 8.780285349559165e-15
+      "water": 1.937202764704857e-14,
+      "solid": 1.4281641068477015e-14
     },
     {
       "seed": 4718,
@@ -368,14 +368,14 @@
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 17369.62504660465,
+        "flux": 17371.292414550713,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 17230.452300116634,
+        "flux": 17191.82995973604,
         "disconnected": 0,
         "peak": 0
       },
@@ -383,8 +383,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.5623238343818937e-14,
-      "solid": 1.1878978440866175e-14
+      "water": 2.8177983168132004e-14,
+      "solid": 8.00311838384457e-15
     },
     {
       "seed": 4718,
@@ -406,14 +406,14 @@
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 17234.70446619444,
+        "flux": 17196.082964108085,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 17234.61595012629,
+        "flux": 17195.986711392583,
         "disconnected": 0,
         "peak": 0
       },
@@ -421,8 +421,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.2957782472909818e-14,
-      "solid": 2.083441084788105e-14
+      "water": 1.3856962057115669e-14,
+      "solid": 1.5419269031282896e-14
     },
     {
       "seed": 4718,
@@ -444,14 +444,14 @@
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 17230.3101720129,
+        "flux": 17191.695310532556,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 17230.27295911764,
+        "flux": 17191.65355424678,
         "disconnected": 0,
         "peak": 0
       },
@@ -459,8 +459,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.1289876610756349e-14,
-      "solid": 6.7447984110800695e-15
+      "water": 9.80078091678761e-15,
+      "solid": 1.1993551974043678e-14
     },
     {
       "seed": 4718,
@@ -482,14 +482,14 @@
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 17230.26897928519,
+        "flux": 17191.64937817374,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 17230.26897788245,
+        "flux": 17191.649376690824,
         "disconnected": 0,
         "peak": 0
       },
@@ -497,8 +497,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 6.9462454791822175e-15,
-      "solid": 2.603280943603644e-14
+      "water": 4.115737028937143e-15,
+      "solid": 2.9746394356124325e-14
     },
     {
       "seed": 8801,
@@ -512,22 +512,22 @@
         "outlets": 13,
         "linked": 13,
         "protected": 85,
-        "lowered": 4,
-        "volume": 2719778598.206024,
-        "maxCut": 43.56973916266489,
+        "lowered": 3,
+        "volume": 1751378329.045412,
+        "maxCut": 43.569739127734096,
         "resampled": 0
       },
       "initial": {
         "outlets": 13,
         "isolated": 0,
-        "flux": 18485.329673771277,
+        "flux": 18476.851049096367,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 13,
         "isolated": 0,
-        "flux": 18188.310083757984,
+        "flux": 18201.983789672016,
         "disconnected": 0,
         "peak": 0
       },
@@ -535,8 +535,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.2667009024140804e-14,
-      "solid": 1.2443634847183991e-14
+      "water": 1.1845516193028954e-14,
+      "solid": 1.0292304091039333e-14
     },
     {
       "seed": 8801,
@@ -551,21 +551,21 @@
         "linked": 6,
         "protected": 159,
         "lowered": 2,
-        "volume": 1852404.3474339086,
-        "maxCut": 5.633915063249333,
+        "volume": 1852412.7654616581,
+        "maxCut": 5.633937552769453,
         "resampled": 0
       },
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 15119.496294994364,
+        "flux": 15149.963559357606,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 15118.308750682936,
+        "flux": 15147.66830932846,
         "disconnected": 0,
         "peak": 0
       },
@@ -573,8 +573,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.3898201956848239e-14,
-      "solid": 7.803827523881402e-15
+      "water": 1.0222840189661234e-14,
+      "solid": 1.01312438426989e-14
     },
     {
       "seed": 8801,
@@ -589,21 +589,21 @@
         "linked": 2,
         "protected": 85,
         "lowered": 3,
-        "volume": 1113.8553281877744,
-        "maxCut": 0.34640403753191434,
+        "volume": 750.6609956105269,
+        "maxCut": 0.1846904399459845,
         "resampled": 0
       },
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 15006.525500569718,
+        "flux": 15036.302065608565,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 15006.458831795011,
+        "flux": 15036.216713503742,
         "disconnected": 0,
         "peak": 0
       },
@@ -611,8 +611,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.636541426361428e-14,
-      "solid": 7.410923515529645e-15
+      "water": 1.4465805315754564e-14,
+      "solid": 7.707814745123522e-15
     },
     {
       "seed": 8801,
@@ -627,21 +627,21 @@
         "linked": 1,
         "protected": 78,
         "lowered": 11,
-        "volume": 12.775217112812637,
-        "maxCut": 0.10572730444629315,
+        "volume": 12.775212513828956,
+        "maxCut": 0.10572730031175866,
         "resampled": 0
       },
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 15003.463604653609,
+        "flux": 15033.226211533707,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 15003.46341256459,
+        "flux": 15033.226051548952,
         "disconnected": 0,
         "peak": 0
       },
@@ -649,8 +649,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.5019741362023063e-14,
-      "solid": 1.0440938732178235e-14
+      "water": 1.1878830826452145e-14,
+      "solid": 5.486350604403043e-15
     },
     {
       "seed": 46,
@@ -665,21 +665,21 @@
         "linked": 9,
         "protected": 46,
         "lowered": 3,
-        "volume": 7155864727.838104,
+        "volume": 6992322495.6555195,
         "maxCut": 85.83293560607714,
         "resampled": 0
       },
       "initial": {
         "outlets": 9,
         "isolated": 0,
-        "flux": 29879.661854820984,
+        "flux": 28159.921017209574,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 9,
         "isolated": 0,
-        "flux": 30324.620865112236,
+        "flux": 29883.808609038188,
         "disconnected": 0,
         "peak": 0
       },
@@ -687,8 +687,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 9.008060943235983e-15,
-      "solid": 3.606373895655222e-15
+      "water": 7.239543004998656e-15,
+      "solid": 3.736331474227562e-15
     },
     {
       "seed": 46,
@@ -710,14 +710,14 @@
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 21463.85365212236,
+        "flux": 19650.40802290313,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 21462.88057818576,
+        "flux": 19649.552330616752,
         "disconnected": 0,
         "peak": 0
       },
@@ -725,8 +725,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.1706399393584016e-14,
-      "solid": 5.2405760828707835e-15
+      "water": 1.1731521026293072e-14,
+      "solid": 5.881480564545091e-15
     },
     {
       "seed": 46,
@@ -741,21 +741,21 @@
         "linked": 2,
         "protected": 62,
         "lowered": 4,
-        "volume": 17799.44345630116,
-        "maxCut": 0.8689622420637142,
+        "volume": 17803.538983971244,
+        "maxCut": 0.8690891586313589,
         "resampled": 0
       },
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 18387.60327951236,
+        "flux": 16567.318474382322,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 18387.586113165427,
+        "flux": 16567.30226388247,
         "disconnected": 0,
         "peak": 0
       },
@@ -763,8 +763,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 8.096476378035433e-15,
-      "solid": 7.011038520847092e-15
+      "water": 7.362328962635341e-15,
+      "solid": 2.6083969571353913e-15
     },
     {
       "seed": 46,
@@ -773,11 +773,11 @@
       "level": 4,
       "lon": -146.404320122549,
       "lat": 9.657704515509984,
-      "n": 11817,
+      "n": 11819,
       "inlets": {
         "outlets": 1,
         "linked": 1,
-        "protected": 43,
+        "protected": 39,
         "lowered": 0,
         "volume": 0,
         "maxCut": 0,
@@ -786,14 +786,14 @@
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 18387.554153389916,
+        "flux": 16567.270282706224,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 18387.55334746193,
+        "flux": 16567.269502382253,
         "disconnected": 0,
         "peak": 0
       },
@@ -801,8 +801,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.4318812803203137e-14,
-      "solid": 9.123669201943265e-15
+      "water": 8.059257097645356e-15,
+      "solid": 4.326726375912694e-15
     },
     {
       "seed": 2718,
@@ -824,14 +824,14 @@
       "initial": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 18715.049435553818,
+        "flux": 18922.367381080152,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 18656.936090814434,
+        "flux": 18866.344938203627,
         "disconnected": 0,
         "peak": 0
       },
@@ -839,8 +839,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 9.481770010649838e-15,
-      "solid": 7.035897216429498e-15
+      "water": 8.115419119867769e-15,
+      "solid": 6.76870385405482e-15
     },
     {
       "seed": 2718,
@@ -855,21 +855,21 @@
         "linked": 2,
         "protected": 59,
         "lowered": 2,
-        "volume": 3715283.908905343,
-        "maxCut": 3.118780372445655,
+        "volume": 3715295.1414546464,
+        "maxCut": 3.1189634316395844,
         "resampled": 0
       },
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 12115.139460112281,
+        "flux": 12314.005989638354,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 12112.852268803916,
+        "flux": 12311.937416178242,
         "disconnected": 0,
         "peak": 0
       },
@@ -877,8 +877,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.6360887043019842e-14,
-      "solid": 6.612499988523973e-15
+      "water": 1.1891151784407372e-14,
+      "solid": 6.015743585645854e-15
     },
     {
       "seed": 2718,
@@ -893,21 +893,21 @@
         "linked": 4,
         "protected": 77,
         "lowered": 18,
-        "volume": 78116.134685512,
-        "maxCut": 0.8996134450417279,
+        "volume": 78105.03752681188,
+        "maxCut": 0.8996176636210413,
         "resampled": 0
       },
       "initial": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 12004.171480915478,
+        "flux": 12203.453807482158,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 12004.079289206316,
+        "flux": 12203.363097603431,
         "disconnected": 0,
         "peak": 0
       },
@@ -915,8 +915,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.1814305571103568e-14,
-      "solid": 6.393479009738575e-15
+      "water": 1.4986833983622885e-14,
+      "solid": 6.026206060925385e-15
     },
     {
       "seed": 2718,
@@ -931,21 +931,21 @@
         "linked": 2,
         "protected": 79,
         "lowered": 5,
-        "volume": 23.229753505422188,
-        "maxCut": 0.12309990886279394,
+        "volume": 23.231579999515677,
+        "maxCut": 0.12304276992658032,
         "resampled": 0
       },
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 12004.019900443096,
+        "flux": 12203.303336481045,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 12004.019435243792,
+        "flux": 12203.302851112152,
         "disconnected": 0,
         "peak": 0
       },
@@ -953,8 +953,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.1826035430211747e-14,
-      "solid": 2.983295875786925e-15
+      "water": 9.968312285574678e-15,
+      "solid": 5.034908213900741e-15
     },
     {
       "seed": 78898,
@@ -976,14 +976,14 @@
       "initial": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 24477.721132503328,
+        "flux": 24698.47158561481,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 24463.386281963423,
+        "flux": 24681.083532336794,
         "disconnected": 0,
         "peak": 0
       },
@@ -991,8 +991,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 8.95592592308955e-15,
-      "solid": 1.255552441152748e-14
+      "water": 9.076937760617896e-15,
+      "solid": 1.0790348555256609e-14
     },
     {
       "seed": 78898,
@@ -1001,7 +1001,7 @@
       "level": 2,
       "lon": -135.41998403341748,
       "lat": 41.07828397824123,
-      "n": 11762,
+      "n": 11765,
       "inlets": {
         "outlets": 2,
         "linked": 2,
@@ -1014,14 +1014,14 @@
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 23372.041141689435,
+        "flux": 23595.26962452259,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 23369.535143667134,
+        "flux": 23592.08701973695,
         "disconnected": 0,
         "peak": 0
       },
@@ -1029,8 +1029,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.519586285664765e-14,
-      "solid": 4.131174422169656e-15
+      "water": 1.1284519858619362e-14,
+      "solid": 5.7198572230664076e-15
     },
     {
       "seed": 78898,
@@ -1043,7 +1043,7 @@
       "inlets": {
         "outlets": 1,
         "linked": 1,
-        "protected": 46,
+        "protected": 47,
         "lowered": 0,
         "volume": 0,
         "maxCut": 0,
@@ -1052,14 +1052,14 @@
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 23310.498248300606,
+        "flux": 23533.043995526306,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 23310.45392896013,
+        "flux": 23532.96076297599,
         "disconnected": 0,
         "peak": 0
       },
@@ -1067,8 +1067,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.0551085172382106e-14,
-      "solid": 4.336155240394975e-15
+      "water": 1.2147384448256873e-14,
+      "solid": 3.988895414099427e-15
     },
     {
       "seed": 78898,
@@ -1077,27 +1077,27 @@
       "level": 4,
       "lon": -135.41998403341748,
       "lat": 41.07828397824123,
-      "n": 11816,
+      "n": 11821,
       "inlets": {
         "outlets": 2,
         "linked": 2,
-        "protected": 61,
+        "protected": 60,
         "lowered": 7,
-        "volume": 40.971030796533796,
-        "maxCut": 0.13506970998332263,
+        "volume": 38.24793466795011,
+        "maxCut": 0.13505242446785742,
         "resampled": 0
       },
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 23310.467335765883,
+        "flux": 23532.974118165017,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 23310.46730491169,
+        "flux": 23532.974089572435,
         "disconnected": 0,
         "peak": 0
       },
@@ -1105,8 +1105,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.2870196362736551e-14,
-      "solid": 8.88813955764112e-15
+      "water": 1.1504243701497046e-14,
+      "solid": 8.47861442383688e-15
     },
     {
       "seed": 30305,
@@ -1121,21 +1121,21 @@
         "linked": 6,
         "protected": 33,
         "lowered": 1,
-        "volume": 698241076.6485344,
-        "maxCut": 16.70419611618677,
+        "volume": 185078236.90955064,
+        "maxCut": 4.427673005166645,
         "resampled": 0
       },
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 16306.878534092704,
+        "flux": 16340.526137174154,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 16315.323377620101,
+        "flux": 16347.92232161525,
         "disconnected": 0,
         "peak": 0
       },
@@ -1143,8 +1143,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 9.24264897001045e-15,
-      "solid": 5.8378401094987635e-15
+      "water": 8.923114955768041e-15,
+      "solid": 5.228034454801979e-15
     },
     {
       "seed": 30305,
@@ -1159,21 +1159,21 @@
         "linked": 4,
         "protected": 82,
         "lowered": 2,
-        "volume": 2391550.5475417217,
-        "maxCut": 3.8671610434601638,
+        "volume": 2403772.562014926,
+        "maxCut": 3.8776252746288895,
         "resampled": 0
       },
       "initial": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 14865.652301477878,
+        "flux": 14907.363092645543,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 14864.765589878365,
+        "flux": 14906.483357061577,
         "disconnected": 0,
         "peak": 0
       },
@@ -1181,8 +1181,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 7.697182055514588e-15,
-      "solid": 5.3806299994555906e-15
+      "water": 8.082997204800342e-15,
+      "solid": 5.836838821398857e-15
     },
     {
       "seed": 30305,
@@ -1197,21 +1197,21 @@
         "linked": 4,
         "protected": 83,
         "lowered": 1,
-        "volume": 2415.1805635574524,
-        "maxCut": 0.46014966166561555,
+        "volume": 2415.101058593475,
+        "maxCut": 0.46011935157914285,
         "resampled": 0
       },
       "initial": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 14834.797871029756,
+        "flux": 14876.459496676882,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 14834.782705462929,
+        "flux": 14876.44011448625,
         "disconnected": 0,
         "peak": 0
       },
@@ -1219,8 +1219,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.3076690058220073e-14,
-      "solid": 5.907907973305912e-15
+      "water": 9.795820273632359e-15,
+      "solid": 7.031200932941845e-15
     },
     {
       "seed": 30305,
@@ -1242,14 +1242,14 @@
       "initial": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 14834.729130767453,
+        "flux": 14876.385042920265,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 14834.729081864429,
+        "flux": 14876.384689119235,
         "disconnected": 0,
         "peak": 0
       },
@@ -1257,8 +1257,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.011278438874114e-14,
-      "solid": 4.74854640331254e-15
+      "water": 1.0383479377320324e-14,
+      "solid": 9.704742222663813e-15
     },
     {
       "seed": 120220,
@@ -1271,23 +1271,23 @@
       "inlets": {
         "outlets": 5,
         "linked": 5,
-        "protected": 49,
-        "lowered": 5,
-        "volume": 11405672086.0451,
-        "maxCut": 83.55433161456821,
+        "protected": 50,
+        "lowered": 4,
+        "volume": 8320855788.939806,
+        "maxCut": 74.82462447813184,
         "resampled": 0
       },
       "initial": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 24549.639386326944,
+        "flux": 24567.953181196197,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 25153.392618523412,
+        "flux": 25138.041126385782,
         "disconnected": 0,
         "peak": 0
       },
@@ -1295,8 +1295,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.222719203776085e-14,
-      "solid": 5.744448912357804e-15
+      "water": 6.883342734518109e-15,
+      "solid": 5.928607937820524e-15
     },
     {
       "seed": 120220,
@@ -1311,21 +1311,21 @@
         "linked": 9,
         "protected": 183,
         "lowered": 12,
-        "volume": 37410073.720282435,
-        "maxCut": 8.15197501981714,
+        "volume": 37410372.67385112,
+        "maxCut": 8.151986437064778,
         "resampled": 0
       },
       "initial": {
         "outlets": 9,
         "isolated": 0,
-        "flux": 22071.466304017995,
+        "flux": 22057.431666426954,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 9,
         "isolated": 0,
-        "flux": 22069.009163942967,
+        "flux": 22055.176855003065,
         "disconnected": 0,
         "peak": 0
       },
@@ -1333,8 +1333,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 9.976664815871487e-15,
-      "solid": 3.534114019362393e-15
+      "water": 1.2715581605355493e-14,
+      "solid": 5.287403618064422e-15
     },
     {
       "seed": 120220,
@@ -1349,21 +1349,21 @@
         "linked": 6,
         "protected": 86,
         "lowered": 38,
-        "volume": 258367.80986701872,
-        "maxCut": 2.37403622292358,
+        "volume": 253052.02257469625,
+        "maxCut": 2.0040034138031593,
         "resampled": 0
       },
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 21781.406795490668,
+        "flux": 21767.468831407343,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 21781.314377750747,
+        "flux": 21767.376275208022,
         "disconnected": 0,
         "peak": 0
       },
@@ -1371,8 +1371,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.5198642042653323e-14,
-      "solid": 4.45044613745578e-15
+      "water": 1.8878745702333387e-14,
+      "solid": 5.903920801786973e-15
     },
     {
       "seed": 120220,
@@ -1387,21 +1387,21 @@
         "linked": 2,
         "protected": 101,
         "lowered": 14,
-        "volume": 173.38075686125222,
-        "maxCut": 0.14537356195049184,
+        "volume": 173.3865138842089,
+        "maxCut": 0.14537311332354647,
         "resampled": 0
       },
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 21777.682322755416,
+        "flux": 21763.745513647256,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 21777.680843888964,
+        "flux": 21763.743680756346,
         "disconnected": 0,
         "peak": 0
       },
@@ -1409,8 +1409,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.5765059936864942e-14,
-      "solid": 4.478989926784521e-15
+      "water": 1.5225137902970415e-14,
+      "solid": 8.820478725697854e-15
     },
     {
       "seed": 725,
@@ -1432,14 +1432,14 @@
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 16596.09103659885,
+        "flux": 16604.880221046584,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 16567.090791995648,
+        "flux": 16527.763187914883,
         "disconnected": 0,
         "peak": 0
       },
@@ -1447,8 +1447,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.2231105211371234e-14,
-      "solid": 4.822572675204399e-15
+      "water": 1.286678318536259e-14,
+      "solid": 7.513880061363459e-15
     },
     {
       "seed": 725,
@@ -1470,14 +1470,14 @@
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 16398.29926366913,
+        "flux": 16362.071746460066,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 16398.063515041507,
+        "flux": 16361.817734638957,
         "disconnected": 0,
         "peak": 0
       },
@@ -1485,8 +1485,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 6.629432665341297e-15,
-      "solid": 6.756470114966743e-15
+      "water": 7.706157390556355e-15,
+      "solid": 7.196071348616476e-15
     },
     {
       "seed": 725,
@@ -1501,21 +1501,21 @@
         "linked": 1,
         "protected": 55,
         "lowered": 6,
-        "volume": 3530.5112820397962,
-        "maxCut": 0.809175777189997,
+        "volume": 3530.5111063533423,
+        "maxCut": 0.8091757677550411,
         "resampled": 0
       },
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 16398.05642338638,
+        "flux": 16361.810674615743,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 16398.05641829732,
+        "flux": 16361.81066331974,
         "disconnected": 0,
         "peak": 0
       },
@@ -1523,8 +1523,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 8.124414457989588e-15,
-      "solid": 8.110456691820304e-15
+      "water": 6.976051306167086e-15,
+      "solid": 1.173899955737511e-14
     },
     {
       "seed": 725,
@@ -1539,21 +1539,21 @@
         "linked": 1,
         "protected": 56,
         "lowered": 9,
-        "volume": 183.06095810087095,
-        "maxCut": 0.3022394650256743,
+        "volume": 183.06096171352237,
+        "maxCut": 0.3022394690398215,
         "resampled": 0
       },
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 16398.0564180105,
+        "flux": 16361.810663034377,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 16398.056417919914,
+        "flux": 16361.810662942751,
         "disconnected": 0,
         "peak": 0
       },
@@ -1561,8 +1561,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 3.173916790958602e-15,
-      "solid": 1.884782249419096e-14
+      "water": 2.9036279302798056e-15,
+      "solid": 1.2731973826798082e-14
     },
     {
       "seed": 16701,
@@ -1584,14 +1584,14 @@
       "initial": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 18121.144896124104,
+        "flux": 18113.323298612086,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 18146.09173127399,
+        "flux": 18131.16839957835,
         "disconnected": 0,
         "peak": 0
       },
@@ -1599,8 +1599,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.5759792575703958e-14,
-      "solid": 1.2241387580484267e-14
+      "water": 1.2909978416022613e-14,
+      "solid": 1.196650837771004e-14
     },
     {
       "seed": 16701,
@@ -1615,21 +1615,21 @@
         "linked": 2,
         "protected": 58,
         "lowered": 4,
-        "volume": 5119257.607474477,
+        "volume": 5119256.697975486,
         "maxCut": 7.158432184054326,
         "resampled": 0
       },
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 17973.86765774924,
+        "flux": 17959.132602195386,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 17970.05534452494,
+        "flux": 17957.191773948143,
         "disconnected": 0,
         "peak": 0
       },
@@ -1637,8 +1637,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.536045777620311e-14,
-      "solid": 6.40691025487141e-15
+      "water": 1.1406243775131816e-14,
+      "solid": 5.693651870918873e-15
     },
     {
       "seed": 16701,
@@ -1653,21 +1653,21 @@
         "linked": 2,
         "protected": 66,
         "lowered": 6,
-        "volume": 20346.974511760098,
-        "maxCut": 1.151038187445804,
+        "volume": 20346.73251817713,
+        "maxCut": 1.1510308724953595,
         "resampled": 0
       },
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 17968.520489515762,
+        "flux": 17955.581707609734,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 17968.460740792816,
+        "flux": 17955.502576416184,
         "disconnected": 0,
         "peak": 0
       },
@@ -1675,8 +1675,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.6885418279581477e-14,
-      "solid": 4.7546464284102346e-15
+      "water": 1.3945613577961887e-14,
+      "solid": 6.918706927579303e-15
     },
     {
       "seed": 16701,
@@ -1691,21 +1691,21 @@
         "linked": 1,
         "protected": 48,
         "lowered": 11,
-        "volume": 169.16289886468448,
-        "maxCut": 0.27090471914577136,
+        "volume": 169.16069409864863,
+        "maxCut": 0.2709035821659171,
         "resampled": 0
       },
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 17968.184772641427,
+        "flux": 17955.217635775225,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 17968.184618052164,
+        "flux": 17955.217512496314,
         "disconnected": 0,
         "peak": 0
       },
@@ -1713,8 +1713,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 2.039520971934931e-14,
-      "solid": 7.910052385737476e-15
+      "water": 1.8774617901297493e-14,
+      "solid": 5.833758189183203e-15
     },
     {
       "seed": 2137,
@@ -1736,14 +1736,14 @@
       "initial": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 19173.927719087733,
+        "flux": 19147.326290657344,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 19123.29303696861,
+        "flux": 19107.55589629216,
         "disconnected": 0,
         "peak": 0
       },
@@ -1751,8 +1751,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 6.085168995040462e-15,
-      "solid": 7.085490630335577e-15
+      "water": 7.144331878531466e-15,
+      "solid": 1.010171265931656e-14
     },
     {
       "seed": 2137,
@@ -1774,14 +1774,14 @@
       "initial": {
         "outlets": 8,
         "isolated": 0,
-        "flux": 12113.56924460635,
+        "flux": 12139.152822957141,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 8,
         "isolated": 0,
-        "flux": 12113.655638430177,
+        "flux": 12139.200972067774,
         "disconnected": 0,
         "peak": 0
       },
@@ -1789,8 +1789,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.218540238235278e-14,
-      "solid": 5.2626938676166315e-15
+      "water": 1.1704493085916492e-14,
+      "solid": 5.5317490257667264e-15
     },
     {
       "seed": 2137,
@@ -1812,14 +1812,14 @@
       "initial": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 11934.23147898214,
+        "flux": 11960.051164066836,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 11934.16411372322,
+        "flux": 11959.983500722468,
         "disconnected": 0,
         "peak": 0
       },
@@ -1827,8 +1827,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.2787376374169145e-14,
-      "solid": 6.06674578526738e-15
+      "water": 1.1693974952158058e-14,
+      "solid": 5.227632622536698e-15
     },
     {
       "seed": 2137,
@@ -1843,21 +1843,21 @@
         "linked": 3,
         "protected": 93,
         "lowered": 4,
-        "volume": 20.00146645535566,
-        "maxCut": 0.11637118229330952,
+        "volume": 20.00671986595163,
+        "maxCut": 0.11637203772545775,
         "resampled": 0
       },
       "initial": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 11933.400719113106,
+        "flux": 11959.217333946148,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 11933.400650769547,
+        "flux": 11959.216958184901,
         "disconnected": 0,
         "peak": 0
       },
@@ -1865,8 +1865,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.6111733261541937e-14,
-      "solid": 4.848461426038815e-15
+      "water": 1.0158224299820634e-14,
+      "solid": 7.112893611894649e-15
     },
     {
       "seed": 830639204,
@@ -1879,7 +1879,7 @@
       "inlets": {
         "outlets": 4,
         "linked": 4,
-        "protected": 23,
+        "protected": 22,
         "lowered": 1,
         "volume": 2170495973.3869815,
         "maxCut": 76.83763030950391,
@@ -1888,14 +1888,14 @@
       "initial": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 16683.83710259175,
+        "flux": 16685.28770155515,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 16715.75785143765,
+        "flux": 16717.72385920224,
         "disconnected": 0,
         "peak": 0
       },
@@ -1903,8 +1903,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 8.82752687744846e-15,
-      "solid": 6.653985123110789e-15
+      "water": 5.9497237135685954e-15,
+      "solid": 7.454182022494017e-15
     },
     {
       "seed": 830639204,
@@ -1919,21 +1919,21 @@
         "linked": 9,
         "protected": 162,
         "lowered": 3,
-        "volume": 9620077.478677625,
-        "maxCut": 8.107045245033722,
+        "volume": 9657017.100612717,
+        "maxCut": 8.109484953082463,
         "resampled": 0
       },
       "initial": {
         "outlets": 9,
         "isolated": 0,
-        "flux": 7189.763515440954,
+        "flux": 7182.652637497442,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 9,
         "isolated": 0,
-        "flux": 7190.27947600434,
+        "flux": 7181.927155671991,
         "disconnected": 0,
         "peak": 0
       },
@@ -1941,8 +1941,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 8.19600433427337e-15,
-      "solid": 1.2007004017038117e-14
+      "water": 9.788536740391291e-15,
+      "solid": 5.6676516983280166e-15
     },
     {
       "seed": 830639204,
@@ -1957,21 +1957,21 @@
         "linked": 5,
         "protected": 147,
         "lowered": 2,
-        "volume": 4097.959814442033,
-        "maxCut": 0.5236375092726653,
+        "volume": 4091.978010954102,
+        "maxCut": 0.5230384007197109,
         "resampled": 0
       },
       "initial": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 6852.563519204802,
+        "flux": 6842.886767085761,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 6852.515205278668,
+        "flux": 6842.838184580702,
         "disconnected": 0,
         "peak": 0
       },
@@ -1979,8 +1979,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 6.0533455389630175e-15,
-      "solid": 3.5024530251060866e-15
+      "water": 6.459872225920237e-15,
+      "solid": 6.5807666736118806e-15
     },
     {
       "seed": 830639204,
@@ -1989,7 +1989,7 @@
       "level": 4,
       "lon": -6.86626480320885,
       "lat": 18.31639841461435,
-      "n": 11760,
+      "n": 11758,
       "inlets": {
         "outlets": 1,
         "linked": 1,
@@ -2002,14 +2002,14 @@
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 6852.24048657839,
+        "flux": 6842.561476971171,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 6852.2404470317,
+        "flux": 6842.561444994764,
         "disconnected": 0,
         "peak": 0
       },
@@ -2017,8 +2017,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 5.1147147614289456e-15,
-      "solid": 5.0437634008655476e-15
+      "water": 7.584536853432517e-15,
+      "solid": 4.2787670082158156e-15
     },
     {
       "seed": 815775139,
@@ -2040,14 +2040,14 @@
       "initial": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 20427.575907025937,
+        "flux": 21198.898550298225,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 20329.42718522342,
+        "flux": 20196.785529945122,
         "disconnected": 0,
         "peak": 0
       },
@@ -2055,8 +2055,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 8.149762571083887e-15,
-      "solid": 7.983593147587693e-15
+      "water": 5.774291891765696e-15,
+      "solid": 7.391547090872224e-15
     },
     {
       "seed": 815775139,
@@ -2071,21 +2071,21 @@
         "linked": 6,
         "protected": 115,
         "lowered": 8,
-        "volume": 27988827.91766377,
-        "maxCut": 6.090371613950345,
+        "volume": 27988338.77651492,
+        "maxCut": 6.090425943540388,
         "resampled": 0
       },
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 15464.841956111006,
+        "flux": 15327.564435403161,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 15465.439231925951,
+        "flux": 15328.163677180006,
         "disconnected": 0,
         "peak": 0
       },
@@ -2093,8 +2093,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 7.186851858911723e-15,
-      "solid": 6.326775115313439e-15
+      "water": 8.611632024001456e-15,
+      "solid": 4.98087947098957e-15
     },
     {
       "seed": 815775139,
@@ -2107,23 +2107,23 @@
       "inlets": {
         "outlets": 7,
         "linked": 7,
-        "protected": 209,
-        "lowered": 77,
-        "volume": 122999.20503672176,
-        "maxCut": 0.9215441199646413,
+        "protected": 205,
+        "lowered": 72,
+        "volume": 112943.4471019063,
+        "maxCut": 0.9215351459836731,
         "resampled": 225
       },
       "initial": {
         "outlets": 7,
         "isolated": 0,
-        "flux": 15414.620828093879,
+        "flux": 15277.23069025847,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 7,
         "isolated": 0,
-        "flux": 15414.547347216283,
+        "flux": 15277.157100520439,
         "disconnected": 0,
         "peak": 0
       },
@@ -2131,8 +2131,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.124313175152386e-14,
-      "solid": 5.275550088731986e-15
+      "water": 1.0530548285094023e-14,
+      "solid": 8.147149591144889e-15
     },
     {
       "seed": 815775139,
@@ -2147,21 +2147,21 @@
         "linked": 6,
         "protected": 110,
         "lowered": 28,
-        "volume": 541.3276644031963,
-        "maxCut": 0.47537095147794445,
+        "volume": 540.5708729021867,
+        "maxCut": 0.4753395327356202,
         "resampled": 0
       },
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 15413.721216983444,
+        "flux": 15276.330366605926,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 15413.721150149642,
+        "flux": 15276.330333230408,
         "disconnected": 0,
         "peak": 0
       },
@@ -2169,8 +2169,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.1164411935979257e-14,
-      "solid": 6.640447797533298e-15
+      "water": 8.430071898052137e-15,
+      "solid": 4.731407423577849e-15
     },
     {
       "seed": 1984583479,
@@ -2192,14 +2192,14 @@
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 7947.82530997522,
+        "flux": 7945.492257157306,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 8037.169471331445,
+        "flux": 8035.397599969676,
         "disconnected": 0,
         "peak": 0
       },
@@ -2207,8 +2207,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 7.464545277838156e-15,
-      "solid": 5.848083932541488e-15
+      "water": 6.671843054923813e-15,
+      "solid": 5.889169967327465e-15
     },
     {
       "seed": 1984583479,
@@ -2223,21 +2223,21 @@
         "linked": 13,
         "protected": 254,
         "lowered": 11,
-        "volume": 168477921.73774678,
-        "maxCut": 26.494589375344297,
+        "volume": 168480674.54390383,
+        "maxCut": 26.495008975059925,
         "resampled": 0
       },
       "initial": {
         "outlets": 13,
         "isolated": 0,
-        "flux": 5227.321199762278,
+        "flux": 5225.393405628246,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 13,
         "isolated": 0,
-        "flux": 5227.4173632271895,
+        "flux": 5225.492559807579,
         "disconnected": 0,
         "peak": 0
       },
@@ -2245,8 +2245,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.2008966520629133e-14,
-      "solid": 7.272439930514763e-15
+      "water": 1.0034555369059775e-14,
+      "solid": 4.4023840895147145e-15
     },
     {
       "seed": 1984583479,
@@ -2261,21 +2261,21 @@
         "linked": 8,
         "protected": 196,
         "lowered": 48,
-        "volume": 71325.25724876148,
+        "volume": 71325.03053145102,
         "maxCut": 0.7552317525105017,
         "resampled": 199
       },
       "initial": {
         "outlets": 8,
         "isolated": 0,
-        "flux": 4931.584684263551,
+        "flux": 4929.353178310291,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 8,
         "isolated": 0,
-        "flux": 4931.583631946322,
+        "flux": 4929.352082915764,
         "disconnected": 0,
         "peak": 0
       },
@@ -2283,8 +2283,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 2.1959311508316408e-14,
-      "solid": 5.371708882367243e-15
+      "water": 1.5257413143799578e-14,
+      "solid": 5.839982551861165e-15
     },
     {
       "seed": 1984583479,
@@ -2299,21 +2299,21 @@
         "linked": 11,
         "protected": 267,
         "lowered": 26,
-        "volume": 186.47968498948765,
-        "maxCut": 0.132279272118285,
+        "volume": 186.46838592591328,
+        "maxCut": 0.1322803827431926,
         "resampled": 0
       },
       "initial": {
         "outlets": 11,
         "isolated": 0,
-        "flux": 4930.305464967119,
+        "flux": 4928.072622298302,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 11,
         "isolated": 0,
-        "flux": 4930.305400331881,
+        "flux": 4928.0722288391535,
         "disconnected": 0,
         "peak": 0
       },
@@ -2321,8 +2321,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.3838616591695414e-14,
-      "solid": 5.831833739723692e-15
+      "water": 1.6680717410258248e-14,
+      "solid": 7.98415249459353e-15
     },
     {
       "seed": 188173952,
@@ -2335,7 +2335,7 @@
       "inlets": {
         "outlets": 2,
         "linked": 2,
-        "protected": 13,
+        "protected": 12,
         "lowered": 0,
         "volume": 0,
         "maxCut": 0,
@@ -2344,14 +2344,14 @@
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 23023.14936355478,
+        "flux": 23126.936850232352,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 23038.657462634485,
+        "flux": 23040.209740305436,
         "disconnected": 0,
         "peak": 0
       },
@@ -2359,8 +2359,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 6.534555854081084e-15,
-      "solid": 7.333575552337935e-15
+      "water": 8.31362371298206e-15,
+      "solid": 1.0852869080763043e-14
     },
     {
       "seed": 188173952,
@@ -2382,14 +2382,14 @@
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 20300.62909110307,
+        "flux": 20254.032613808853,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 20300.61295419465,
+        "flux": 20254.01635893484,
         "disconnected": 0,
         "peak": 0
       },
@@ -2397,8 +2397,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 9.412689981723713e-15,
-      "solid": 5.0388339672824664e-15
+      "water": 6.939781911146331e-15,
+      "solid": 6.31523517571433e-15
     },
     {
       "seed": 188173952,
@@ -2420,14 +2420,14 @@
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 20300.611387923407,
+        "flux": 20254.01479917802,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 20300.611356288235,
+        "flux": 20254.014769125817,
         "disconnected": 0,
         "peak": 0
       },
@@ -2435,8 +2435,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 5.906886814343288e-15,
-      "solid": 5.261813899672854e-15
+      "water": 4.965560727195793e-15,
+      "solid": 5.888163133821372e-15
     },
     {
       "seed": 188173952,
@@ -2458,14 +2458,14 @@
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 20300.611337056773,
+        "flux": 20254.014749806844,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 20300.611335742255,
+        "flux": 20254.01474849492,
         "disconnected": 0,
         "peak": 0
       },
@@ -2473,8 +2473,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 3.4298053834370276e-15,
-      "solid": 1.0231067803990765e-14
+      "water": 2.673763577124261e-15,
+      "solid": 1.36965906180329e-14
     },
     {
       "seed": 446283315,
@@ -2496,14 +2496,14 @@
       "initial": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 21976.371135636386,
+        "flux": 22157.649169265118,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 21839.323162880297,
+        "flux": 22010.686956583657,
         "disconnected": 0,
         "peak": 0
       },
@@ -2511,8 +2511,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 7.084891061936267e-15,
-      "solid": 8.574727216091899e-15
+      "water": 5.3157969253411814e-15,
+      "solid": 6.912582138709386e-15
     },
     {
       "seed": 446283315,
@@ -2527,21 +2527,21 @@
         "linked": 6,
         "protected": 116,
         "lowered": 2,
-        "volume": 2272856.8884421657,
-        "maxCut": 1.854210431791947,
+        "volume": 2272869.569798475,
+        "maxCut": 1.8542193549968207,
         "resampled": 0
       },
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 16006.321806946946,
+        "flux": 16145.716320870159,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 16006.27136319267,
+        "flux": 16145.686348322843,
         "disconnected": 0,
         "peak": 0
       },
@@ -2549,8 +2549,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 8.554591308658711e-15,
-      "solid": 5.149520543044176e-15
+      "water": 9.242640270301928e-15,
+      "solid": 6.629586783389806e-15
     },
     {
       "seed": 446283315,
@@ -2565,21 +2565,21 @@
         "linked": 6,
         "protected": 79,
         "lowered": 9,
-        "volume": 70036.54504254802,
-        "maxCut": 0.9195580060919375,
+        "volume": 70027.62989159192,
+        "maxCut": 0.9195075829089112,
         "resampled": 0
       },
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 15456.92522072913,
+        "flux": 15595.686202457824,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 15456.815451711023,
+        "flux": 15595.57515507638,
         "disconnected": 0,
         "peak": 0
       },
@@ -2587,8 +2587,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.1648176625499575e-14,
-      "solid": 5.486885378181429e-15
+      "water": 1.0475226397181518e-14,
+      "solid": 4.129661979696237e-15
     },
     {
       "seed": 446283315,
@@ -2610,14 +2610,14 @@
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 15456.50132772123,
+        "flux": 15595.26005993605,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 15456.501272483374,
+        "flux": 15595.260011426168,
         "disconnected": 0,
         "peak": 0
       },
@@ -2625,8 +2625,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 9.050568487313796e-15,
-      "solid": 4.345480895100305e-15
+      "water": 1.1337896678807628e-14,
+      "solid": 5.248392295042519e-15
     },
     {
       "seed": 598507122,
@@ -2641,21 +2641,21 @@
         "linked": 4,
         "protected": 24,
         "lowered": 2,
-        "volume": 2618276855.8613625,
+        "volume": 1877303762.2701983,
         "maxCut": 77.50280334261659,
         "resampled": 0
       },
       "initial": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 21958.869115242873,
+        "flux": 21791.578576865584,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 21226.29470254785,
+        "flux": 21083.79174407928,
         "disconnected": 0,
         "peak": 0
       },
@@ -2663,8 +2663,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 7.434714571094315e-15,
-      "solid": 4.215199709952895e-15
+      "water": 7.112094897763793e-15,
+      "solid": 5.333817889777568e-15
     },
     {
       "seed": 598507122,
@@ -2679,21 +2679,21 @@
         "linked": 12,
         "protected": 184,
         "lowered": 1,
-        "volume": 4276840.669550017,
-        "maxCut": 4.118502271375706,
+        "volume": 4276709.594142692,
+        "maxCut": 4.118376048678978,
         "resampled": 0
       },
       "initial": {
         "outlets": 12,
         "isolated": 0,
-        "flux": 10158.488768841937,
+        "flux": 10158.824962672752,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 12,
         "isolated": 0,
-        "flux": 10157.845693248992,
+        "flux": 10158.181556365089,
         "disconnected": 0,
         "peak": 0
       },
@@ -2701,8 +2701,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 9.879374055727853e-15,
-      "solid": 5.504519790138519e-15
+      "water": 1.2527579173899188e-14,
+      "solid": 6.890976350687094e-15
     },
     {
       "seed": 598507122,
@@ -2717,21 +2717,21 @@
         "linked": 13,
         "protected": 132,
         "lowered": 21,
-        "volume": 61256.15022640614,
-        "maxCut": 0.8486122363342878,
+        "volume": 61258.2184968085,
+        "maxCut": 0.8486971270538688,
         "resampled": 0
       },
       "initial": {
         "outlets": 13,
         "isolated": 0,
-        "flux": 9978.768990687502,
+        "flux": 9979.191230193606,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 13,
         "isolated": 0,
-        "flux": 9978.796527648328,
+        "flux": 9979.218756104634,
         "disconnected": 0,
         "peak": 0
       },
@@ -2739,8 +2739,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.6692685425876243e-14,
-      "solid": 5.241922827571689e-15
+      "water": 1.4893683413345494e-14,
+      "solid": 1.0276960105632354e-14
     },
     {
       "seed": 598507122,
@@ -2755,21 +2755,21 @@
         "linked": 6,
         "protected": 118,
         "lowered": 4,
-        "volume": 24.45970520204499,
-        "maxCut": 0.09291879220391337,
+        "volume": 24.468964944887773,
+        "maxCut": 0.09297719124816624,
         "resampled": 0
       },
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 9968.929375600204,
+        "flux": 9969.352032062241,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 9968.929269403145,
+        "flux": 9969.351944739648,
         "disconnected": 0,
         "peak": 0
       },
@@ -2777,8 +2777,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.3165986445670516e-14,
-      "solid": 5.769822306472788e-15
+      "water": 1.3290854436192408e-14,
+      "solid": 5.8226753206695104e-15
     },
     {
       "seed": 1162441808,
@@ -2800,14 +2800,14 @@
       "initial": {
         "outlets": 7,
         "isolated": 0,
-        "flux": 24353.42434702194,
+        "flux": 24335.554490269875,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 7,
         "isolated": 0,
-        "flux": 24253.327446025956,
+        "flux": 24265.360875392482,
         "disconnected": 0,
         "peak": 0
       },
@@ -2815,8 +2815,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 8.722461303028631e-15,
-      "solid": 1.2492390979165776e-14
+      "water": 7.704154532951988e-15,
+      "solid": 9.52480669052978e-15
     },
     {
       "seed": 1162441808,
@@ -2831,21 +2831,21 @@
         "linked": 3,
         "protected": 77,
         "lowered": 5,
-        "volume": 29675966.135235958,
+        "volume": 29675970.540779516,
         "maxCut": 8.832629988569648,
         "resampled": 0
       },
       "initial": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 22102.90627002801,
+        "flux": 22117.219542665647,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 22102.728507362357,
+        "flux": 22117.129921868775,
         "disconnected": 0,
         "peak": 0
       },
@@ -2853,8 +2853,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 9.439374896723283e-15,
-      "solid": 4.4968187270736824e-15
+      "water": 1.0261477702083403e-14,
+      "solid": 7.984650213898655e-15
     },
     {
       "seed": 1162441808,
@@ -2869,21 +2869,21 @@
         "linked": 5,
         "protected": 63,
         "lowered": 51,
-        "volume": 277397.60105732386,
-        "maxCut": 0.9277869979261353,
+        "volume": 277397.42877582245,
+        "maxCut": 0.9277874365583512,
         "resampled": 0
       },
       "initial": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 20948.301697499774,
+        "flux": 20961.688833679735,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 20948.23903766293,
+        "flux": 20961.627342148222,
         "disconnected": 0,
         "peak": 0
       },
@@ -2891,8 +2891,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.3354988430171687e-14,
-      "solid": 5.423708475300933e-15
+      "water": 1.7896448176355485e-14,
+      "solid": 7.000069294043206e-15
     },
     {
       "seed": 1162441808,
@@ -2907,21 +2907,21 @@
         "linked": 2,
         "protected": 49,
         "lowered": 22,
-        "volume": 443.47917641623883,
-        "maxCut": 0.5423294508978389,
+        "volume": 439.1678549943545,
+        "maxCut": 0.5316066953927916,
         "resampled": 0
       },
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 20947.953995297816,
+        "flux": 20961.34771270232,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 20947.953509584124,
+        "flux": 20961.346999413116,
         "disconnected": 0,
         "peak": 0
       },
@@ -2929,8 +2929,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.5236503412973977e-14,
-      "solid": 1.1040651679823087e-14
+      "water": 1.480650344745555e-14,
+      "solid": 6.1330627055850135e-15
     },
     {
       "seed": 68451003,
@@ -2952,14 +2952,14 @@
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 25774.594061954147,
+        "flux": 25731.385171060923,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 25723.12856990635,
+        "flux": 25685.744388688316,
         "disconnected": 0,
         "peak": 0
       },
@@ -2967,8 +2967,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 7.618517235631405e-15,
-      "solid": 4.56882476578022e-15
+      "water": 8.325834772597922e-15,
+      "solid": 5.698988319678581e-15
     },
     {
       "seed": 68451003,
@@ -2983,21 +2983,21 @@
         "linked": 4,
         "protected": 52,
         "lowered": 9,
-        "volume": 42239843.5787573,
-        "maxCut": 8.833972773888766,
+        "volume": 42239464.42821698,
+        "maxCut": 8.833888469910155,
         "resampled": 0
       },
       "initial": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 23159.489976986108,
+        "flux": 23135.456454519786,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 23159.185252750427,
+        "flux": 23132.899403778974,
         "disconnected": 0,
         "peak": 0
       },
@@ -3005,8 +3005,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.3605797974265231e-14,
-      "solid": 6.937109138622229e-15
+      "water": 8.723672391870894e-15,
+      "solid": 6.358898098222775e-15
     },
     {
       "seed": 68451003,
@@ -3021,21 +3021,21 @@
         "linked": 2,
         "protected": 73,
         "lowered": 3,
-        "volume": 13954.300418443549,
-        "maxCut": 0.9139816891767558,
+        "volume": 13954.291064902496,
+        "maxCut": 0.9139816896018877,
         "resampled": 0
       },
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 23153.567957281175,
+        "flux": 23127.71279145468,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 23153.53521652395,
+        "flux": 23127.662269183966,
         "disconnected": 0,
         "peak": 0
       },
@@ -3043,8 +3043,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.1548123411365382e-14,
-      "solid": 9.946605733997815e-15
+      "water": 1.492713913727291e-14,
+      "solid": 5.995171368374339e-15
     },
     {
       "seed": 68451003,
@@ -3059,21 +3059,21 @@
         "linked": 1,
         "protected": 49,
         "lowered": 12,
-        "volume": 150.71854998197853,
-        "maxCut": 0.13483240223480947,
+        "volume": 150.71847171251582,
+        "maxCut": 0.13483229783834644,
         "resampled": 0
       },
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 23153.44541258158,
+        "flux": 23127.575308502055,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 23153.445363399762,
+        "flux": 23127.575035223424,
         "disconnected": 0,
         "peak": 0
       },
@@ -3081,8 +3081,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.5319428135346393e-14,
-      "solid": 6.806743199364269e-15
+      "water": 1.0153051602267888e-14,
+      "solid": 5.4462192489578095e-15
     },
     {
       "seed": 1961113023,
@@ -3097,21 +3097,21 @@
         "linked": 7,
         "protected": 69,
         "lowered": 4,
-        "volume": 11974087220.072678,
+        "volume": 11969680454.425526,
         "maxCut": 78.0908445466959,
         "resampled": 0
       },
       "initial": {
         "outlets": 7,
         "isolated": 0,
-        "flux": 12855.301495009731,
+        "flux": 12877.61901348495,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 7,
         "isolated": 0,
-        "flux": 12770.301087326552,
+        "flux": 12795.45441172197,
         "disconnected": 0,
         "peak": 0
       },
@@ -3119,8 +3119,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 7.58847408751475e-15,
-      "solid": 6.198434884659713e-15
+      "water": 7.39201376604293e-15,
+      "solid": 7.270193493124232e-15
     },
     {
       "seed": 1961113023,
@@ -3135,21 +3135,21 @@
         "linked": 5,
         "protected": 112,
         "lowered": 4,
-        "volume": 5958711.702423846,
-        "maxCut": 7.622831840692764,
+        "volume": 5843112.608366616,
+        "maxCut": 7.566930743214303,
         "resampled": 0
       },
       "initial": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 5055.061569347995,
+        "flux": 5053.080130292493,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 5055.027401214418,
+        "flux": 5053.060756421017,
         "disconnected": 0,
         "peak": 0
       },
@@ -3157,8 +3157,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.2318185855644538e-14,
-      "solid": 5.87526717283255e-15
+      "water": 1.1314463252020094e-14,
+      "solid": 1.1130639999665361e-14
     },
     {
       "seed": 1961113023,
@@ -3173,21 +3173,21 @@
         "linked": 4,
         "protected": 71,
         "lowered": 8,
-        "volume": 90494.23131407528,
-        "maxCut": 1.352912117968145,
+        "volume": 90594.84601261957,
+        "maxCut": 1.352925470992639,
         "resampled": 0
       },
       "initial": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 4632.075635129366,
+        "flux": 4629.88520191453,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 4632.006302002273,
+        "flux": 4629.808016107032,
         "disconnected": 0,
         "peak": 0
       },
@@ -3195,8 +3195,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.1587869263488425e-14,
-      "solid": 4.5740695339781986e-15
+      "water": 1.5705291744684403e-14,
+      "solid": 5.989317189669989e-15
     },
     {
       "seed": 1961113023,
@@ -3211,21 +3211,21 @@
         "linked": 2,
         "protected": 83,
         "lowered": 6,
-        "volume": 13.55472335348573,
-        "maxCut": 0.12725040347012867,
+        "volume": 13.53020956692339,
+        "maxCut": 0.1272504183092657,
         "resampled": 0
       },
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 4631.949087944097,
+        "flux": 4629.745336760842,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 4631.949019177282,
+        "flux": 4629.745253577986,
         "disconnected": 0,
         "peak": 0
       },
@@ -3233,8 +3233,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.1447774223108522e-14,
-      "solid": 1.1785969536175668e-14
+      "water": 1.5692274516275174e-14,
+      "solid": 1.8472223912501892e-14
     },
     {
       "seed": 1487100097,
@@ -3249,21 +3249,21 @@
         "linked": 5,
         "protected": 30,
         "lowered": 4,
-        "volume": 4043072168.509938,
+        "volume": 4032199490.802406,
         "maxCut": 78.91354930352088,
         "resampled": 0
       },
       "initial": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 8662.617231652514,
+        "flux": 8678.469731192448,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 8763.376245803704,
+        "flux": 8779.049879125432,
         "disconnected": 0,
         "peak": 0
       },
@@ -3271,37 +3271,37 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 7.278644637312469e-15,
-      "solid": 6.6142893535166825e-15
+      "water": 7.227619807373872e-15,
+      "solid": 7.71836376885219e-15
     },
     {
       "seed": 1487100097,
       "quality": "quick",
       "pattern": "continents",
       "level": 2,
-      "lon": -13.61720828092912,
-      "lat": 8.609290971679012,
-      "n": 12063,
+      "lon": -13.617214928784154,
+      "lat": 8.609283818931518,
+      "n": 12062,
       "inlets": {
         "outlets": 10,
         "linked": 10,
         "protected": 144,
         "lowered": 3,
-        "volume": 10424144.706823116,
-        "maxCut": 7.488396790128628,
+        "volume": 10427971.41781659,
+        "maxCut": 7.490526622079893,
         "resampled": 0
       },
       "initial": {
         "outlets": 10,
         "isolated": 0,
-        "flux": 10645.333534562196,
+        "flux": 10647.53795313746,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 10,
         "isolated": 0,
-        "flux": 10644.0348401381,
+        "flux": 10646.075088275451,
         "disconnected": 0,
         "peak": 0
       },
@@ -3309,37 +3309,37 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.5769396785541054e-14,
-      "solid": 2.951284161927561e-15
+      "water": 1.3670634350610425e-14,
+      "solid": 3.843515275505802e-15
     },
     {
       "seed": 1487100097,
       "quality": "quick",
       "pattern": "continents",
       "level": 3,
-      "lon": -13.61720828092912,
-      "lat": 8.609290971679012,
+      "lon": -13.617214928784154,
+      "lat": 8.609283818931518,
       "n": 12041,
       "inlets": {
         "outlets": 9,
         "linked": 9,
-        "protected": 183,
+        "protected": 167,
         "lowered": 1,
-        "volume": 465.01562259344706,
-        "maxCut": 0.07673899423365557,
+        "volume": 469.30622967186514,
+        "maxCut": 0.07738757785145853,
         "resampled": 0
       },
       "initial": {
         "outlets": 9,
         "isolated": 0,
-        "flux": 5966.981912640544,
+        "flux": 5968.350842132915,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 9,
         "isolated": 0,
-        "flux": 5966.980741193178,
+        "flux": 5968.346061351307,
         "disconnected": 0,
         "peak": 0
       },
@@ -3347,37 +3347,37 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.2768266161357131e-14,
-      "solid": 4.638753650617479e-15
+      "water": 9.57779532551193e-15,
+      "solid": 5.925908845773973e-15
     },
     {
       "seed": 1487100097,
       "quality": "quick",
       "pattern": "continents",
       "level": 4,
-      "lon": -13.61720828092912,
-      "lat": 8.609290971679012,
-      "n": 12035,
+      "lon": -13.617214928784154,
+      "lat": 8.609283818931518,
+      "n": 12036,
       "inlets": {
         "outlets": 6,
         "linked": 6,
         "protected": 124,
         "lowered": 9,
-        "volume": 119.57845216345386,
-        "maxCut": 0.30593602728707764,
+        "volume": 111.50825478781165,
+        "maxCut": 0.2351153333403772,
         "resampled": 0
       },
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 5964.710042271842,
+        "flux": 5966.089752943532,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 5964.709978695831,
+        "flux": 5966.0896625804135,
         "disconnected": 0,
         "peak": 0
       },
@@ -3385,8 +3385,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 9.850491282306745e-15,
-      "solid": 7.490007731361096e-15
+      "water": 1.1715239720376687e-14,
+      "solid": 5.030370865855767e-15
     },
     {
       "seed": 1433763849,
@@ -3408,14 +3408,14 @@
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 18444.054123744554,
+        "flux": 18522.097332616733,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 18411.729607617865,
+        "flux": 18489.416184148606,
         "disconnected": 0,
         "peak": 0
       },
@@ -3423,8 +3423,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.4376867048329494e-14,
-      "solid": 5.24185383718296e-15
+      "water": 1.1137005091795993e-14,
+      "solid": 5.684328721016273e-15
     },
     {
       "seed": 1433763849,
@@ -3439,21 +3439,21 @@
         "linked": 1,
         "protected": 48,
         "lowered": 24,
-        "volume": 157457788.17108762,
-        "maxCut": 17.545754016477012,
+        "volume": 157458947.83325207,
+        "maxCut": 17.545937670112856,
         "resampled": 0
       },
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 17972.25801194267,
+        "flux": 18051.469130195903,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 17972.149106421643,
+        "flux": 18051.373065258565,
         "disconnected": 0,
         "peak": 0
       },
@@ -3461,8 +3461,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.5149346902298177e-14,
-      "solid": 5.751536890979861e-15
+      "water": 1.550002156346356e-14,
+      "solid": 5.2298019238048074e-15
     },
     {
       "seed": 1433763849,
@@ -3476,22 +3476,22 @@
         "outlets": 1,
         "linked": 1,
         "protected": 65,
-        "lowered": 10,
-        "volume": 78093.39447787195,
-        "maxCut": 1.6830313554624374,
+        "lowered": 11,
+        "volume": 79911.81835979992,
+        "maxCut": 1.683109059729167,
         "resampled": 0
       },
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 17972.155874799704,
+        "flux": 18051.381300827223,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 17972.13793126267,
+        "flux": 18051.36321642126,
         "disconnected": 0,
         "peak": 0
       },
@@ -3499,8 +3499,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.9070780263617873e-14,
-      "solid": 7.13385119891672e-15
+      "water": 1.9916550983644065e-14,
+      "solid": 6.556713913530967e-15
     },
     {
       "seed": 1433763849,
@@ -3509,11 +3509,11 @@
       "level": 4,
       "lon": -71.5043958904426,
       "lat": 27.35148899598616,
-      "n": 11781,
+      "n": 11758,
       "inlets": {
         "outlets": 2,
         "linked": 2,
-        "protected": 55,
+        "protected": 54,
         "lowered": 0,
         "volume": 0,
         "maxCut": 0,
@@ -3522,14 +3522,14 @@
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 17972.13875925884,
+        "flux": 18051.364379953728,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 17972.13862631055,
+        "flux": 18051.36437106008,
         "disconnected": 0,
         "peak": 0
       },
@@ -3537,8 +3537,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 6.180056723587159e-15,
-      "solid": 1.2413856571194756e-14
+      "water": 2.091383030955035e-14,
+      "solid": 4.5926793884312844e-14
     },
     {
       "seed": 1925169200,
@@ -3553,21 +3553,21 @@
         "linked": 5,
         "protected": 29,
         "lowered": 1,
-        "volume": 478924305.0898214,
-        "maxCut": 16.044416230781927,
+        "volume": 224637979.07917035,
+        "maxCut": 7.525584313186889,
         "resampled": 0
       },
       "initial": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 21151.79713097368,
+        "flux": 21012.831954368645,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 21060.117086333168,
+        "flux": 20924.944703236077,
         "disconnected": 0,
         "peak": 0
       },
@@ -3575,8 +3575,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 7.650454185570517e-15,
-      "solid": 3.557673741331641e-15
+      "water": 1.1011028689496315e-14,
+      "solid": 5.720508624372443e-15
     },
     {
       "seed": 1925169200,
@@ -3591,21 +3591,21 @@
         "linked": 7,
         "protected": 137,
         "lowered": 4,
-        "volume": 9135070.403345415,
-        "maxCut": 8.80318130223836,
+        "volume": 9043134.58254423,
+        "maxCut": 8.802745681550517,
         "resampled": 0
       },
       "initial": {
         "outlets": 7,
         "isolated": 0,
-        "flux": 9938.426488317613,
+        "flux": 9943.133528744978,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 7,
         "isolated": 0,
-        "flux": 9938.176301402289,
+        "flux": 9942.882089694898,
         "disconnected": 0,
         "peak": 0
       },
@@ -3613,8 +3613,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.0212210684445769e-14,
-      "solid": 5.520885488964701e-15
+      "water": 9.700143242129123e-15,
+      "solid": 3.3804108642184707e-15
     },
     {
       "seed": 1925169200,
@@ -3623,7 +3623,7 @@
       "level": 3,
       "lon": 143.96235796215294,
       "lat": 0.6462619781206776,
-      "n": 11909,
+      "n": 11907,
       "inlets": {
         "outlets": 2,
         "linked": 2,
@@ -3636,14 +3636,14 @@
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 9901.862627486737,
+        "flux": 9906.757035163695,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 9901.802053549849,
+        "flux": 9906.697422650417,
         "disconnected": 0,
         "peak": 0
       },
@@ -3651,8 +3651,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.0759422347849424e-14,
-      "solid": 5.451991614449266e-15
+      "water": 1.0777235497472554e-14,
+      "solid": 3.27154685999993e-15
     },
     {
       "seed": 1925169200,
@@ -3661,27 +3661,27 @@
       "level": 4,
       "lon": 143.96235796215294,
       "lat": 0.6462619781206776,
-      "n": 11875,
+      "n": 11876,
       "inlets": {
         "outlets": 3,
         "linked": 3,
         "protected": 67,
         "lowered": 1,
-        "volume": 2.401034130743825,
-        "maxCut": 0.08675530714781417,
+        "volume": 2.3534287088965367,
+        "maxCut": 0.08499182314776306,
         "resampled": 0
       },
       "initial": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 9901.62976524783,
+        "flux": 9906.595617323663,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 9901.629285542103,
+        "flux": 9906.595141439071,
         "disconnected": 0,
         "peak": 0
       },
@@ -3689,8 +3689,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.0231618481405614e-14,
-      "solid": 2.518225655692437e-15
+      "water": 1.6543964292057913e-14,
+      "solid": 5.852197774903287e-15
     },
     {
       "seed": 1530125792,
@@ -3712,14 +3712,14 @@
       "initial": {
         "outlets": 10,
         "isolated": 0,
-        "flux": 30889.542730983703,
+        "flux": 32013.428840155528,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 10,
         "isolated": 0,
-        "flux": 32866.801158590555,
+        "flux": 32588.89564973767,
         "disconnected": 0,
         "peak": 0
       },
@@ -3727,8 +3727,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 9.472179014694355e-15,
-      "solid": 7.915623782301773e-15
+      "water": 1.0526163893921817e-14,
+      "solid": 8.116361338438852e-15
     },
     {
       "seed": 1530125792,
@@ -3743,21 +3743,21 @@
         "linked": 5,
         "protected": 54,
         "lowered": 2,
-        "volume": 3693297.7512607025,
-        "maxCut": 5.343997919509838,
+        "volume": 3692076.93664374,
+        "maxCut": 5.342558756521902,
         "resampled": 0
       },
       "initial": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 19723.57483070736,
+        "flux": 19543.2191776553,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 5,
         "isolated": 0,
-        "flux": 19724.38084578985,
+        "flux": 19544.036286170453,
         "disconnected": 0,
         "peak": 0
       },
@@ -3765,8 +3765,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.23405875952531e-14,
-      "solid": 4.550103372180339e-15
+      "water": 1.244800737145132e-14,
+      "solid": 5.3012237651584844e-15
     },
     {
       "seed": 1530125792,
@@ -3775,27 +3775,27 @@
       "level": 3,
       "lon": 121.85239666745173,
       "lat": -10.504542237300612,
-      "n": 11860,
+      "n": 11861,
       "inlets": {
         "outlets": 3,
         "linked": 3,
         "protected": 51,
         "lowered": 17,
-        "volume": 80561.80121399596,
-        "maxCut": 0.9176484375302087,
+        "volume": 80571.50325573521,
+        "maxCut": 0.9178564083131469,
         "resampled": 0
       },
       "initial": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 19716.743739502377,
+        "flux": 19536.31720929755,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 19716.7941923925,
+        "flux": 19536.362709322824,
         "disconnected": 0,
         "peak": 0
       },
@@ -3803,8 +3803,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.3065118693355447e-14,
-      "solid": 3.577443422657125e-15
+      "water": 1.437093237246367e-14,
+      "solid": 9.134687559023751e-15
     },
     {
       "seed": 1530125792,
@@ -3819,21 +3819,21 @@
         "linked": 2,
         "protected": 57,
         "lowered": 26,
-        "volume": 704.4211404967292,
-        "maxCut": 0.6412687325374009,
+        "volume": 705.4982913254373,
+        "maxCut": 0.6416773050558675,
         "resampled": 0
       },
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 19716.686206805745,
+        "flux": 19536.25030941969,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 19716.686103352542,
+        "flux": 19536.25018543739,
         "disconnected": 0,
         "peak": 0
       },
@@ -3841,8 +3841,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.2683716163532695e-14,
-      "solid": 5.2343556801977115e-15
+      "water": 1.2313400713379475e-14,
+      "solid": 4.166468063104686e-15
     },
     {
       "seed": 677553334,
@@ -3864,14 +3864,14 @@
       "initial": {
         "outlets": 7,
         "isolated": 0,
-        "flux": 15742.20049801012,
+        "flux": 15567.028878964587,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 7,
         "isolated": 0,
-        "flux": 16583.614083866934,
+        "flux": 16398.784133762354,
         "disconnected": 0,
         "peak": 0
       },
@@ -3879,8 +3879,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 6.296079718256529e-15,
-      "solid": 8.247581759641033e-15
+      "water": 6.887928522362955e-15,
+      "solid": 7.583990687194038e-15
     },
     {
       "seed": 677553334,
@@ -3902,14 +3902,14 @@
       "initial": {
         "outlets": 9,
         "isolated": 0,
-        "flux": 9969.520071285833,
+        "flux": 9796.168494661528,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 9,
         "isolated": 0,
-        "flux": 9968.454551778246,
+        "flux": 9795.106826624427,
         "disconnected": 0,
         "peak": 0
       },
@@ -3917,8 +3917,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.3886530607365725e-14,
-      "solid": 6.260617791022501e-15
+      "water": 1.7800843325655003e-14,
+      "solid": 3.3641353058292493e-15
     },
     {
       "seed": 677553334,
@@ -3933,21 +3933,21 @@
         "linked": 12,
         "protected": 185,
         "lowered": 11,
-        "volume": 55938.25166314258,
-        "maxCut": 0.8338264138378444,
+        "volume": 55946.07652265345,
+        "maxCut": 0.8339494343354565,
         "resampled": 0
       },
       "initial": {
         "outlets": 12,
         "isolated": 0,
-        "flux": 8344.130230044655,
+        "flux": 8173.324723406116,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 12,
         "isolated": 0,
-        "flux": 8344.136700797293,
+        "flux": 8173.3311471205225,
         "disconnected": 0,
         "peak": 0
       },
@@ -3955,8 +3955,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 8.337447077849675e-15,
-      "solid": 5.004419488091825e-15
+      "water": 1.031520534777402e-14,
+      "solid": 4.906197162842525e-15
     },
     {
       "seed": 677553334,
@@ -3978,14 +3978,14 @@
       "initial": {
         "outlets": 8,
         "isolated": 0,
-        "flux": 8341.144325885092,
+        "flux": 8170.340842785867,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 8,
         "isolated": 0,
-        "flux": 8341.144266933607,
+        "flux": 8170.340784656256,
         "disconnected": 0,
         "peak": 0
       },
@@ -3993,8 +3993,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 7.72077608540117e-15,
-      "solid": 6.203453223443111e-15
+      "water": 9.053816776860454e-15,
+      "solid": 5.925784792125152e-15
     },
     {
       "seed": 606024351,
@@ -4016,14 +4016,14 @@
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 38811.54221335481,
+        "flux": 38801.14260690513,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 38814.93307524098,
+        "flux": 38799.10538710442,
         "disconnected": 0,
         "peak": 0
       },
@@ -4031,8 +4031,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.4054597359095842e-14,
-      "solid": 7.678751285818587e-15
+      "water": 1.178897401280813e-14,
+      "solid": 8.672620297759216e-15
     },
     {
       "seed": 606024351,
@@ -4054,14 +4054,14 @@
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 38814.717010019,
+        "flux": 38798.88599320687,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 38814.39245272981,
+        "flux": 38798.56291670299,
         "disconnected": 0,
         "peak": 0
       },
@@ -4069,8 +4069,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.2548943329573073e-14,
-      "solid": 4.30797164582227e-15
+      "water": 1.1430404093917052e-14,
+      "solid": 5.363827687890933e-15
     },
     {
       "seed": 606024351,
@@ -4085,21 +4085,21 @@
         "linked": 2,
         "protected": 110,
         "lowered": 9,
-        "volume": 19839.663390862206,
-        "maxCut": 0.9105822515685253,
+        "volume": 19840.073107452517,
+        "maxCut": 0.9105952153664467,
         "resampled": 0
       },
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 38814.430228004916,
+        "flux": 38798.61780937216,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 38814.40284129038,
+        "flux": 38798.57890887656,
         "disconnected": 0,
         "peak": 0
       },
@@ -4107,8 +4107,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.5440160111200012e-14,
-      "solid": 9.126212284990605e-15
+      "water": 1.696372854207966e-14,
+      "solid": 5.6097725129093024e-15
     },
     {
       "seed": 606024351,
@@ -4117,27 +4117,27 @@
       "level": 4,
       "lon": 99.12855536332026,
       "lat": -5.515576740387054,
-      "n": 11777,
+      "n": 11782,
       "inlets": {
         "outlets": 1,
         "linked": 1,
         "protected": 58,
         "lowered": 18,
-        "volume": 207.62432168641993,
-        "maxCut": 0.4428000019600972,
+        "volume": 193.8208788637165,
+        "maxCut": 0.1671468325116791,
         "resampled": 0
       },
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 38814.36275593831,
+        "flux": 38798.53543652952,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 38814.36273474985,
+        "flux": 38798.53541659047,
         "disconnected": 0,
         "peak": 0
       },
@@ -4145,8 +4145,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 9.455566052460962e-15,
-      "solid": 1.3251737565525868e-14
+      "water": 1.1032895874494786e-14,
+      "solid": 1.580226213946276e-14
     },
     {
       "seed": 579930879,
@@ -4168,14 +4168,14 @@
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 35037.31274523976,
+        "flux": 35037.34426471623,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 35029.56602004753,
+        "flux": 35025.34264987462,
         "disconnected": 0,
         "peak": 0
       },
@@ -4183,8 +4183,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.518700406055181e-14,
-      "solid": 6.478064267907213e-15
+      "water": 1.1732693305958011e-14,
+      "solid": 8.486554995602765e-15
     },
     {
       "seed": 579930879,
@@ -4206,14 +4206,14 @@
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 35030.155988993625,
+        "flux": 35025.93800094293,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 35030.04094588681,
+        "flux": 35025.79094741722,
         "disconnected": 0,
         "peak": 0
       },
@@ -4221,8 +4221,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.5379232803365188e-14,
-      "solid": 7.600757770149139e-15
+      "water": 8.016663296498596e-15,
+      "solid": 5.662584791076811e-15
     },
     {
       "seed": 579930879,
@@ -4231,7 +4231,7 @@
       "level": 3,
       "lon": -178.93261381185718,
       "lat": 5.509385735902327,
-      "n": 11765,
+      "n": 11766,
       "inlets": {
         "outlets": 1,
         "linked": 1,
@@ -4244,14 +4244,14 @@
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 35030.03693892341,
+        "flux": 35025.78701348902,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 35030.03478317947,
+        "flux": 35025.7849442055,
         "disconnected": 0,
         "peak": 0
       },
@@ -4259,8 +4259,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 9.271102094358666e-15,
-      "solid": 5.532431615095136e-15
+      "water": 8.213052669294749e-15,
+      "solid": 6.0674349534671825e-15
     },
     {
       "seed": 579930879,
@@ -4269,11 +4269,11 @@
       "level": 4,
       "lon": -178.93261381185718,
       "lat": 5.509385735902327,
-      "n": 11772,
+      "n": 11771,
       "inlets": {
         "outlets": 1,
         "linked": 1,
-        "protected": 41,
+        "protected": 42,
         "lowered": 0,
         "volume": 0,
         "maxCut": 0,
@@ -4282,14 +4282,14 @@
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 35030.03477147673,
+        "flux": 35025.78493120908,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 35030.034769828395,
+        "flux": 35025.784929587055,
         "disconnected": 0,
         "peak": 0
       },
@@ -4297,8 +4297,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 5.9629240883794915e-15,
-      "solid": 1.8927679959554826e-14
+      "water": 4.196640901970002e-15,
+      "solid": 2.007362180968359e-14
     },
     {
       "seed": 1965104856,
@@ -4313,21 +4313,21 @@
         "linked": 4,
         "protected": 26,
         "lowered": 4,
-        "volume": 14921451563.153961,
+        "volume": 14921451563.13913,
         "maxCut": 87.25131098062944,
         "resampled": 0
       },
       "initial": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 30759.663387757348,
+        "flux": 30796.438818665483,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 30816.45514330773,
+        "flux": 30855.76764148195,
         "disconnected": 0,
         "peak": 0
       },
@@ -4335,8 +4335,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.4697119670931928e-14,
-      "solid": 6.225868070024773e-15
+      "water": 1.1693914103940817e-14,
+      "solid": 7.775076613266068e-15
     },
     {
       "seed": 1965104856,
@@ -4351,21 +4351,21 @@
         "linked": 1,
         "protected": 46,
         "lowered": 5,
-        "volume": 2640078.227415826,
-        "maxCut": 2.2577078342284755,
+        "volume": 2640365.531684978,
+        "maxCut": 2.257722071677441,
         "resampled": 0
       },
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 29127.48248010053,
+        "flux": 29170.973214338766,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 29127.581323790928,
+        "flux": 29171.279339926612,
         "disconnected": 0,
         "peak": 0
       },
@@ -4373,8 +4373,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.0198015330989999e-14,
-      "solid": 6.9502065781442674e-15
+      "water": 7.90266476573188e-15,
+      "solid": 1.0171809628562462e-14
     },
     {
       "seed": 1965104856,
@@ -4389,21 +4389,21 @@
         "linked": 4,
         "protected": 86,
         "lowered": 27,
-        "volume": 163377.96667438303,
-        "maxCut": 0.8953907996568993,
+        "volume": 163367.68052793122,
+        "maxCut": 0.8953912554488617,
         "resampled": 0
       },
       "initial": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 29128.080717669047,
+        "flux": 29171.796163452695,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 29128.049084933326,
+        "flux": 29171.748818261494,
         "disconnected": 0,
         "peak": 0
       },
@@ -4411,8 +4411,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 8.381478114026577e-15,
-      "solid": 6.3287876329219476e-15
+      "water": 8.817675315677644e-15,
+      "solid": 6.4831224462024945e-15
     },
     {
       "seed": 1965104856,
@@ -4425,23 +4425,23 @@
       "inlets": {
         "outlets": 3,
         "linked": 3,
-        "protected": 106,
+        "protected": 107,
         "lowered": 17,
-        "volume": 331.784293860386,
-        "maxCut": 0.3709055922532684,
+        "volume": 330.1883672618295,
+        "maxCut": 0.3686354628709296,
         "resampled": 0
       },
       "initial": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 29127.882783279096,
+        "flux": 29171.581983579606,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 29127.88275437559,
+        "flux": 29171.581957395298,
         "disconnected": 0,
         "peak": 0
       },
@@ -4449,8 +4449,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 7.814307450346262e-15,
-      "solid": 5.492773759797797e-15
+      "water": 6.768375544280958e-15,
+      "solid": 4.611980561362599e-15
     },
     {
       "seed": 1409609913,
@@ -4464,22 +4464,22 @@
         "outlets": 6,
         "linked": 6,
         "protected": 35,
-        "lowered": 4,
-        "volume": 5038147280.432874,
+        "lowered": 3,
+        "volume": 4032598124.5706854,
         "maxCut": 66.44044595329827,
         "resampled": 0
       },
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 21617.84455527557,
+        "flux": 21620.992310895468,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 21555.15224991583,
+        "flux": 21557.708165744534,
         "disconnected": 0,
         "peak": 0
       },
@@ -4487,8 +4487,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 8.056612105250144e-15,
-      "solid": 5.388176213625303e-15
+      "water": 6.507393927655949e-15,
+      "solid": 6.05813971442333e-15
     },
     {
       "seed": 1409609913,
@@ -4501,7 +4501,7 @@
       "inlets": {
         "outlets": 6,
         "linked": 6,
-        "protected": 125,
+        "protected": 123,
         "lowered": 0,
         "volume": 0,
         "maxCut": 0,
@@ -4510,14 +4510,14 @@
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 15742.24111061352,
+        "flux": 15750.98091328863,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 15742.190032745908,
+        "flux": 15750.92931705955,
         "disconnected": 0,
         "peak": 0
       },
@@ -4525,8 +4525,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 9.16208986610365e-15,
-      "solid": 5.588749443431053e-15
+      "water": 7.143216244784818e-15,
+      "solid": 3.501978204832352e-15
     },
     {
       "seed": 1409609913,
@@ -4535,27 +4535,27 @@
       "level": 3,
       "lon": -21.15288592999671,
       "lat": -6.860652523582291,
-      "n": 11867,
+      "n": 11869,
       "inlets": {
         "outlets": 3,
         "linked": 3,
         "protected": 97,
         "lowered": 1,
-        "volume": 1482.2608516878267,
-        "maxCut": 0.30750476261632675,
+        "volume": 1482.4287308197006,
+        "maxCut": 0.3075415186113353,
         "resampled": 0
       },
       "initial": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 15648.632846405864,
+        "flux": 15657.366488780099,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 15648.574758037674,
+        "flux": 15657.279103931727,
         "disconnected": 0,
         "peak": 0
       },
@@ -4563,8 +4563,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 8.237689436675427e-15,
-      "solid": 6.883708116826991e-15
+      "water": 8.541219687262756e-15,
+      "solid": 2.7934337833620374e-15
     },
     {
       "seed": 1409609913,
@@ -4573,11 +4573,11 @@
       "level": 4,
       "lon": -21.15288592999671,
       "lat": -6.860652523582291,
-      "n": 11857,
+      "n": 11855,
       "inlets": {
         "outlets": 1,
         "linked": 1,
-        "protected": 38,
+        "protected": 39,
         "lowered": 0,
         "volume": 0,
         "maxCut": 0,
@@ -4586,14 +4586,14 @@
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 15648.544211311264,
+        "flux": 15657.248580146172,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 15648.54393721673,
+        "flux": 15657.248475741011,
         "disconnected": 0,
         "peak": 0
       },
@@ -4601,8 +4601,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 8.735085779132916e-15,
-      "solid": 1.322620604238865e-14
+      "water": 7.923618237331291e-15,
+      "solid": 4.73954786484889e-15
     },
     {
       "seed": 2090874634,
@@ -4615,7 +4615,7 @@
       "inlets": {
         "outlets": 6,
         "linked": 6,
-        "protected": 38,
+        "protected": 37,
         "lowered": 3,
         "volume": 4872959028.755604,
         "maxCut": 61.472554852776305,
@@ -4624,14 +4624,14 @@
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 50306.41719445799,
+        "flux": 50313.752631198826,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 50243.30488625727,
+        "flux": 50264.067526187035,
         "disconnected": 0,
         "peak": 0
       },
@@ -4639,8 +4639,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 8.956121344052495e-15,
-      "solid": 8.724154959168733e-15
+      "water": 7.317847818484627e-15,
+      "solid": 6.6334388756216786e-15
     },
     {
       "seed": 2090874634,
@@ -4655,21 +4655,21 @@
         "linked": 2,
         "protected": 31,
         "lowered": 6,
-        "volume": 73063598.4540108,
-        "maxCut": 33.00435391208219,
+        "volume": 73063010.10634786,
+        "maxCut": 33.00411520454042,
         "resampled": 0
       },
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 47298.73754373355,
+        "flux": 47362.05592895719,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 47296.22324552124,
+        "flux": 47360.82840611216,
         "disconnected": 0,
         "peak": 0
       },
@@ -4677,8 +4677,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 9.931077981752238e-15,
-      "solid": 5.598219264924263e-15
+      "water": 1.5450486318561623e-14,
+      "solid": 5.610830155297389e-15
     },
     {
       "seed": 2090874634,
@@ -4692,22 +4692,22 @@
         "outlets": 7,
         "linked": 7,
         "protected": 253,
-        "lowered": 161,
-        "volume": 286413.07524275495,
+        "lowered": 159,
+        "volume": 281654.45186244114,
         "maxCut": 0.8968377061061736,
         "resampled": 433
       },
       "initial": {
         "outlets": 7,
         "isolated": 0,
-        "flux": 47295.7128388402,
+        "flux": 47360.3657291161,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 7,
         "isolated": 0,
-        "flux": 47295.636455044056,
+        "flux": 47360.28971440929,
         "disconnected": 0,
         "peak": 0
       },
@@ -4715,8 +4715,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.2049696020941797e-14,
-      "solid": 7.021068062558536e-15
+      "water": 9.560177031776976e-15,
+      "solid": 1.2650509747824452e-14
     },
     {
       "seed": 2090874634,
@@ -4731,21 +4731,21 @@
         "linked": 2,
         "protected": 53,
         "lowered": 27,
-        "volume": 618.3529525849445,
-        "maxCut": 0.6513268424562171,
+        "volume": 620.3750270310624,
+        "maxCut": 0.651326138658294,
         "resampled": 0
       },
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 47295.492903760976,
+        "flux": 47360.1428036476,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 47295.492630479865,
+        "flux": 47360.14256300469,
         "disconnected": 0,
         "peak": 0
       },
@@ -4753,8 +4753,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.6632445103046135e-14,
-      "solid": 6.697063105434369e-15
+      "water": 1.001680968870254e-14,
+      "solid": 6.376352764555307e-15
     },
     {
       "seed": 1135002176,
@@ -4776,14 +4776,14 @@
       "initial": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 16401.385440182938,
+        "flux": 16415.79318501634,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 20222.877848687745,
+        "flux": 20246.684781905074,
         "disconnected": 0,
         "peak": 0
       },
@@ -4791,8 +4791,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 7.087437950999876e-15,
-      "solid": 5.801943762553887e-15
+      "water": 6.128675525867413e-15,
+      "solid": 3.859896318224451e-15
     },
     {
       "seed": 1135002176,
@@ -4801,27 +4801,27 @@
       "level": 2,
       "lon": -96.45052905759489,
       "lat": -14.813683169852723,
-      "n": 12031,
+      "n": 12017,
       "inlets": {
         "outlets": 9,
         "linked": 9,
-        "protected": 119,
+        "protected": 115,
         "lowered": 1,
-        "volume": 538583.5120518655,
-        "maxCut": 1.0720452340688442,
+        "volume": 523525.1991341043,
+        "maxCut": 1.037434453166745,
         "resampled": 0
       },
       "initial": {
         "outlets": 9,
         "isolated": 0,
-        "flux": 6741.784361580535,
+        "flux": 6764.661980763878,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 9,
         "isolated": 0,
-        "flux": 6740.056614241894,
+        "flux": 6764.130410470437,
         "disconnected": 0,
         "peak": 0
       },
@@ -4829,8 +4829,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 9.131585455865995e-15,
-      "solid": 9.68991683107643e-15
+      "water": 9.220199565285186e-15,
+      "solid": 7.65917319244945e-15
     },
     {
       "seed": 1135002176,
@@ -4839,27 +4839,27 @@
       "level": 3,
       "lon": -96.45052905759489,
       "lat": -14.813683169852723,
-      "n": 11931,
+      "n": 11933,
       "inlets": {
         "outlets": 7,
         "linked": 7,
-        "protected": 85,
+        "protected": 93,
         "lowered": 4,
-        "volume": 9841.32141339866,
-        "maxCut": 0.48417745084528496,
+        "volume": 8774.550495818195,
+        "maxCut": 0.4232088776400267,
         "resampled": 0
       },
       "initial": {
         "outlets": 7,
         "isolated": 0,
-        "flux": 6689.391054117332,
+        "flux": 6699.238214351081,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 7,
         "isolated": 0,
-        "flux": 6689.357017716755,
+        "flux": 6699.2118228248255,
         "disconnected": 0,
         "peak": 0
       },
@@ -4867,8 +4867,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 9.935345221824367e-15,
-      "solid": 4.672750326036938e-15
+      "water": 9.992923721562824e-15,
+      "solid": 1.0812244631055756e-14
     },
     {
       "seed": 1135002176,
@@ -4877,27 +4877,27 @@
       "level": 4,
       "lon": -96.45052905759489,
       "lat": -14.813683169852723,
-      "n": 11908,
+      "n": 11905,
       "inlets": {
-        "outlets": 4,
-        "linked": 4,
-        "protected": 75,
-        "lowered": 16,
-        "volume": 148.58773546895122,
-        "maxCut": 0.13460585929210395,
+        "outlets": 6,
+        "linked": 6,
+        "protected": 84,
+        "lowered": 22,
+        "volume": 198.12471244122995,
+        "maxCut": 0.1341764133201721,
         "resampled": 0
       },
       "initial": {
-        "outlets": 4,
+        "outlets": 6,
         "isolated": 0,
-        "flux": 6688.67817329044,
+        "flux": 6698.542902314574,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
-        "outlets": 4,
+        "outlets": 6,
         "isolated": 0,
-        "flux": 6688.677695523878,
+        "flux": 6698.542568245961,
         "disconnected": 0,
         "peak": 0
       },
@@ -4905,8 +4905,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.215618191189608e-14,
-      "solid": 2.9976584809548855e-15
+      "water": 1.1733828106102318e-14,
+      "solid": 6.273632072847203e-15
     },
     {
       "seed": 1184644591,
@@ -4928,14 +4928,14 @@
       "initial": {
         "outlets": 9,
         "isolated": 0,
-        "flux": 7249.689965314023,
+        "flux": 7379.7254768854755,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 9,
         "isolated": 0,
-        "flux": 7178.4022143423335,
+        "flux": 7301.609403558427,
         "disconnected": 0,
         "peak": 0
       },
@@ -4943,8 +4943,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 8.535941450233987e-15,
-      "solid": 7.760881730956076e-15
+      "water": 5.4389371581204266e-15,
+      "solid": 4.7502589571597665e-15
     },
     {
       "seed": 1184644591,
@@ -4959,21 +4959,21 @@
         "linked": 6,
         "protected": 114,
         "lowered": 4,
-        "volume": 17810285.68724066,
-        "maxCut": 8.47095198364925,
+        "volume": 17809308.118963465,
+        "maxCut": 8.470905330941944,
         "resampled": 0
       },
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 5079.114845292384,
+        "flux": 5200.848234515027,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 5070.38375020482,
+        "flux": 5192.194396005402,
         "disconnected": 0,
         "peak": 0
       },
@@ -4981,8 +4981,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.3262108346251327e-14,
-      "solid": 4.128843524064764e-15
+      "water": 1.272995094443896e-14,
+      "solid": 4.632637122999743e-15
     },
     {
       "seed": 1184644591,
@@ -4997,21 +4997,21 @@
         "linked": 3,
         "protected": 71,
         "lowered": 18,
-        "volume": 151915.23721601756,
-        "maxCut": 1.0095469546197005,
+        "volume": 151909.75830825436,
+        "maxCut": 1.0094551759868842,
         "resampled": 0
       },
       "initial": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 5023.321202651844,
+        "flux": 5144.935061943169,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 5023.240683266812,
+        "flux": 5144.856384253435,
         "disconnected": 0,
         "peak": 0
       },
@@ -5019,8 +5019,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.9979441283370553e-14,
-      "solid": 5.566206525390508e-15
+      "water": 1.6646816943286722e-14,
+      "solid": 4.690904128458054e-15
     },
     {
       "seed": 1184644591,
@@ -5034,22 +5034,22 @@
         "outlets": 2,
         "linked": 2,
         "protected": 84,
-        "lowered": 5,
-        "volume": 24.252153118150762,
-        "maxCut": 0.12434401076036146,
+        "lowered": 4,
+        "volume": 22.273705509083555,
+        "maxCut": 0.12435003654076589,
         "resampled": 0
       },
       "initial": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 5023.197243811167,
+        "flux": 5144.812788518446,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 2,
         "isolated": 0,
-        "flux": 5023.197091802743,
+        "flux": 5144.812560824825,
         "disconnected": 0,
         "peak": 0
       },
@@ -5057,8 +5057,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.3071101816556936e-14,
-      "solid": 6.121983611430204e-15
+      "water": 1.371402825956524e-14,
+      "solid": 1.3812423956621289e-14
     },
     {
       "seed": 1314664762,
@@ -5080,14 +5080,14 @@
       "initial": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 13998.31674437952,
+        "flux": 13962.616798596093,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 13729.66242561224,
+        "flux": 13707.283563632887,
         "disconnected": 0,
         "peak": 0
       },
@@ -5095,8 +5095,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 8.09903593351104e-15,
-      "solid": 5.236717262821901e-15
+      "water": 1.092076901675655e-14,
+      "solid": 3.4564629484229144e-15
     },
     {
       "seed": 1314664762,
@@ -5111,21 +5111,21 @@
         "linked": 6,
         "protected": 109,
         "lowered": 8,
-        "volume": 41703091.11342531,
-        "maxCut": 9.244556077041201,
+        "volume": 41701462.43820229,
+        "maxCut": 9.244339480489904,
         "resampled": 0
       },
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 12063.455614536155,
+        "flux": 12038.698869069713,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 12064.900610704874,
+        "flux": 12040.14805884639,
         "disconnected": 0,
         "peak": 0
       },
@@ -5133,8 +5133,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.0451528258341117e-14,
-      "solid": 8.736825240567614e-15
+      "water": 1.1494228072220547e-14,
+      "solid": 4.863335274962454e-15
     },
     {
       "seed": 1314664762,
@@ -5149,21 +5149,21 @@
         "linked": 4,
         "protected": 71,
         "lowered": 40,
-        "volume": 463392.96273029456,
-        "maxCut": 4.190342552468143,
+        "volume": 463340.7614531225,
+        "maxCut": 4.189885203721848,
         "resampled": 0
       },
       "initial": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 12027.459939800914,
+        "flux": 12002.6075316913,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 12027.355849839156,
+        "flux": 12002.503598287407,
         "disconnected": 0,
         "peak": 0
       },
@@ -5171,8 +5171,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.3442211298865823e-14,
-      "solid": 3.826717766917642e-15
+      "water": 1.2776002499425356e-14,
+      "solid": 7.268967152999899e-15
     },
     {
       "seed": 1314664762,
@@ -5181,27 +5181,27 @@
       "level": 4,
       "lon": 126.37928017672144,
       "lat": -8.597543539119627,
-      "n": 11911,
+      "n": 11902,
       "inlets": {
         "outlets": 4,
         "linked": 4,
         "protected": 64,
-        "lowered": 43,
-        "volume": 1254.4313025050992,
-        "maxCut": 1.1416430559241804,
+        "lowered": 44,
+        "volume": 1093.4432856135463,
+        "maxCut": 0.8129576481598122,
         "resampled": 0
       },
       "initial": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 12027.20254885338,
+        "flux": 12002.35089800764,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 4,
         "isolated": 0,
-        "flux": 12027.201734905255,
+        "flux": 12002.350299721793,
         "disconnected": 0,
         "peak": 0
       },
@@ -5209,8 +5209,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.592944895897718e-14,
-      "solid": 4.466179058792159e-15
+      "water": 1.1247920770429542e-14,
+      "solid": 6.128426603507109e-15
     },
     {
       "seed": 637838259,
@@ -5232,14 +5232,14 @@
       "initial": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 34893.14183022711,
+        "flux": 34952.968036210324,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 34850.612007412565,
+        "flux": 34903.07307053659,
         "disconnected": 0,
         "peak": 0
       },
@@ -5247,8 +5247,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.0852192825393859e-14,
-      "solid": 9.92404416390806e-15
+      "water": 9.696155004059401e-15,
+      "solid": 1.1524600530574156e-14
     },
     {
       "seed": 637838259,
@@ -5270,14 +5270,14 @@
       "initial": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 34639.58881334882,
+        "flux": 34629.32821993465,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 3,
         "isolated": 0,
-        "flux": 34639.1832103036,
+        "flux": 34628.61532799723,
         "disconnected": 0,
         "peak": 0
       },
@@ -5285,8 +5285,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 7.297616342738213e-15,
-      "solid": 5.437278860603553e-15
+      "water": 6.5107350293309204e-15,
+      "solid": 1.1636418308161663e-14
     },
     {
       "seed": 637838259,
@@ -5308,14 +5308,14 @@
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 33564.77080365218,
+        "flux": 33554.70049038014,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 33564.705770922934,
+        "flux": 33554.61008658627,
         "disconnected": 0,
         "peak": 0
       },
@@ -5323,8 +5323,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 6.776432753136629e-15,
-      "solid": 5.15893004152795e-15
+      "water": 6.594820105260546e-15,
+      "solid": 3.775769541628979e-15
     },
     {
       "seed": 637838259,
@@ -5339,21 +5339,21 @@
         "linked": 1,
         "protected": 44,
         "lowered": 2,
-        "volume": 5.14979503594375,
-        "maxCut": 0.10816038361075471,
+        "volume": 5.149794749343913,
+        "maxCut": 0.10816037633013593,
         "resampled": 0
       },
       "initial": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 33564.7054418114,
+        "flux": 33554.6097654795,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 1,
         "isolated": 0,
-        "flux": 33564.705384061424,
+        "flux": 33554.60969997868,
         "disconnected": 0,
         "peak": 0
       },
@@ -5361,8 +5361,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 5.242330862498183e-15,
-      "solid": 1.602266733318423e-14
+      "water": 6.711667838475417e-15,
+      "solid": 1.8018251139631884e-14
     },
     {
       "seed": 710231813,
@@ -5377,21 +5377,21 @@
         "linked": 10,
         "protected": 49,
         "lowered": 2,
-        "volume": 10146143596.012903,
+        "volume": 7381839255.224418,
         "maxCut": 86.50192179339093,
         "resampled": 0
       },
       "initial": {
         "outlets": 10,
         "isolated": 0,
-        "flux": 13916.59251310702,
+        "flux": 14796.40641486693,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 10,
         "isolated": 0,
-        "flux": 14907.210100443985,
+        "flux": 14945.914130407587,
         "disconnected": 0,
         "peak": 0
       },
@@ -5399,8 +5399,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 6.320089301688474e-15,
-      "solid": 5.7919536949104145e-15
+      "water": 6.49480882864183e-15,
+      "solid": 6.182204162905618e-15
     },
     {
       "seed": 710231813,
@@ -5422,14 +5422,14 @@
       "initial": {
         "outlets": 8,
         "isolated": 0,
-        "flux": 5329.721738086228,
+        "flux": 5326.102468351509,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 8,
         "isolated": 0,
-        "flux": 5326.707068901676,
+        "flux": 5324.32193253166,
         "disconnected": 0,
         "peak": 0
       },
@@ -5437,8 +5437,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.1229398606203997e-14,
-      "solid": 3.9723235729287266e-15
+      "water": 1.471823210605501e-14,
+      "solid": 5.089814546852441e-15
     },
     {
       "seed": 710231813,
@@ -5451,23 +5451,23 @@
       "inlets": {
         "outlets": 6,
         "linked": 6,
-        "protected": 84,
-        "lowered": 3,
-        "volume": 7498.714123097522,
-        "maxCut": 0.46157032133853226,
+        "protected": 83,
+        "lowered": 2,
+        "volume": 4421.448826170556,
+        "maxCut": 0.44776650108935945,
         "resampled": 0
       },
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 5049.917621082832,
+        "flux": 5047.124146296334,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 5049.916851218211,
+        "flux": 5047.1002159487025,
         "disconnected": 0,
         "peak": 0
       },
@@ -5475,8 +5475,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.0508380543554018e-14,
-      "solid": 3.633344408340915e-15
+      "water": 1.485804896035219e-14,
+      "solid": 6.2597399086414374e-15
     },
     {
       "seed": 710231813,
@@ -5491,21 +5491,21 @@
         "linked": 6,
         "protected": 165,
         "lowered": 10,
-        "volume": 304.7110361084862,
-        "maxCut": 1.4009736109451183,
+        "volume": 304.69449603659973,
+        "maxCut": 1.4009680016989814,
         "resampled": 0
       },
       "initial": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 5049.31357967435,
+        "flux": 5046.490026294545,
         "disconnected": 0,
         "peak": 0
       },
       "at16": {
         "outlets": 6,
         "isolated": 0,
-        "flux": 5049.313559769233,
+        "flux": 5046.490009031187,
         "disconnected": 0,
         "peak": 0
       },
@@ -5513,8 +5513,8 @@
       "maxLost": 0,
       "failedSteps": 0,
       "disjoint": 0,
-      "water": 1.2048142226747138e-14,
-      "solid": 6.9347237589439654e-15
+      "water": 1.3439923871287418e-14,
+      "solid": 8.52772589078672e-15
     }
   ]
 }
