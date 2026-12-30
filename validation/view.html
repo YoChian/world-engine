@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Alsea River · 流域验证 | World Engine</title>
+    <style>
+      /*STYLES*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          viewBox="0 0 38 34"
+          width="36"
+          height="34"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M2 23 14 5l7 10 5-7 10 15-17 7z M6 22l8-6 5 7 5-5 8 5 M13 26l6-3 6 3 M11 10l3 2 3-2"
+          /></svg
+        >World Engine
+      </div>
+      <span class="section">流域验证</span>
+      <div class="stretch"></div>
+      <button id="help" class="tool">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v6m0-10v1" /></svg
+        >方法与来源
+      </button>
+      <button id="export" class="action">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg>导出
+      </button>
+    </header>
+    <main>
+      <div class="left">
+        <div id="stage">
+          <canvas
+            id="map"
+            tabindex="0"
+            aria-label="参考河网与模拟河网对比地图，滚轮或双指缩放，拖动平移"
+          ></canvas>
+          <nav id="views" class="group glass" aria-label="河网视图">
+            <button>叠加对比</button><button>参考河网</button><button>模拟河网</button
+            ><button>距离偏差</button>
+          </nav>
+          <div class="north" aria-hidden="true">
+            N<svg viewBox="0 0 26 32" width="23" height="27">
+              <path fill="#fff" d="M13 1 24 30 13 24 2 30Z" />
+              <path fill="#415359" d="M13 6v16l8 5Z" />
+            </svg>
+          </div>
+          <div class="zoom glass">
+            <button id="plus" title="放大" aria-label="放大">+</button
+            ><button id="minus" title="缩小" aria-label="缩小">−</button
+            ><button id="fit" title="显示全域" aria-label="显示全域">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          <div id="legend" class="glass"></div>
+          <div class="scale"><span id="scaleValue"></span><i id="scaleBar"></i></div>
+        </div>
+        <footer>
+          <div id="background" class="group" aria-label="底图">
+            <button>地形</button><button>降水</button><button>汇水范围</button>
+          </div>
+          <span class="stretch"></span><output id="coords">移动光标查看高程和降水</output>
+        </footer>
+      </div>
+      <aside>
+        <div class="heading">
+          <div class="eyebrow">OREGON &nbsp; / &nbsp; USGS 14306500</div>
+          <div class="row">
+            <h1>Alsea River</h1>
+            <span class="years">1991–2020</span>
+          </div>
+          <p class="location">美国 · 俄勒冈州 &nbsp; / &nbsp; Tidewater 测站</p>
+        </div>
+        <div class="block controls">
+          <h3>汇流方式</h3>
+          <nav id="modes" class="group" aria-label="汇流方式">
+            <button>单流向</button><button>多流向</button><button>河槽约束</button>
+          </nav>
+          <div class="row threshold">
+            <h3>河网提取门槛</h3>
+            <span>m³/s</span>
+          </div>
+          <nav id="cuts" class="group" aria-label="河网提取门槛"></nav>
+          <p id="note"></p>
+        </div>
+        <div class="block body">
+          <nav id="tabs" aria-label="分析类别"><button>河网位置</button><button>流量标定</button></nav>
+          <div id="results" aria-live="polite"></div>
+        </div>
+        <p class="credits">
+          USGS 3DEP · NHDPlusV2 · PRISM<br />静态地形 &nbsp;·&nbsp; 89,600 个网格 &nbsp;·&nbsp; 间距约 150
+          m
+        </p>
+      </aside>
+    </main>
+    <dialog id="modal">
+      <div class="row">
+        <h2 id="title"></h2>
+        <button id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="detail"></div>
+    </dialog>
+    <script type="application/json" id="dataset">
+      <!--DATA-->
+    </script>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>

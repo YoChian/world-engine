@@ -1,17 +1,19 @@
 {
   "name": "world-engine",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "check": "tsc --noEmit",
     "verify": "npm run check && npm test && npm run build",
+    "verify:all": "npm run verify && npm run validate:alsea",
     "experiment": "node --experimental-strip-types scripts/experiment.ts",
     "compare": "node --experimental-strip-types scripts/compare.ts",
     "stability": "node --experimental-strip-types scripts/stability.ts",
-    "validate:alsea": "node --experimental-strip-types scripts/validate.ts",
+    "validate:alsea": "node --experimental-strip-types scripts/validate.ts && npm run build:alsea",
+    "build:alsea": "node --experimental-strip-types scripts/basin-view.ts",
     "format": "prettier --write src tests scripts"
   },
   "engines": {
