@@ -170,7 +170,7 @@ export function palette(p: Domain, layer: Layer): Legend {
       )
     }
     case 'height': {
-      const [min, max] = range(s.z)
+      const [min, max] = range(p.channel?.bed ?? s.z)
       if (!p.level)
         return ramp(
           layer,
@@ -238,6 +238,9 @@ export function interpolate(marks: number[], colors: number[], n: number) {
 const depths = [0, 25, 190, 950, 2500, 4300, 6500, 10500]
 const seas = [0x70c9bc, 0x3eaaae, 0x238496, 0x226697, 0x184d7d, 0x123b66, 0x0b2a4d, 0x07182e]
 export const oceanColor = (height: number) => interpolate(depths, seas, -height)
+const riverDepths = [0, 0.25, 1.4, 4, 12, 25, 50]
+const riverColors = [0xb8c79c, 0x79bba3, 0x439d9e, 0x2c8394, 0x1d687e, 0x175270, 0x113956]
+export const riverColor = (depth: number) => interpolate(riverDepths, riverColors, depth)
 const moist = [0, 0.16, 0.3, 0.54, 0.75, 1.03, 1.6, 2.7]
 const plants = [0xc9935c, 0xe0b97e, 0xd8bf78, 0xafb368, 0x799a51, 0x548245, 0x31744e, 0x195747]
 const cool = [0xb78c68, 0xcdac78, 0xb5ae72, 0x89965c, 0x588451, 0x3f7854, 0x2d6a51, 0x24584b]
@@ -282,7 +285,7 @@ export function fieldFor(p: Domain, l: Layer): ArrayLike<number> {
     case 'natural':
       return s.rainfall.map((v, i) => v / Math.max(1, c.pet[i]))
     default:
-      return s.z
+      return p.channel?.bed ?? s.z
   }
 }
 export function paint(p: Domain, l: Layer, legend = palette(p, l)) {
@@ -312,18 +315,23 @@ const linear = Uint8Array.from({ length: 256 }, (_, i) => {
 export function vertexColors(p: Domain, l: Layer) {
   const field = fieldFor(p, l),
     color = paint(p, l),
+    z = p.channel?.bed ?? p.state.z,
+    water = p.channel?.water,
     out = new Uint8Array(p.mesh.n * 4)
   for (let i = 0; i < p.mesh.n; i++) {
     const continent = l === 'age' ? (p as Planet).tectonics.crust.continental[i] : 0
-    const rgb = color(
-      field[i],
-      p.state.z[i],
-      !!p.flow.ocean[i],
-      p.flow.lakeFraction[i] > 0.5,
-      p.climate.temp[i],
-      0,
-      continent,
-    )
+    const rgb =
+      l === 'natural' && water && water[i] > 0.01
+        ? riverColor(water[i])
+        : color(
+            field[i],
+            z[i],
+            !!p.flow.ocean[i],
+            p.flow.lakeFraction[i] > 0.5,
+            p.climate.temp[i],
+            0,
+            continent,
+          )
     out[4 * i] = linear[(rgb >> 16) & 255]
     out[4 * i + 1] = linear[(rgb >> 8) & 255]
     out[4 * i + 2] = linear[rgb & 255]

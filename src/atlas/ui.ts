@@ -32,7 +32,7 @@ const options = {
   velocity: '板块运动',
   wind: '风向',
   grid: '经纬网',
-  width: '估算河宽',
+  surface: '河道水面',
 }
 type Toggle = keyof typeof options
 export function makeLayers(view: View, swap: (l: Layer) => void, render: () => void) {
@@ -88,12 +88,13 @@ export function syncOptions(view: View) {
     const el = input('o-' + key)
     el.checked = key === 'relief' ? relief : view.overlays[key]
     el.parentElement!.hidden =
-      (level > 0 && (key === 'borders' || key === 'velocity')) || (key === 'width' && !level)
+      (level > 0 && (key === 'borders' || key === 'velocity')) ||
+      (key === 'surface' && (!level || layer !== 'natural'))
     if (key === 'grid') el.nextElementSibling!.textContent = level ? '方格网' : '经纬网'
   }
   select('density').value = String(density)
   get('river-controls').hidden = !view.overlays.rivers
-  input('o-width').disabled = !view.overlays.rivers
+  input('o-surface').disabled = !view.frame?.map.surface
 }
 export function trail(f: Frame, back: (level: number) => void) {
   const el = get('trail')
@@ -132,12 +133,14 @@ export function names(f: Frame) {
   label('seed', '世界 ' + seed)
   button('settings').title = '编辑生成参数 · 种子 ' + seed
   const s = f.summary
+  const showRiver = f.terrain.area > s.total * 0.02
   button('summary').querySelector('span')!.innerHTML =
     scaleNames[f.level] +
-    '概览<small>陆域 ' +
-    format((100 * s.land) / s.total, 1) +
+    '概览<small>' +
+    (showRiver ? '河面 ' : '陆域 ') +
+    format((100 * (showRiver ? f.terrain.area : s.land)) / s.total, 1) +
     '% · ' +
-    format(s.max) +
+    format(f.terrain.max) +
     ' m</small>'
 }
 export function modes(view: View) {

@@ -69,9 +69,17 @@ export function readSite(f: Frame, c: Camera, site: Place) {
     s = f.fields,
     t = f.tectonics
   const z = f.xyz ? globeHeight(w, s.z) : mix(w, s.z)
-  const above = (s.z[w.i] > 0 ? w.a : 0) + (s.z[w.j] > 0 ? w.b : 0) + (s.z[w.k] > 0 ? w.c : 0)
-  const marine = z <= 0 && mix(w, s.ocean) > 0 && 2 * mix(w, s.ocean) >= 1 - above
-  const lake = !marine && mix(w, s.lake) > 0.5
+  const orig = s.solverZ ?? s.z
+  const solverZ = s.solverZ ? mix(w, orig) : z
+  const above = (orig[w.i] > 0 ? w.a : 0) + (orig[w.j] > 0 ? w.b : 0) + (orig[w.k] > 0 ? w.c : 0)
+  const marine = solverZ <= 0 && mix(w, s.ocean) > 0 && 2 * mix(w, s.ocean) >= 1 - above
+  const d = s.riverDepth,
+    q = s.riverFlow
+  const water = d ? mix(w, d) : 0
+  const river = !marine && water > 0.01
+  const lake = !marine && !river && mix(w, s.lake) > 0.5
+  const channelQ =
+    river && d && q ? (w.a * d[w.i] * q[w.i] + w.b * d[w.j] * q[w.j] + w.c * d[w.k] * q[w.k]) / water : 0
   const land = [w.i, w.j, w.k].find((j) => s.biome[j] > 0 && s.biome[j] < 12)
   const bi = marine
     ? 0
@@ -87,7 +95,10 @@ export function readSite(f: Frame, c: Camera, site: Place) {
     bi,
     marine,
     lake,
-    depth: marine ? -z : lake ? mix(w, s.depth) : 0,
+    river,
+    solverZ,
+    channelQ,
+    depth: marine ? -z : lake ? mix(w, s.depth) + solverZ - z : river ? water : 0,
     temperature: mix(w, s.temperature),
     rain: mix(w, s.rain),
     runoff: mix(w, s.runoff),

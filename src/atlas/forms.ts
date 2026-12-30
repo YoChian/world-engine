@@ -95,7 +95,7 @@ const formats: Record<Format, [string, string, string]> = {
   tiff: ['layers', '浮点高程 · GeoTIFF', '32 位，含坐标系和以米计的真实模型高程'],
   png16: ['peak', '灰度高度图 · PNG', '16 位，米制范围写入文件名和描述块'],
   rivers: ['river', '河流线网 · GeoJSON', '有向河段、分流量、河序与河宽估值'],
-  glb: ['terrain', '三维地形 · GLB', '原始网格、顶点颜色与法线，保留海底，真实比例'],
+  glb: ['terrain', '三维地形 · GLB', '网格、顶点颜色与法线，保留海底和重建河床，原比例'],
   fields: ['grid', '原始网格与过程场 · JSON', '降水、径流、地壳、全部流向占比等，文件较大'],
 }
 export function exportDialog(save: (format: Format, width: number) => void) {

@@ -7,6 +7,7 @@ import { join } from './elevation.ts'
  * A global mesh carries the actual sea floor. No filled ocean shell is exported. */
 export function terrainGLB(p: Domain, colors: Uint8Array, vertical = 1) {
   const m = p.mesh,
+    z = p.channel?.bed ?? p.state.z,
     n = m.n,
     t = m.triangles
   if (colors.length !== 4 * n || !(vertical > 0 && Number.isFinite(vertical)))
@@ -16,7 +17,7 @@ export function terrainGLB(p: Domain, colors: Uint8Array, vertical = 1) {
   const lo = [Infinity, Infinity, Infinity],
     hi = [-Infinity, -Infinity, -Infinity]
   for (let i = 0; i < n; i++) {
-    const height = p.state.z[i] * vertical
+    const height = z[i] * vertical
     const k = 3 * i
     if (p.projection) {
       points[k] = m.xy[2 * i] - m.width / 2

@@ -26,6 +26,33 @@ export function riverSite(p: Domain) {
   return id < 0 ? null : place(nodePosition(p, id))
 }
 
+/** Pick the wet end of a wet/dry edge on a well-resolved major channel.
+ * The selected edge must have an actual land neighbour, not a lake or sea. */
+export function bankSite(p: Domain) {
+  const { channel, mesh: m, flow: f } = p
+  if (!channel || !channel.area) return null
+  const { water, flux } = channel
+  let best = 0,
+    id = -1
+  for (let i = 0; i < m.n; i++) {
+    if (water[i] <= 0.01 || f.ocean[i] || m.boundary[i]) continue
+    const x = m.xy[2 * i] / m.width,
+      y = m.xy[2 * i + 1] / m.height
+    const edge = Math.min(x, y, 1 - x, 1 - y)
+    const score =
+      Math.sqrt(flux[i]) * Math.min(1, edge / 0.13) * (1 - 0.82 * Math.hypot(x - 0.5, y - 0.5))
+    if (score <= best) continue
+    for (let a = m.offsets[i]; a < m.offsets[i + 1]; a++) {
+      const j = m.neighbors[a]
+      if (water[j] > 0.01 || f.ocean[j] || f.lakeFraction[j] > 0.5 || m.boundary[j]) continue
+      best = score
+      id = i
+      break
+    }
+  }
+  return id < 0 ? null : place(nodePosition(p, id))
+}
+
 export function transit(p: Patch) {
   const { flow: f, mesh: m, reaches } = p
   const next = new Map<Anchor, Reach>()

@@ -195,19 +195,20 @@ export class View {
       return
     c.mode = mode
     this.prepareTile(true)
+    this.recompose()
     this.reset()
   }
   seaSurface(enabled: boolean) {
     this.water = enabled
     this.prepareTile(true)
-    this.draw()
+    this.redraw()
   }
   show(frame: Frame, reset: boolean, selection?: Place) {
     const c = this.camera
     this.frame = frame
     c.configure(frame, reset)
     this.prepareTile(reset)
-    this.surface = compose(frame, this.overlays)
+    this.recompose()
     this.selected =
       selection ??
       (!reset ? this.selected : undefined) ??
@@ -225,9 +226,14 @@ export class View {
     this.draw()
     this.onPick()
   }
+  private recompose() {
+    const exposed = this.camera.mode === 'terrain' && !this.water
+    if (this.frame)
+      this.surface = compose(this.frame, exposed ? { ...this.overlays, surface: false } : this.overlays)
+  }
   redraw() {
     if (!this.frame) return
-    this.surface = compose(this.frame, this.overlays)
+    this.recompose()
     this.draw()
   }
   private base() {

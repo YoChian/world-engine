@@ -12,8 +12,10 @@ import {
 } from '../planet/geo.ts'
 import { type Sphere, type Blend, blend, locate, dominant } from '../planet/sphere.ts'
 import type { Landscape } from '../planet/world.ts'
+import type { ChannelTerrain } from './section.ts'
 
 export interface Domain extends Landscape {
+  readonly channel?: ChannelTerrain
   projection?: Projection
   level?: number
   locked?: Uint8Array

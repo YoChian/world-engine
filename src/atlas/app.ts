@@ -134,6 +134,7 @@ function nextFrame() {
   }, 130)
 }
 function ready(f: Frame, job: Job) {
+  const entered = reset
   cinematic = job.kind === 'render' && job.preview
   if (f.level) {
     view.overlays.borders = false
@@ -152,6 +153,8 @@ function ready(f: Frame, job: Job) {
   complete()
   if (f.coverage && (f.coverage.connected < f.coverage.trunks || f.coverage.arrived < f.coverage.entries))
     toast('部分上层河道没有接通，可在概览查看。', 6800)
+  else if (entered && f.level === MAX_LEVEL && f.terrain.area > f.summary.total * 0.9)
+    toast('这片地块大多在河中。返回局部选「河岸」，或切到三维关闭水面看河床。', 7200)
   if (playing) nextFrame()
   else if (cinematic) render(f.recipe)
 }

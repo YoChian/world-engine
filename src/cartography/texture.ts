@@ -2,7 +2,7 @@ import { prng } from '../engine/mesh.ts'
 import type { Domain } from '../nesting/window.ts'
 import type { Planet } from '../planet/world.ts'
 import { clamp, smooth } from '../planet/geo.ts'
-import { type Layer, palette, fieldFor, paint, tint } from './colors.ts'
+import { type Layer, palette, fieldFor, paint, tint, riverColor } from './colors.ts'
 import type { Grid } from './grid.ts'
 
 /** A band-limited pigment variation. Periodic over longitude, fading at the
@@ -55,7 +55,7 @@ export class Texture {
     if (!this.heights || this.process !== p || this.step !== p.state.step) {
       this.process = p
       this.step = p.state.step
-      this.heights = this.grid.heightmap(p.state.z)
+      this.heights = this.grid.heightmap(p.channel?.bed ?? p.state.z)
     }
     return this.heights
   }
@@ -74,6 +74,8 @@ export class Texture {
     if (natural && !this.grain) this.grain = pigment(w, h, p.config.seed, globe)
     const noise = this.grain
     const rgb = new Uint8ClampedArray(w * h * 4)
+    const depth = natural && p.channel?.area ? p.channel.water : null
+    const surface = depth ? new Uint8ClampedArray(w * h * 4) : null
     const t = m.triangles,
       px = m.width / w
     const power = [39, 10, 3.3, 2.4, 2.1][level]
@@ -104,10 +106,14 @@ export class Texture {
         const elev = z[k]
         const wet = f.ocean[i] * o + f.ocean[j] * r + f.ocean[l] * q
         const sea =
-          elev < 0 &&
           wet > 0 &&
+          (globe ? elev : s.z[i] * o + s.z[j] * r + s.z[l] * q) <= 0 &&
           wet * 2 >= (s.z[i] <= 0 ? o : 0) + (s.z[j] <= 0 ? r : 0) + (s.z[l] <= 0 ? q : 0)
-        const lake = !sea && f.lakeFraction[i] * o + f.lakeFraction[j] * r + f.lakeFraction[l] * q > 0.5
+        const waterDepth = depth && !sea ? o * depth[i] + r * depth[j] + q * depth[l] : 0
+        const lake =
+          !sea &&
+          waterDepth <= 0.01 &&
+          f.lakeFraction[i] * o + f.lakeFraction[j] * r + f.lakeFraction[l] * q > 0.5
         let val
         if (categorical) {
           val = field[o >= r && o >= q ? i : r >= q ? j : l]
@@ -144,6 +150,7 @@ export class Texture {
           grain,
           continent,
         )
+        if (waterDepth > 0.01) color = tint(0xc5b27f, 0x655e50, smooth(-1, 18, waterDepth + grain * 2))
         // Directional illumination from the north-west with a second, longer
         // baseline for ridge enhancement. Keep lakes calm and deposits readable.
         const diffuse = (0.71 + (0.54 * dx + 0.45 * dy) * gain) / Math.sqrt(1 + slope)
@@ -167,8 +174,16 @@ export class Texture {
         rgb[4 * k + 1] = ((color >> 8) & 255) * (1 + light) + highlight * 70 + shadow * 7
         rgb[4 * k + 2] = (color & 255) * (1 + light) + highlight * 55 + shadow * 26
         rgb[4 * k + 3] = 255
+        if (surface && waterDepth > 0.01) {
+          const water = riverColor(waterDepth)
+          const attenuation = 1 + grain * 0.046 + small * 0.024
+          surface[4 * k] = (water >> 16) * attenuation
+          surface[4 * k + 1] = ((water >> 8) & 255) * attenuation
+          surface[4 * k + 2] = (water & 255) * attenuation
+          surface[4 * k + 3] = 255 * smooth(0.01, 0.14, waterDepth)
+        }
       }
     }
-    return { width: w, height: h, rgb, legend }
+    return { width: w, height: h, rgb, legend, surface }
   }
 }

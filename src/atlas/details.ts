@@ -4,7 +4,7 @@ import { type Sample } from './probe.ts'
 import { type Place } from '../planet/geo.ts'
 import { biomes } from '../planet/climate.ts'
 import { MAX_LEVEL, scaleNames, widths } from '../nesting/window.ts'
-import { section } from '../cartography/rivers.ts'
+import { section, supported } from '../nesting/section.ts'
 import { margins } from '../cartography/colors.ts'
 import { coord, dialog, distance, duration, format, get, label, precise } from './dom.ts'
 
@@ -27,12 +27,13 @@ export function inspector(view: View) {
   label('coord', coord(view.selected, level >= 3 ? 5 : level ? 4 : 2))
   const height = format(p.z, level >= 3 ? 1 : 0)
   get('elevation').innerHTML = height + ' <small>m</small>'
-  label('habitat', biomes[p.bi])
+  const habitat = p.river ? '河道' : biomes[p.bi]
+  label('habitat', habitat)
   const list = [
     ['年均气温', format(p.temperature, 1), '°C'],
     ['年降水量', format(p.rain), 'mm'],
-    ...(p.marine
-      ? [['水深', format(p.depth), 'm']]
+    ...(p.marine || p.river || p.lake
+      ? [[p.river ? '水深估值' : '水深', precise(p.depth), 'm']]
       : [
           [
             '节点流量',
@@ -40,7 +41,7 @@ export function inspector(view: View) {
             p.q > 0 && p.q < 0.1 ? 'L/s' : 'm³/s',
           ],
         ]),
-    ['沉积厚度', precise(p.sediment), 'm'],
+    p.river ? ['断面流量', precise(p.channelQ), 'm³/s'] : ['沉积厚度', precise(p.sediment), 'm'],
     [level ? '累计剥蚀' : '构造板块', level ? precise(p.eroded) : '#' + p.plate, level ? 'm' : ''],
     ['构造抬升', format(p.uplift, 3), 'mm/年'],
   ]
@@ -55,9 +56,11 @@ export function inspector(view: View) {
   get('enter').querySelector('small')!.textContent =
     level < MAX_LEVEL ? extent(level + 1) : '间距约 ' + distance(f.spacing)
   get('mobile-enter').querySelector('span')!.textContent = action
-  get('toggle-info').querySelector('span')!.textContent = biomes[p.bi] + ' · ' + height + ' m'
+  get('toggle-info').querySelector('span')!.textContent = habitat + ' · ' + height + ' m'
   for (const el of document.querySelectorAll<HTMLButtonElement>('[data-site]')) {
     const key = el.dataset.site as keyof Frame['sites']
+    if (key === 'uplift') el.hidden = !!f.sites.bank
+    if (key === 'bank') el.hidden = !f.sites.bank
     el.disabled = !f.sites[key] || (key === 'peak' && f.summary.land === 0)
   }
 }
@@ -73,7 +76,22 @@ function table(title: string, data: [string, string][]) {
 const note = (text: string) => '<p class="note">' + text + '</p>'
 export function detailReport(f: Frame, p: Sample, site: Place) {
   label('report-name', '选点详细数据')
-  const { width, depth } = section(p.q)
+  const flow = p.river ? p.channelQ : p.q * p.fraction
+  const { width, depth } = section(flow)
+  const sectionData: [string, string][] = []
+  if (p.river)
+    sectionData.push(
+      ['河面高程', precise(p.z + p.depth) + ' m'],
+      ['选点水深', precise(p.depth) + ' m'],
+      ['重建前地表', precise(p.solverZ) + ' m'],
+    )
+  if (p.river || flow >= f.rivers.gate)
+    sectionData.push(
+      [p.river ? '断面流量' : '主支流量', qLabel(flow)],
+      ['估算河宽', precise(width) + ' m'],
+      ['断面平均深度', precise(depth) + ' m'],
+      ['河宽拟合范围', supported(flow) ? '样本范围内' : '超出样本范围 · 外推'],
+    )
   const extra: [string, string][] = []
   if (p.plate !== null) {
     extra.push(['板块编号', '#' + p.plate], ['板块瞬时速率', format(p.speed!, 2) + ' mm/年'])
@@ -82,8 +100,8 @@ export function detailReport(f: Frame, p: Sample, site: Place) {
   get('data').innerHTML =
     table('地表与地壳', [
       ['位置', coord(site, 6)],
-      ['地貌分类', biomes[p.bi]],
-      ['地表高程', precise(p.z) + ' m'],
+      ['地貌分类', p.river ? '河道' : biomes[p.bi]],
+      [p.river ? '河床高程' : '地表高程', precise(p.z) + ' m'],
       ...(p.marine || p.lake ? [['水深', precise(p.depth) + ' m'] as [string, string]] : []),
       ...extra,
       ['岩性指数', precise(p.rock)],
@@ -98,16 +116,15 @@ export function detailReport(f: Frame, p: Sample, site: Place) {
       ['地表径流深', format(p.runoff, 2) + ' mm/年'],
       ['背景风速', precise(p.wind) + ' m/s'],
     ]) +
+    (sectionData.length ? table('河流断面估计', sectionData) : '') +
     table('对应网格节点 · ' + p.i, [
       ['年平均流量', qLabel(p.q)],
       ['主流向接收节点', p.directed ? String(f.fields.receiver[p.i]) : '无下游节点'],
       ['主支分流比例', p.directed ? percent(p.fraction) : '—'],
       ['使用上层河槽约束', f.fields.inherited[p.i] ? '是' : '否'],
-      ['河宽估值', p.directed && p.q >= f.rivers.gate ? precise(width) + ' m' : '—'],
-      ['河深估值', p.directed && p.q >= f.rivers.gate ? precise(depth) + ' m' : '—'],
     ]) +
     note(
-      '连续地表数据由附近节点内插。流量、去向和板块编号来自权重最大的节点。河宽、河深为经验估算，不能用于水工设计。',
+      '连续地表数据由附近节点内插。节点流量与主流向来自权重最大的节点。断面流量取自覆盖此处的河段。河宽和河深是基于流量的经验估计，超出实测样本范围的误差更大。',
     )
   dialog('report').showModal()
 }
@@ -146,10 +163,16 @@ export function summaryReport(view: View) {
       ['海洋面积', area(s.ocean) + ' · ' + percent(s.ocean / s.total)],
       ['陆域面积（含湖泊）', area(s.land) + ' · ' + percent(s.land / s.total)],
       ['估算湖泊面积', area(s.lakes)],
-      ['最低至最高', format(s.min, 1) + ' 至 ' + format(s.max, 1) + ' m'],
+      ['最低至最高', format(f.terrain.min, 1) + ' 至 ' + format(f.terrain.max, 1) + ' m'],
       ['陆域平均气温', s.land ? format(s.meanTemp, 1) + ' °C' : '—'],
       ['陆域平均年降水', s.land ? format(s.meanRain) + ' mm' : '—'],
     ]) +
+    (f.terrain.area
+      ? table('河槽重建', [
+          ['河面面积估值', area(f.terrain.area) + ' · ' + percent(f.terrain.area / s.total)],
+          ['下切体积估值', volume(f.terrain.volume)],
+        ]) + note('重建的河床用于地图、三维和高度导出。估算的下切量不计入侵蚀和输沙。')
+      : '') +
     table('当前水量收支', ext) +
     (a
       ? table('跨界河道', [

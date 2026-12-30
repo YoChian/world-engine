@@ -3,13 +3,9 @@ import { type Domain, nodePosition } from '../nesting/window.ts'
 import { gates } from '../nesting/transfer.ts'
 import { type Vec, place, unit, plus, scale, arc } from '../planet/geo.ts'
 import { shoreline } from '../planet/interpolation.ts'
+import { section, supported } from '../nesting/section.ts'
 
-/** Indicative hydraulic geometry from mean discharge. Used for visual width and
- * export diagnostics only. Values are not measured bankfull dimensions. */
-export function section(q: number) {
-  if (!(q > 0)) return { width: 0, depth: 0 }
-  return { width: 5.6 * Math.sqrt(q), depth: 0.39 * q ** 0.36 }
-}
+export { section }
 export interface Segment {
   i: number
   j: number
@@ -119,6 +115,7 @@ export function riverCollection(p: Domain, cutoff = gates[p.level ?? 0]) {
           continuation: q < cutoff,
           length_m: p.projection ? s.t * m.lengths[s.edge] : (arc(a, b) * m.width) / (2 * Math.PI),
           width_estimate_m: width,
+          geometry_extrapolated: !supported(q),
           depth_estimate_m: depth,
           from_m: p.state.z[i],
           to_m: p.flow.ocean[j] ? 0 : p.state.z[j],

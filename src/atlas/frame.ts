@@ -4,7 +4,7 @@ import type { Layer } from '../cartography/colors.ts'
 import type { Texture } from '../cartography/texture.ts'
 import { rivers, segmentEnds } from '../cartography/rivers.ts'
 import { gates } from '../nesting/transfer.ts'
-import { transit, riverSite } from '../nesting/inspect.ts'
+import { transit, riverSite, bankSite } from '../nesting/inspect.ts'
 import { nodePosition } from '../nesting/window.ts'
 import { type MarginType } from '../planet/margins.ts'
 import { type Vec, basis, cross, dot, minus, place, unit, vec } from '../planet/geo.ts'
@@ -92,6 +92,10 @@ export function frame(
 ) {
   const { mesh: m, flow: f, state: s, climate: c, level } = model
   const summary = statistics(model)
+  const channel = 'channel' in model ? model.channel : null
+  const z = channel?.bed ?? s.z
+  let peak = 0,
+    low = Infinity
   const uv = new Float32Array(m.n * 2),
     wind = new Float32Array(m.n * 2)
   const site = (i: number) => place(nodePosition(model, i))
@@ -101,6 +105,8 @@ export function frame(
     load = -1
   for (let i = 0; i < m.n; i++) {
     uv[2 * i] = m.xy[2 * i] / m.width
+    if (z[i] > z[peak]) peak = i
+    if (z[i] < low) low = z[i]
     uv[2 * i + 1] = m.xy[2 * i + 1] / m.height
     if (model.projection) {
       const { east, north } = basis(site(i))
@@ -143,6 +149,7 @@ export function frame(
     level,
     summary,
     coverage,
+    terrain: { area: channel?.area ?? 0, volume: channel?.volume ?? 0, min: low, max: z[peak] },
     density,
     dt: model.dt,
     spacing: model.spacing,
@@ -154,13 +161,17 @@ export function frame(
     tectonics: 'tectonics' in model ? borders(model) : null,
     rivers: channels(model, gates[level] * density),
     sites: {
-      peak: site(summary.peak),
+      peak: site(peak),
       river,
+      bank: bankSite(model),
       coast: coast < 0 ? null : site(coast),
       uplift: front < 0 || change <= 0 ? null : site(front),
     },
     fields: {
-      z: Float32Array.from(s.z),
+      z: Float32Array.from(z),
+      solverZ: channel ? Float32Array.from(s.z) : null,
+      riverDepth: channel ? Float32Array.from(channel.water) : null,
+      riverFlow: channel ? Float32Array.from(channel.flux) : null,
       rain: Float32Array.from(s.rainfall),
       runoff: Float32Array.from(s.runoff, (x) => x * 1000),
       temperature: Float32Array.from(c.temp),

@@ -44,6 +44,13 @@ export function records(model: Model, r: Recipe) {
     graph,
     fields: {
       height_m: s.z,
+      ...(!world
+        ? {
+            terrain_m: model.channel.bed,
+            river_depth_m: model.channel.water,
+            river_flow_m3_s: model.channel.flux,
+          }
+        : {}),
       bed_m: s.bed,
       sediment_m: s.sediment,
       eroded_m: s.eroded,
@@ -76,6 +83,7 @@ export function records(model: Model, r: Recipe) {
           inflow_m3_yr: model.waterInput,
           sedimentInput_m3_yr: model.sedimentInput,
           boundary: model.audit(),
+          channel: { estimated_area_m2: model.channel.area, diagnostic_cut_m3: model.channel.volume },
         }),
     statistics: statistics(model),
   }

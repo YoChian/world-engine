@@ -14,6 +14,7 @@ import { patchMesh } from './mesh.ts'
 import { inherit, type Inherited, localClimate } from './fields.ts'
 import { valleys, type Valleys } from './valleys.ts'
 import { condition } from './condition.ts'
+import { channelTerrain, type ChannelTerrain } from './section.ts'
 
 export const localDt = [0, 12500, 1250, 100, 8]
 export const SPINUP = 16
@@ -44,7 +45,15 @@ export class Patch implements Domain {
   private work: ReturnType<typeof scratch>
   private slope: ReturnType<typeof slopeWork>
   private routing: RoutingOptions
+  private parentChannel?: ChannelTerrain
+  private channelCache?: ChannelTerrain
+  get channel() {
+    if (!this.channelCache || this.channelCache.step !== this.state.step)
+      this.channelCache = channelTerrain(this, this.window, this.parentChannel)
+    return this.channelCache
+  }
   constructor(parent: Domain, where: Place, n?: number) {
+    this.parentChannel = parent.channel
     const win = (this.window = plan(parent, where, parent.projection?.spec.radius ?? EARTH))
     this.level = win.level
     this.projection = win.projection
@@ -105,6 +114,7 @@ export class Patch implements Domain {
     this.refresh()
   }
   refresh() {
+    this.channelCache = undefined
     const { mesh: m, state: s, climate: w, flow: f } = this
     surface(s)
     localClimate(m, s, w, this.inherited)

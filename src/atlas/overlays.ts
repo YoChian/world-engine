@@ -7,7 +7,7 @@ export type Overlays = {
   borders: boolean
   wind: boolean
   grid: boolean
-  width: boolean
+  surface: boolean
   velocity: boolean
 }
 export const initialOverlays: Overlays = {
@@ -15,7 +15,7 @@ export const initialOverlays: Overlays = {
   borders: false,
   wind: false,
   grid: false,
-  width: false,
+  surface: true,
   velocity: false,
 }
 type Ctx = CanvasRenderingContext2D
@@ -55,7 +55,7 @@ function plates(ctx: Ctx, f: Frame, w: number, h: number) {
   }
   ctx.restore()
 }
-function streams(ctx: Ctx, f: Frame, w: number, h: number, physical: boolean) {
+function streams(ctx: Ctx, f: Frame, w: number, h: number) {
   const { rivers: r, level, layer } = f
   const factor = w / (level ? 1536 : 2048)
   const scale = f.extent ? w / f.extent.width : 0
@@ -67,9 +67,7 @@ function streams(ctx: Ctx, f: Frame, w: number, h: number, physical: boolean) {
     const order = clamp(Math.log2(q / r.gate), 0, 26)
     const normal = ((level ? 0.56 : 0.82) + (level ? 0.21 : 0.34) * order) * (primary ? 1 : 0.7) * factor
     const simulated = scale * section(q).width
-    const width = physical
-      ? Math.max(normal, simulated)
-      : Math.max(normal, Math.min(simulated, 5.5 * factor))
+    const width = Math.max(normal, Math.min(simulated, 5.5 * factor))
     const band = Math.max(1, Math.round(4 * width))
     const key = band * 4 + ((primary ? 1 : 0) + (order >= 1.65 ? 2 : 0))
     if (!groups.has(key)) groups.set(key, [])
@@ -185,7 +183,14 @@ export function compose(f: Frame, overlays: Overlays, map: MapImage = f.map) {
   canvas.height = h
   const ctx = canvas.getContext('2d')!
   ctx.putImageData(new ImageData(rgb, w, h), 0, 0)
-  if (overlays.rivers) streams(ctx, f, w, h, overlays.width)
+  if (overlays.rivers) streams(ctx, f, w, h)
+  if (overlays.surface && map.surface) {
+    const water = document.createElement('canvas')
+    water.width = w
+    water.height = h
+    water.getContext('2d')!.putImageData(new ImageData(map.surface, w, h), 0, 0)
+    ctx.drawImage(water, 0, 0)
+  }
   if (overlays.grid) graticule(ctx, f, w, h)
   if (overlays.borders) plates(ctx, f, w, h)
   if (overlays.velocity) vectors(ctx, f, w, h, true)

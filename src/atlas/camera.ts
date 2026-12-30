@@ -170,7 +170,13 @@ export function buildTile(f: Frame, water: boolean): Tile {
   const width = f.extent.width
   const vertices = new Float32Array(3 * s.z.length)
   for (let i = 0; i < s.z.length; i++) {
-    const z = !water ? s.z[i] : s.ocean[i] ? 0 : s.z[i] + (s.lake[i] > 0.5 ? s.depth[i] : 0)
+    const z = !water
+      ? s.z[i]
+      : s.ocean[i]
+        ? 0
+        : s.lake[i] > 0.5 && (s.riverDepth?.[i] ?? 0) <= 0.01
+          ? (s.solverZ ?? s.z)[i] + s.depth[i]
+          : s.z[i] + (s.riverDepth?.[i] ?? 0)
     min = Math.min(min, z)
     max = Math.max(max, z)
     vertices[3 * i] = uv[2 * i]

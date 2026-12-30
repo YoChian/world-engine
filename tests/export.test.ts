@@ -85,7 +85,7 @@ test('River geometry, continuous downstream traces, hydraulic estimates and date
   assert.deepEqual(parts[0][1], [180, parts[1][0][1]])
   assert.ok(parts[0][1][1] > 1)
   assert.deepEqual(section(0), { width: 0, depth: 0 })
-  assert.equal(section(100).width, 56)
+  assert.ok(Math.abs(section(100).width - 89.32237) < 1e-4)
   for (const p of [world, patch]) {
     const q = 120,
       network = rivers(p, q),
@@ -167,10 +167,19 @@ test('Metric GLB mesh and diagnostic JSON preserve physical geometry and multi-f
     assert.equal(json.buffers[0].byteLength, b.length - n - 28)
     const at = n + 28,
       point = [0, 1, 2].map((j) => b.readFloatLE(at + j * 4))
-    assert.ok(Math.abs((p.level ? point[1] : Math.hypot(...point) - EARTH) - p.state.z[0]) < 0.6)
+    assert.ok(
+      Math.abs(
+        (p.level ? point[1] : Math.hypot(...point) - EARTH) -
+          ('channel' in p ? p.channel.bed : p.state.z)[0],
+      ) < 0.6,
+    )
     const r = recipe(worldDefaults, 2)
     const d = JSON.parse(records(p, p.level ? enter(r, where, 3) : r))
     assert.deepEqual(d.fields.height_m, Array.from(p.state.z))
+    if ('channel' in p) {
+      assert.deepEqual(d.fields.terrain_m, Array.from(p.channel.bed))
+      assert.deepEqual(d.fields.river_depth_m, Array.from(p.channel.water))
+    }
     assert.deepEqual(d.graph.fraction, Array.from(p.flow.weights))
     assert.equal(d.domain.indexBase, 0)
   }
