@@ -400,6 +400,7 @@ async function check({ mobile = false, cpu = false } = {}) {
     await click('#more')
     assert.match(await text('#data'), /节点/)
     assert.match(await text('#data'), /河床高程/)
+    assert.match(await text('#data'), /水深加权/)
     assert.match(await text('#data'), /外推/)
     await click('#report .dismiss')
     await page.mouse.click(595, 355)

@@ -144,6 +144,11 @@ export function detailReport(f: Frame, p: Sample, site: Place) {
       ['背景风速', precise(p.wind) + ' m/s'],
     ]) +
     (sectionData.length ? table('河流断面估计', sectionData) : '') +
+    (p.river
+      ? note(
+          '断面流量按附近河段的水深加权，窗口边缘还会混合父层数据。核对汇流时请看下方节点的年平均流量和分流比例。',
+        )
+      : '') +
     table('对应网格节点 · ' + p.i, [
       ['年平均流量', qLabel(p.q)],
       ['主流向接收节点', p.directed ? String(f.fields.receiver[p.i]) : '无下游节点'],
@@ -151,7 +156,7 @@ export function detailReport(f: Frame, p: Sample, site: Place) {
       ['使用上层河槽约束', f.fields.inherited[p.i] ? '是' : '否'],
     ]) +
     note(
-      '连续地表数据由附近节点内插。节点流量与主流向来自权重最大的节点。断面流量取自覆盖此处的河段。河宽和河深是基于流量的经验估计，超出实测样本范围的误差更大。',
+      '连续地表数据由附近节点内插。节点流量与主流向来自权重最大的节点。河宽和河深是基于流量的经验估计，超出实测样本范围的误差更大。',
     )
   dialog('report').showModal()
 }

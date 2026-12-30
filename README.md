@@ -1,5 +1,7 @@
 # World Engine · 行星地貌生成器
 
+**[当前阶段总结](docs/status.md)**　·　2026-12-30　·　1.0.1 候选版。生成器可离线使用，汇合口对照暂停在第 59/72 组。
+
 用一个种子生成一颗虚构行星，推进板块运动、气候、汇流与侵蚀，沿海岸或河道逐层进入局部地形。计算在本机进行。地图、求解代码、示例和界面已装在一个文件里。
 
 **[打开生成器](index.html)**　·　[真实流域对照](alsea.html)　·　[独立区域实验](region.html)　·　[命令行与代码接口](docs/cli.md)　·　[模块与验收](docs/world-design.md)　·　[验证结果与边界](docs/validation.md)
@@ -84,14 +86,14 @@ npm run browser
 
 ## 保存与回溯
 
-完整包 `world-engine-v1.0.1.zip` 含离线页面、命令行程序、源码、测试和复验数据。另附的 `estuary-v1.0.1.zip` 是第 48 步的[河口地形及变化记录](docs/validation.md)。解压样例后，在页面「导入」中选择以 `.world.json` 结尾的文件可以重建该地图。
+[GitHub 阶段快照](https://github.com/YoChian/world-engine/releases/tag/checkpoint%2Fconfluences-59)提供离线页面、命令行程序、源码、测试和复验数据。另附的 `estuary-v1.0.1.zip` 是第 48 步的[河口地形及变化记录](docs/validation.md)。解压样例后，在页面「导入」中选择以 `.world.json` 结尾的文件可以重建该地图。
 
-需要提交历史时，可在存放独立历史包的目录执行以下命令。Git 会创建新目录，保留已有的工作副本。
+需要提交历史时，使用以下命令克隆仓库、查看标签并单独导出旧版本。
 
 ```sh
-git clone world-engine-v1.0.1.bundle world-engine-history
+git clone https://github.com/YoChian/world-engine.git world-engine-history
 git -C world-engine-history log --oneline --decorate
 git -C world-engine-history archive --format=zip --output=../world-engine-comparison.zip checkpoint/comparison
 ```
 
-`v1.0.1` 包含[汇合口的河床修正](docs/hydraulic.md)。`v1.0.0` 保留修正前的地形。早期独立区域实验有 `v0.1.0` 至 `v0.3.0`，中间的研究阶段使用 `checkpoint/*` 标签。上面最后一条命令演示如何取出其中一个检查点。
+`checkpoint/confluences-59` 包含[汇合口的河床修正](docs/hydraulic.md)。`v1.0.0` 保留修正前的地形。早期独立区域实验有 `v0.1.0` 至 `v0.3.0`，中间的研究阶段使用 `checkpoint/*` 标签。上面最后一条命令演示如何取出其中一个检查点。
