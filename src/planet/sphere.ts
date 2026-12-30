@@ -105,6 +105,24 @@ export function angleArea(p: Vec, a: Vec, b: Vec) {
   )
 }
 
+// Morton order affects data locality only. The three-dimensional code avoids a
+// longitude seam and keeps neighbouring sites in nearby memory for transport.
+function ordered(xyz: Float64Array) {
+  const code = (x: number) => {
+    let a = Math.min(1023, Math.max(0, Math.floor(512 * (x + 1))))
+    a = (a | (a << 16)) & 0x030000ff
+    a = (a | (a << 8)) & 0x0300f00f
+    a = (a | (a << 4)) & 0x030c30c3
+    return (a | (a << 2)) & 0x09249249
+  }
+  const n = xyz.length / 3
+  const keys = Uint32Array.from(
+    { length: n },
+    (_, i) => code(xyz[3 * i]) | (code(xyz[3 * i + 1]) << 1) | (code(xyz[3 * i + 2]) << 2),
+  )
+  const ids = Uint32Array.from({ length: n }, (_, i) => i).sort((a, b) => keys[a] - keys[b])
+  return Float64Array.from({ length: xyz.length }, (_, k) => xyz[3 * ids[Math.floor(k / 3)] + (k % 3)])
+}
 export function makeSphere(seed: number, n = 24576, radius = EARTH, passes = 2): Sphere {
   if (
     !Number.isInteger(n) ||
@@ -118,6 +136,7 @@ export function makeSphere(seed: number, n = 24576, radius = EARTH, passes = 2):
   let xyz = new Float64Array(3 * n)
   for (let i = 0; i < n; i++) xyz.set(randomUnit(random), i * 3)
   for (let pass = 0; ; pass++) {
+    if (pass === passes) xyz = ordered(xyz)
     const { triangles, offsets, neighbors, left, across, opposite, centers } = connect(xyz)
     if (pass < passes) {
       // Vector area integral of each great-circle polygon. On arc a→b the contribution
