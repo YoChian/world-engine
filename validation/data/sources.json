@@ -1,0 +1,150 @@
+{
+  "dem": {
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n45w124/USGS_1_n45w124.tif",
+    "sha256": "e7e567408c087b1bb2f8349ef69b30cd7e58d299d22a33a86d13e24274e4520f"
+  },
+  "site": {
+    "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-14306500?f=json",
+    "sha256": "a8f9723b119b9e11c212e48a622904c28f9cc05e94750cbe17a13ad21513fabf"
+  },
+  "outlet": {
+    "url": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-14306500",
+    "sha256": "bceed424691cd641743f99e7d455ae7ea80fa3a13a7d5a3299ec3f4d43727a31"
+  },
+  "detail": {
+    "url": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-14306500/basin?simplified=false",
+    "sha256": "69f3ba6202ac67c987108091b6e81a7b9e676b0d4212e08a86f12434c80a41fb"
+  },
+  "network": {
+    "url": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-14306500/navigation/UT/flowlines?distance=200&f=json",
+    "sha256": "7b858f3a799b5ce3f7adc55df2a0adb5438d7999d90aae47bc089e5dce87b377"
+  },
+  "main": {
+    "url": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-14306500/navigation/UM/flowlines?distance=200&f=json",
+    "sha256": "4462c6605f5a11f2a4b45c80fc674fa8a1989ec961c3f29e7b46d0ea33e07de5"
+  },
+  "flow": {
+    "url": "https://waterservices.usgs.gov/nwis/dv/?format=rdb&sites=14306500&startDT=1991-01-01&endDT=2020-12-31&parameterCd=00060&statCd=00003",
+    "sha256": "95fc43610f2058dbc0a03fbb7f444972eaf37452866ea9f82b3b825be195526e"
+  },
+  "1991.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/1991",
+    "sha256": "82ec1485a9a669c33d3d2919573672125280cc40b2b260bfce8550738d845ec1"
+  },
+  "1992.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/1992",
+    "sha256": "eee3e0efa35b36669d0af83fb01d3b2063a168bd184af3bd15e9f65fd57801b4"
+  },
+  "1993.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/1993",
+    "sha256": "4db0e85f5f4ab9d6365b9a419d5ca4c0d3f42e2dfea5a9928b93cc35efb55170"
+  },
+  "1994.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/1994",
+    "sha256": "3b03b32d681804d417f61a93abed188d90213aed89bf327b37287d884dbc1cd3"
+  },
+  "1995.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/1995",
+    "sha256": "a406bba47344613163ce9b0d163869d09b44f1ae95e35105a7c36e9eb2430717"
+  },
+  "1996.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/1996",
+    "sha256": "6a7910b9d6da4f1b3c6315369c2ab565cd7c2089897571adcaddfc93672b8feb"
+  },
+  "1997.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/1997",
+    "sha256": "3b9e34f0b501cf37bedcf175ef820b9b329bd09a42949dd13c185e4201c2f42f"
+  },
+  "1998.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/1998",
+    "sha256": "0d369989f185dc5ac34c5eb836d0163b3a172092ae4ebdc32dd8c6d5698e96c2"
+  },
+  "1999.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/1999",
+    "sha256": "cb90ecb90e332bd7694317cdb7e7361f706387d169342f3e89355b4e28e05a62"
+  },
+  "2000.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2000",
+    "sha256": "e4cc17cb441521c87a33c058703b8b389565b532a9b0d9fcc472e2d863635f2f"
+  },
+  "2001.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2001",
+    "sha256": "93966c9b28430171c1209ed9bc38ff5a306e7e223eab1cf01ef881dd1895c5ed"
+  },
+  "2002.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2002",
+    "sha256": "cf84b45a2c4ec4900856bc9438e8ed48120ee5562637a1835cbd187db4d50948"
+  },
+  "2003.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2003",
+    "sha256": "d1ff93acd3ee71ba41dcb2f7c0d6408bd0b0bd4f2a28332472522feba51d9d63"
+  },
+  "2004.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2004",
+    "sha256": "b6f49d15e349058305bdd9d6a2853c302bdd1cfffcd123d351763189927486c0"
+  },
+  "2005.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2005",
+    "sha256": "c1a04c0b326634680a6ed21ff0886438d893b8747602f91e3aaf9a1d50c818f9"
+  },
+  "2006.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2006",
+    "sha256": "710734fb790090b50f0f7a9733fda4eac23711d1b84064e9389b01e0d42d08de"
+  },
+  "2007.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2007",
+    "sha256": "6bdceb2a7d5d3898f1d7af03a2334319c49d0b7bbcf6ba70077ed3016dfa8f9d"
+  },
+  "2008.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2008",
+    "sha256": "b9788ab1d7f4134687d3b954d8c201294414e1eb0a0b457aae836e2cd4730525"
+  },
+  "2009.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2009",
+    "sha256": "56c14eb93e6bd63accdde228ba48cbe31db1aeb085e9b42293f0ced3f1d9e0bb"
+  },
+  "2010.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2010",
+    "sha256": "26c5ce844f3685d2d213f8f73fb9a4880785abd0e5c7e58de9853aa073758a0e"
+  },
+  "2011.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2011",
+    "sha256": "4fa48709d1023e8eaaaf9a66e76cacb371a5180533310f8110a9e4b95f05c46e"
+  },
+  "2012.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2012",
+    "sha256": "1f1625fc2cbf4086e625efad3a16ac4609811c008bae4746987804a03274eefa"
+  },
+  "2013.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2013",
+    "sha256": "8979398fcef85efbf4e1775541106e58a6d795cbe0cb4b01524ffcb88a4d8364"
+  },
+  "2014.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2014",
+    "sha256": "2c6c8b7a91135f2993a42ec5c1f8ec12daad35feac428204213149c53aa75ab6"
+  },
+  "2015.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2015",
+    "sha256": "72e91a0283dd124f81b91facd3fd99f2bc5c6b3a0a375995f211bf111689a56f"
+  },
+  "2016.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2016",
+    "sha256": "4987263b5efdbe20bc7450854dd9b5ac65d8c316cf88ad1974d2df89b04924c3"
+  },
+  "2017.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2017",
+    "sha256": "581818489fb72ba8fa06b920da7116a881f81fcf0d3c571edf46caa4ffe2d28d"
+  },
+  "2018.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2018",
+    "sha256": "ced796824348b746b07b7095b209a03a6e50ec5cef73e4b4f4d951a15dc44cf6"
+  },
+  "2019.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2019",
+    "sha256": "11bee10a095b7c237f7ff07c1d0a89dff1cf78be3b28bd1a246a12638d69669f"
+  },
+  "2020.zip": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2020",
+    "sha256": "7774776ab6e66ca926cad8bbb8128aaca4b79b627e6e8c4b1bfe7b9d924b4d77"
+  }
+}
