@@ -84,14 +84,14 @@ npm run browser
 
 ## 保存与回溯
 
-完整包 `world-engine-v1.0.0.zip` 含离线页面、命令行程序、源码、测试和复验数据。另附的 `estuary-v1.0.0.zip` 是第 48 步的[河口地形及变化记录](docs/validation.md)。解压样例后，在页面「导入」中选择以 `.world.json` 结尾的文件可以重建该地图。
+完整包 `world-engine-v1.0.1.zip` 含离线页面、命令行程序、源码、测试和复验数据。另附的 `estuary-v1.0.1.zip` 是第 48 步的[河口地形及变化记录](docs/validation.md)。解压样例后，在页面「导入」中选择以 `.world.json` 结尾的文件可以重建该地图。
 
 需要提交历史时，可在存放独立历史包的目录执行以下命令。Git 会创建新目录，保留已有的工作副本。
 
 ```sh
-git clone world-engine-v1.0.0.bundle world-engine-history
+git clone world-engine-v1.0.1.bundle world-engine-history
 git -C world-engine-history log --oneline --decorate
 git -C world-engine-history archive --format=zip --output=../world-engine-comparison.zip checkpoint/comparison
 ```
 
-`v1.0.0` 标记本次完整版本，早期独立区域实验有 `v0.1.0` 至 `v0.3.0`，中间的研究阶段使用 `checkpoint/*` 标签。上面最后一条命令演示如何取出其中一个检查点。
+`v1.0.1` 包含[汇合口的河床修正](docs/hydraulic.md)。`v1.0.0` 保留修正前的地形。早期独立区域实验有 `v0.1.0` 至 `v0.3.0`，中间的研究阶段使用 `checkpoint/*` 标签。上面最后一条命令演示如何取出其中一个检查点。

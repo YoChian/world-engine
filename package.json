@@ -1,7 +1,7 @@
 {
   "name": "world-engine",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -16,6 +16,8 @@
     "experiment": "node --experimental-strip-types scripts/experiment.ts",
     "scale": "node --experimental-strip-types scripts/scale.ts",
     "hydraulic": "node --experimental-strip-types scripts/hydraulic.ts",
+    "confluences": "node --experimental-strip-types scripts/confluences.ts",
+    "confluences:profile": "node --experimental-strip-types scripts/confluence-profile.ts",
     "runoff": "node --experimental-strip-types scripts/runoff.ts",
     "large-rivers": "node --experimental-strip-types scripts/large-rivers.ts",
     "planet": "node --experimental-strip-types scripts/planet.ts",

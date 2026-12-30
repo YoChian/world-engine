@@ -107,6 +107,9 @@ export function outside(parent: ChannelLine[], win: WindowPlan) {
   return lines
 }
 
+/** Controls for the confluence experiment. Only 'joint' is used by the atlas. */
+export type BedJoin = 'priority' | 'lower' | 'joint'
+
 /** Diagnostic bathymetry, distinct from the effective heights used by the
  * channel/landscape solver. No accumulation across time steps or zooms. */
 export function channelTerrain(
@@ -114,6 +117,7 @@ export function channelTerrain(
   win: WindowPlan,
   parent?: ChannelTerrain,
   locals = segments(p),
+  join: BedJoin = 'joint',
 ): ChannelTerrain {
   const { mesh: m, state: s, flow: f, spacing } = p
   const { n, width, height, xy } = m
@@ -133,11 +137,11 @@ export function channelTerrain(
     next[i] = head[k]
     head[k] = i
   }
-  for (const line of lines) {
+  function visit(line: ChannelLine, extra?: Float64Array) {
     const { x, y, u, v, h, z, q } = line
     const { width: b, depth: d } = section(q)
     const strength = smooth(0.85, 2.1, b / spacing)
-    if (!strength) continue
+    if (!strength) return
     const radius = b * 0.5,
       rad2 = radius * radius
     const top = Math.max(0, Math.floor((Math.min(y, v) - radius) / grid))
@@ -147,20 +151,18 @@ export function channelTerrain(
     const dx = u - x,
       dy = v - y,
       len = dx * dx + dy * dy
-    if (len < 1e-12) continue
+    if (len < 1e-12) return
     for (let row = top; row <= bottom; row++)
       for (let col = left; col <= right; col++) {
         for (let i = head[row * nx + col]; i >= 0; i = next[i]) {
-          if (f.ocean[i]) continue
+          if (f.ocean[i] || (extra && !water[i])) continue
           const ex = xy[i * 2] - x,
             ey = xy[i * 2 + 1] - y,
             t = clamp((ex * dx + ey * dy) / len)
           const r = ((ex - t * dx) ** 2 + (ey - t * dy) ** 2) / rad2
           if (r >= 1) continue
-          // Prefer the closest normalized axis. Small tributaries must not
-          // punch narrow holes in the bed of a much larger main stem.
-          if (flux[i] > q * 2) continue
-          if (best[i] <= r && flux[i] * 2 >= q) continue
+          // First select the controlling reach for stage and discharge.
+          if (!extra && (flux[i] > q * 2 || (best[i] <= r && flux[i] * 2 >= q))) continue
           const stage = h + t * (z - h),
             height = s.z[i],
             rise = height - stage
@@ -173,6 +175,17 @@ export function channelTerrain(
           if (f.lakeFraction[i] > 0.5 && f.lakeDepth[i] > 0.35 * d) continue
           const delta = -Math.max(0, cut) * mask
           const depth = Math.max(0, mask * (stage - height) - delta)
+          if (extra) {
+            if (depth < 1e-6) continue
+            // A second wet profile can continue through an otherwise
+            // shallow bank. It must supply both the lower bed AND the
+            // water column over it. Never combine the cut of one reach
+            // with the depth of another, or add cuts along the same axis.
+            const lower = change[i] - delta
+            const shared = join === 'lower' ? lower : Math.min(lower, depth - water[i])
+            extra[i] = Math.max(extra[i], shared)
+            continue
+          }
           if (depth < 1e-6) {
             if (water[i] === 0) change[i] = Math.min(change[i], delta)
             continue
@@ -183,6 +196,15 @@ export function channelTerrain(
           flux[i] = q
         }
       }
+  }
+  for (const line of lines) visit(line)
+  if (join !== 'priority') {
+    const extra = new Float64Array(n)
+    for (const line of lines) visit(line, extra)
+    for (let i = 0; i < n; i++) {
+      change[i] -= extra[i]
+      water[i] += extra[i]
+    }
   }
   // Match the already reconstructed parent bed and non-negative water
   // depth along the actual perimeter. Never excavate a second time.

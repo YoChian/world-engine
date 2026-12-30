@@ -33,6 +33,76 @@ def description(path):
     raise ValueError(f"Missing PNG description in {path}")
 
 
+def check_sections(path, ref, elevation, depth, types):
+    """Trace east-west sections directly across the exported triangles.
+
+    The browser interpolates by locating the face under each pixel. Here each
+    scanline is pieced together from its intersections with the mesh edges.
+    """
+    mesh = json.loads(path.read_text(encoding="utf8"))
+    spec = mesh["domain"]["projection"]
+    crs, transform, (rows, cols) = ref
+    w, h = spec["width"], spec["height"]
+    projection = crs.to_dict()
+    if projection.get("proj") != "gnom" or projection.get("units") != "m":
+        raise ValueError("Expected a gnomonic window in metres")
+    np.testing.assert_allclose(
+        [projection[k] for k in ("lat_0", "lon_0", "x_0", "y_0", "R")],
+        [spec["lat"], spec["lon"], 0, 0, spec["radius"]],
+        rtol=1e-12, atol=1e-8,
+    )
+    expected = rasterio.transform.from_origin(
+        spec["offsetX"] - w / 2, -spec["offsetY"] + h / 2, w / cols, h / rows
+    )
+    np.testing.assert_allclose(tuple(transform), tuple(expected), rtol=1e-12, atol=1e-8)
+    x, y = np.asarray(mesh["geometry"]["east_south_m"]).reshape(-1, 2).T
+    triangles = np.asarray(mesh["geometry"]["triangles"]).reshape(-1, 3)
+    a, b = triangles.ravel(), np.roll(triangles, -1, axis=1).ravel()
+    # A shared edge appears twice. Its two orientations give the same
+    # intersection, so it is enough to sort and deduplicate abscissae below.
+    z = np.asarray(mesh["fields"]["terrain_m"])
+    d = np.asarray(mesh["fields"]["river_depth_m"])
+    edge = np.argmax(np.abs(z[a] - z[b]))
+    cuts = set(np.linspace(0, rows - 1, 25, dtype=int))
+    cuts.add(min(rows - 1, int((y[a[edge]] + y[b[edge]]) * 0.5 * rows / h)))
+    centres = (np.arange(cols) + 0.5) * w / cols
+    top, bottom = np.minimum(y[a], y[b]), np.maximum(y[a], y[b])
+    worst_z = worst_d = 0
+    rivers = 0
+    for row in sorted(cuts):
+        distance = (row + 0.5) * h / rows
+        hit = (top <= distance) & (bottom > distance)
+        i, j = a[hit], b[hit]
+        t = (distance - y[i]) / (y[j] - y[i])
+        position, index = np.unique(x[i] + t * (x[j] - x[i]), return_index=True)
+        if len(position) < 2 or position[0] > centres[0] or position[-1] < centres[-1]:
+            raise ValueError(f"Incomplete section at row {row}")
+
+        def section(values):
+            on_edge = values[i] + t * (values[j] - values[i])
+            return np.interp(centres, position, on_edge[index])
+
+        terrain, water = section(z), section(d)
+        if not np.isfinite(terrain).all() or not np.isfinite(water).all():
+            raise ValueError("Non-finite mesh section")
+        worst_z = max(worst_z, np.max(np.abs(terrain - elevation[row])))
+        river = types[row] == 3
+        if np.any((types[row] != 1) & ~river & (water > 0.01001)) or np.any(river & (water < 0.00999)):
+            raise ValueError(f"Wrong resolved river class at row {row}")
+        if river.any():
+            rivers += int(river.sum())
+            worst_d = max(worst_d, np.max(np.abs(water[river] - depth[row, river])))
+    # Pixel weights and output bands are single precision. Scale tolerance
+    # to the mesh relief, not to a fixed percentage of the section itself.
+    def tolerance(values):
+        return max(1e-5, 4 * np.finfo("float32").eps * np.max(np.abs(values)))
+
+    if worst_z > tolerance(z) or worst_d > tolerance(d):
+        raise ValueError(f"Mesh and raster disagree at pixel centres: {worst_z} m bed, {worst_d} m depth")
+    print("Mesh sections", len(cuts), "pixels", cols * len(cuts), "river pixels", rivers,
+          "max bed / depth residual (m)", f"{worst_z:.7g}", f"{worst_d:.7g}")
+
+
 def inspect(folder, prefix):
     def file(s):
         return folder / (prefix + s)
@@ -64,6 +134,8 @@ def inspect(folder, prefix):
             raise ValueError("Globe has no resolved channel profiles")
     elif not ref[0].is_projected:
         raise ValueError("Unknown map projection")
+    elif file("-mesh.json").is_file():
+        check_sections(file("-mesh.json"), ref, elevation, depth, types)
     png, = folder.glob(prefix + "-h16_*.png")
     desc = description(png)
     with warnings.catch_warnings():
