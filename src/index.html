@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101a21" />
+    <title>World Engine · 地貌演化实验室</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <button id="drawer" class="mobile icon" aria-label="模拟参数" data-i="sliders"></button>
+      <svg class="logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M2 21 15 4l7 9 5-5 11 13-17 9z" fill="#65e0c3" fill-opacity=".12" />
+        <path
+          d="M3 20 15 4l12 16m-8-9 4 4 4-6 10 11-17 9-17-9Zm1 6 16 9 16-9M9 21l6-8 6 8"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+      </svg>
+      <h1>World Engine</h1>
+      <span class="title">地貌演化实验室</span>
+      <div class="spacer"></div>
+      <span class="status" id="status"><i></i><span>构建网格</span></span>
+      <button id="help" class="link" data-i="help" aria-label="模型说明"><span>模型说明</span></button>
+      <button id="export" class="outline" data-i="download" aria-label="导出数据" disabled>
+        导出<span>数据</span>
+      </button>
+    </header>
+    <main>
+      <div id="scrim"></div>
+      <aside aria-label="地形与模型参数">
+        <div class="scroll">
+          <div class="row heading">
+            <span data-i="mountain">初始地形</span>
+            <div class="spacer"></div>
+            <button id="closePanel" class="icon mobile" data-i="x" aria-label="关闭参数面板"></button>
+          </div>
+          <div id="presets" class="presets">
+            <button data-terrain="range" aria-pressed="true">
+              <svg viewBox="0 0 68 34">
+                <path d="M2 30 16 14l6 5L34 3l12 17 6-8 14 18Z" />
+                <path d="m15 30 7-11m12-16-5 18 5-3 6 12m6-10 6 10M12 19l5 1 1-4" />
+              </svg>
+              山系
+            </button>
+            <button data-terrain="dome">
+              <svg viewBox="0 0 68 34">
+                <path d="M2 30Q12 26 21 15Q34 -4 47 15Q55 26 66 30Z" />
+                <path d="M34 6Q29 12 25 21L16 30M36 7Q39 17 50 30M33 12l-2 10-4 8" />
+              </svg>
+              穹隆
+            </button>
+            <button data-terrain="rift">
+              <svg viewBox="0 0 68 34">
+                <path d="m2 30 12-18 9-5 7 20h8l6-20 10 7 12 16Z" />
+                <path d="m23 7-9 18-5 5m35-23 5 15 7 8M30 27l-7 3m15-3 7 3" />
+              </svg>
+              裂谷
+            </button>
+          </div>
+          <div class="seedRow">
+            <label for="seed">地形种子</label
+            ><input
+              id="seed"
+              type="number"
+              min="0"
+              max="2147483647"
+              step="1"
+              value="2026"
+              inputmode="numeric"
+            /><button
+              class="icon"
+              id="dice"
+              data-i="dice"
+              title="随机种子"
+              aria-label="随机种子"
+            ></button>
+          </div>
+          <hr />
+          <div class="row heading">
+            <span data-i="sliders">演化参数</span>
+            <div class="spacer"></div>
+            <button class="link small" id="reset" data-i="reset">恢复默认</button>
+          </div>
+          <div id="controls"></div>
+        </div>
+        <div class="panelFoot">
+          <button id="apply" class="primary" data-i="refresh">应用并重算</button>
+        </div>
+      </aside>
+      <section class="work">
+        <div class="viewport" id="viewport">
+          <canvas
+            id="map"
+            tabindex="0"
+            aria-label="区域地貌，可滚轮缩放、拖动平移、点选查看高程与水文信息"
+          ></canvas>
+          <div id="layers" class="glass" role="group" aria-label="地图图层"></div>
+          <div id="compass" aria-hidden="true">
+            <b>N</b
+            ><svg viewBox="0 0 40 48">
+              <circle cx="20" cy="23" r="16" fill="none" stroke="currentColor" opacity=".45" />
+              <path fill="currentColor" d="M20 1 29 38 20 30 11 38Z" />
+              <path fill="#15252e" d="M20 6v23l7 6Z" />
+            </svg>
+          </div>
+          <div id="legend" class="glass">
+            <div class="row">
+              <strong></strong><span class="spacer"></span><span id="legendAux"></span>
+            </div>
+            <div id="legendRamp"></div>
+            <div class="row ticks"></div>
+          </div>
+          <div class="mapFoot">
+            <span class="scale"><span id="scaleText"></span><i id="scaleLine"></i></span
+            ><span id="mapSize">120 × 90 km</span><span id="readout">点选地图查看网格</span>
+          </div>
+          <div id="mapActions">
+            <div class="glass column">
+              <button
+                class="icon"
+                id="river"
+                data-i="river"
+                title="叠加河网"
+                aria-label="叠加河网"
+                aria-pressed="true"
+              ></button>
+              <button
+                class="icon"
+                id="mesh"
+                data-i="tri"
+                title="叠加模拟网格"
+                aria-label="叠加模拟网格"
+                aria-pressed="false"
+              ></button>
+            </div>
+            <div class="glass column">
+              <button class="icon" id="plus" data-i="plus" title="放大" aria-label="放大"></button>
+              <button class="icon" id="minus" data-i="minus" title="缩小" aria-label="缩小"></button>
+              <button
+                class="icon"
+                id="fit"
+                data-i="focus"
+                title="查看全域"
+                aria-label="查看全域"
+              ></button>
+            </div>
+          </div>
+          <section id="inspect" class="glass" hidden>
+            <div class="row">
+              <b>网格信息</b>
+              <div class="spacer"></div>
+              <button class="icon" data-i="x" id="unpin" aria-label="取消选中"></button>
+            </div>
+            <dl></dl>
+          </section>
+          <div id="loading" class="glass" role="status">
+            <span class="spinner"></span><span>生成不规则网格…</span>
+          </div>
+          <div id="tip" class="glass" hidden role="status"></div>
+        </div>
+        <div class="timeline">
+          <div class="row rail">
+            <span class="era"><span>演化时间</span><strong id="years">0</strong> 年</span>
+            <div class="timelineButtons">
+              <button
+                id="first"
+                class="icon"
+                data-i="first"
+                title="回到初始地形"
+                aria-label="回到初始地形"
+              ></button>
+              <button id="play" class="icon" data-i="play" title="播放" aria-label="播放"></button>
+              <button
+                id="next"
+                class="icon"
+                data-i="next"
+                title="前进一步，2,500 年"
+                aria-label="前进一步"
+              ></button>
+            </div>
+            <select id="speed" aria-label="播放速度">
+              <option value="1">1×</option>
+              <option value="4" selected>4×</option>
+              <option value="12">12×</option>
+            </select>
+            <label class="track"
+              ><input
+                type="range"
+                aria-label="演化时间"
+                id="time"
+                min="0"
+                max="400"
+                value="80"
+                step="1"
+              /><span class="ends"
+                ><span>0</span><span>25 万年</span><span>50 万年</span><span>75 万年</span
+                ><span>100 万年</span></span
+              ></label
+            >
+          </div>
+          <div class="summary" id="summary"></div>
+        </div>
+      </section>
+    </main>
+    <dialog id="modal">
+      <div class="row">
+        <h2></h2>
+        <div class="spacer"></div>
+        <button data-i="x" class="icon" id="close" aria-label="关闭"></button>
+      </div>
+      <div id="dialogContent"></div>
+    </dialog>
+    <script>
+      /*SCRIPT*/
+    </script>
+    <!--CREDITS-->
+  </body>
+</html>

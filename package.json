@@ -1,0 +1,27 @@
+{
+  "name": "world-engine",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "check": "tsc --noEmit",
+    "verify": "npm run check && npm test && npm run build",
+    "experiment": "node --experimental-strip-types scripts/experiment.ts",
+    "format": "prettier --write src tests scripts"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "delaunator": "5.0.1"
+  },
+  "devDependencies": {
+    "@types/delaunator": "5.0.3",
+    "@types/node": "24.10.1",
+    "esbuild": "0.25.12",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3"
+  }
+}
