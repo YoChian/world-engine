@@ -24,6 +24,9 @@ export const SPINUP = 16
 export const MAX_LOCAL_STEP = 64
 
 export class Patch implements Domain {
+  /** Immutable inputs to the child solve. The parent may later rewind or
+   * advance independently, so keep only coordinates and its original date. */
+  readonly path: readonly (Place & { parentStep: number })[]
   readonly gradedFlats: boolean
   config: WorldConfig
   projection: Projection
@@ -57,6 +60,10 @@ export class Patch implements Domain {
     return this.channelCache
   }
   constructor(parent: Domain, where: Place, n?: number) {
+    this.path = [
+      ...(parent instanceof Patch ? parent.path : []),
+      { lon: where.lon, lat: where.lat, parentStep: parent.state.step },
+    ]
     this.gradedFlats = parent.gradedFlats ?? true
     this.parentChannel = parent.channel
     const win = (this.window = plan(parent, where, parent.projection?.spec.radius ?? EARTH))

@@ -22,7 +22,7 @@ node world-engine.mjs --out output/replay --recipe examples/bank.world.json --fo
 | `--recipe` | 使用保存的世界和各层时间。不能同时指定上两行的初始参数。 |
 | `--at` | 经纬度按东经、北纬为正，第三项是可选的子层步数 0 至 64，默认 16。西经请用 `--at=-24,45`。也可写 peak、river、mouth、bank 定位到求解地形最高节点、干流、出海口或河岸。无目标会报错。可重复以逐层细化，层数共计不超过四层。 |
 | `--width` | 栅格宽度默认为 2048，范围 64 至 4096，须为 4 的倍数。高度按全球 2∶1 或窗口 4∶3 自动确定。 |
-| `--formats` | 默认地表贴图 texture、浮点高程 tiff、河网 rivers 和三维模型 glb，另有 16 位高度图 png16、原始网格 fields。all 保存全部，recipe 只保存配方与清单。见[格式与单位](exports.md)。 |
+| `--formats` | 默认地表贴图 texture、浮点高程 tiff、河网 rivers 和三维模型 glb，另有 16 位高度图 png16、水深 depth、水体分类 mask、原始网格 fields。all 保存全部，recipe 只保存配方与清单。见[格式与单位](exports.md)。 |
 | `--layer`、`--flat-shading` | 选择地表贴图与三维顶点的色彩主题，默认 natural。后者关闭纹理地形阴影。贴图始终不含标注、矢量线和河面覆盖，浏览器另提供叠加整图与视角截图。 |
 | `--density` | 河网提取流量门槛的乘数，可选 0.25、1、4、12，越小保留越多支流。 |
 
@@ -47,6 +47,8 @@ await writeFile('elevation.tif', file.contents, { flag: 'wx' })
 ```
 
 `simulate` 从头计算。做时间控制时，用 `new Atlas()` 保留祖先和检查点，完整遍历 `for (const progress of atlas.select(r)) { ... }` 后再读取 `atlas.model`。配方变换可用 `enter(r, {lon, lat}, step)`、`seek(r, step)` 和 `back(r, level)`。这些函数返回派生配方。模型对象和数组由会话持有，再次计算前应保存需要长期保留的数据。导出时使用对应的配方与模型。地表过程使用 `state.z`，显示及几何导出使用 `model.channel?.bed ?? model.state.z`。水量内部为 m³/年，统计项 qMax 为 m³/s。
+
+用程序打包全部文件时，调用 `await terrainArchive(new Files(p, r, { width: 1024 }))`。结果为 ZIP Blob。第二个可选参数是进度函数 `(index, total) => {}`，从 1 开始。导出期间应保留同一模型和时刻。
 
 ## 跨环境复算
 

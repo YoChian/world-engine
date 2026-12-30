@@ -1,5 +1,6 @@
 import { Grid } from '../cartography/grid.ts'
 import { Texture } from '../cartography/texture.ts'
+import { waterRaster } from '../cartography/water.ts'
 import { type Layer, layers, globalOnly, vertexColors } from '../cartography/colors.ts'
 import { riverCollection } from '../cartography/rivers.ts'
 import { gates } from '../nesting/transfer.ts'
@@ -9,7 +10,7 @@ import { records } from './records.ts'
 import { terrainGLB } from './mesh.ts'
 import { pngHeight, pngTexture, geotiff } from './elevation.ts'
 
-export const assets = ['texture', 'tiff', 'png16', 'glb', 'rivers', 'fields'] as const
+export const assets = ['texture', 'tiff', 'png16', 'depth', 'mask', 'glb', 'rivers', 'fields'] as const
 export type Asset = (typeof assets)[number]
 export type Output = { contents: Uint8Array | string; type: string; suffix: string }
 export interface Options {
@@ -40,7 +41,17 @@ export class Files {
     this.model = model
     this.recipe = decode(recipe)
     if (
-      recipe.windows.length !== model.level ||
+      this.recipe.windows.length !== model.level ||
+      ('path' in model &&
+        (model.path.length !== model.level ||
+          model.path.some((visit, i) => {
+            const ref = this.recipe.windows[i]
+            return (
+              visit.lon !== ref.lon ||
+              visit.lat !== ref.lat ||
+              visit.parentStep !== (i ? this.recipe.windows[i - 1].step : this.recipe.worldStep)
+            )
+          }))) ||
       Object.keys(this.recipe.config).some((key) => {
         const k = key as keyof typeof model.config
         return this.recipe.config[k] !== model.config[k]
@@ -79,6 +90,20 @@ export class Files {
         const map = this.texture.draw(p, layer, relief)
         const data = await pngTexture(map, { layer, relief, projection: p.projection?.spec ?? 'lon-lat' })
         return file(data, 'image/png', '-' + layer + '-texture.png')
+      }
+      case 'depth':
+      case 'mask': {
+        const t = this.texture
+        const values = waterRaster(p, t.grid, t.sample(p), format)
+        const description =
+          format === 'depth'
+            ? 'World Engine water depth in metres, 0 = dry. Add to matching elevation for water surface.'
+            : 'World Engine water classes: 0 dry, 1 sea, 2 lake, 3 resolved river'
+        return file(
+          geotiff({ width, height: t.grid.height, window: p.projection?.spec, values }, description),
+          'image/tiff',
+          '-water-' + format + '.tif',
+        )
       }
       case 'tiff':
       case 'png16': {

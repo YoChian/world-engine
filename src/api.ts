@@ -32,8 +32,11 @@ export { estuaries } from './analysis/estuary.ts'
 export { upstream, drainage, profile } from './analysis/drainage.ts'
 export { riverCollection, rivers, section } from './cartography/rivers.ts'
 export { Grid } from './cartography/grid.ts'
+export { waterTypes, waterRaster } from './cartography/water.ts'
 export { layers, type Layer } from './cartography/colors.ts'
 export { Files, assets, type Asset, type Output, type Options } from './export/files.ts'
+export { terrainArchive, type ArchiveProgress } from './export/archive.ts'
+export { version } from './export/manifest.ts'
 
 /** One-shot replay. Keep an Atlas instead to reuse ancestor states. */
 export function simulate(r: Recipe = recipe(), onProgress?: (p: Progress) => void) {

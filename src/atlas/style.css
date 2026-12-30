@@ -1589,6 +1589,18 @@ input[type='number']:hover {
   display: grid;
   gap: 5px;
 }
+@media (min-width: 810px) {
+  #exporter {
+    width: min(866px, 94vw);
+  }
+  #formats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #formats button {
+    min-height: 67px;
+  }
+}
 #formats button {
   padding: 9px 10px;
   gap: 10px;
@@ -1597,6 +1609,13 @@ input[type='number']:hover {
   border-radius: 9px;
   white-space: normal;
   text-align: left;
+}
+#formats [data-format='archive'] {
+  background: #143832;
+  border-color: #34675e;
+}
+#formats [data-format='archive'] strong {
+  color: var(--mint);
 }
 #formats button:hover {
   background: #203848;

@@ -1,4 +1,5 @@
 import { type Frame } from './frame.ts'
+import { SurfaceWater } from '../cartography/water.ts'
 import {
   type Place,
   type Projection,
@@ -184,14 +185,10 @@ export function buildTile(f: Frame, water: boolean): Tile {
     max = -Infinity
   const width = f.extent.width
   const vertices = new Float32Array(3 * s.z.length)
+  const column = water ? new SurfaceWater(f) : null
   for (let i = 0; i < s.z.length; i++) {
-    const z = !water
-      ? s.z[i]
-      : s.ocean[i]
-        ? 0
-        : s.lake[i] > 0.5 && (s.riverDepth?.[i] ?? 0) <= 0.01
-          ? (s.solverZ ?? s.z)[i] + s.depth[i]
-          : s.z[i] + (s.riverDepth?.[i] ?? 0)
+    column?.sample(i, i, i, 1, 0, 0, s.z[i])
+    const z = s.z[i] + (column?.depth ?? 0)
     min = Math.min(min, z)
     max = Math.max(max, z)
     vertices[3 * i] = uv[2 * i]

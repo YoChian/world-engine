@@ -175,7 +175,7 @@ export function frame(
     },
     fields: {
       z: Float32Array.from(z),
-      solverZ: channel ? Float32Array.from(s.z) : null,
+      solverZ: channel ? epoch.z : null,
       riverDepth: channel ? Float32Array.from(channel.water) : null,
       riverFlow: channel ? Float32Array.from(channel.flux) : null,
       rain: Float32Array.from(s.rainfall),

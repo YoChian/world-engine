@@ -6,6 +6,7 @@ import { Grid } from '../cartography/grid.ts'
 import { Texture } from '../cartography/texture.ts'
 import { layers } from '../cartography/colors.ts'
 import { Files } from '../export/files.ts'
+import { terrainArchive } from '../export/archive.ts'
 
 const sim = new Atlas()
 let cache: Texture | undefined
@@ -42,6 +43,12 @@ async function run(job: Job) {
   const { width, format } = job
   if (![1024, 2048, 3072, 4096].includes(width)) throw Error('导出尺寸无效')
   const files = new Files(p, r, { width, layer, density, relief }, cache)
+  if (format === 'archive') {
+    const file = await terrainArchive(files, (index, total) =>
+      send({ id, kind: 'packing', index, total }),
+    )
+    return send({ id, kind: 'file', file, suffix: '-terrain.zip' })
+  }
   if (format === 'map') {
     const t = files.texture
     return send({

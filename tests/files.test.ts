@@ -8,6 +8,7 @@ import { mkdtempSync, readFileSync, existsSync, readdirSync, unlinkSync, rmdirSy
 import { recipe, enter, filename } from '../src/atlas/recipe.ts'
 import { Files, validateOptions } from '../src/export/files.ts'
 import { Planet } from '../src/planet/world.ts'
+import { Patch } from '../src/nesting/patch.ts'
 import { pngTexture } from '../src/export/elevation.ts'
 import { worldDefaults } from '../src/planet/settings.ts'
 
@@ -52,6 +53,28 @@ test('Atlas and CLI exporters enforce the same layer, scale and size rules', asy
   for (const width of [63, 256.5, 222, 4100]) assert.throws(() => validateOptions({ width }, 0))
   assert.throws(() => validateOptions({ density: 0 }, 3))
   assert.throws(() => validateOptions({ layer: 'plates' }, 1))
+})
+
+test('Nested exports reject a swapped location or parent epoch even if depth and leaf time match', async () => {
+  const root = new Planet(worldDefaults, 2304)
+  const at = { lon: -50, lat: 23 }
+  const region = new Patch(root, at, 1600)
+  region.advance(2)
+  const leaf = new Patch(region, at, 1200)
+  const r = enter(enter(recipe(worldDefaults, 0), at, 2), at, 0)
+  await new Files(leaf, r, { width: 128 }).encode('tiff')
+  for (const depth of [0, 1]) {
+    const bad = structuredClone(r)
+    bad.windows[depth].lon += 0.01
+    assert.throws(() => new Files(leaf, bad), /不匹配/)
+  }
+  assert.throws(() => new Files(leaf, { ...r, worldStep: 1 }), /不匹配/)
+  const earlier = structuredClone(r)
+  earlier.windows[0].step = 1
+  assert.throws(() => new Files(leaf, earlier), /不匹配/)
+  root.advance()
+  region.advance()
+  await new Files(leaf, r, { width: 128 }).encode('tiff')
 })
 
 test('Command line writes only new output directories and accepts repeatable visits', () => {

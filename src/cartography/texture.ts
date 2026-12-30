@@ -5,6 +5,7 @@ import type { Planet } from '../planet/world.ts'
 import { clamp, smooth } from '../planet/geo.ts'
 import { type Layer, palette, fieldFor, paint, tint, riverColor } from './colors.ts'
 import type { Grid } from './grid.ts'
+import { SurfaceWater, waterTypes } from './water.ts'
 
 /** A band-limited pigment variation. Periodic over longitude, fading at the
  * poles. It only modulates the appearance of vegetation and relief, never
@@ -63,7 +64,7 @@ export class Texture {
   draw(p: Domain, layer: Layer, relief = true) {
     const g = this.grid,
       { width: w, height: h, face, u, v, globe } = g
-    const { state: s, flow: f, mesh: m, climate: c } = p
+    const { mesh: m, climate: c } = p
     const level = p.level ?? 0
     const z = this.sample(p),
       legend = palette(p, layer),
@@ -76,8 +77,8 @@ export class Texture {
     if (natural && !this.grain) this.grain = pigment(w, h, p.config.seed, globe)
     const noise = this.grain
     const rgb = new Uint8ClampedArray(w * h * 4)
-    const depth = natural && p.channel?.area ? p.channel.water : null
-    const surface = depth ? new Uint8ClampedArray(w * h * 4) : null
+    const water = new SurfaceWater(p)
+    const surface = natural && p.channel?.area ? new Uint8ClampedArray(w * h * 4) : null
     const t = m.triangles,
       px = m.width / w
     const power = [39, 10, 3.3, 2.4, 2.1][level]
@@ -106,16 +107,11 @@ export class Texture {
           q = v[k],
           o = 1 - r - q
         const elev = z[k]
-        const wet = f.ocean[i] * o + f.ocean[j] * r + f.ocean[l] * q
-        const sea =
-          wet > 0 &&
-          (globe ? elev : s.z[i] * o + s.z[j] * r + s.z[l] * q) <= 0 &&
-          wet * 2 >= (s.z[i] <= 0 ? o : 0) + (s.z[j] <= 0 ? r : 0) + (s.z[l] <= 0 ? q : 0)
-        const waterDepth = depth && !sea ? o * depth[i] + r * depth[j] + q * depth[l] : 0
-        const lake =
-          !sea &&
-          waterDepth <= 0.01 &&
-          f.lakeFraction[i] * o + f.lakeFraction[j] * r + f.lakeFraction[l] * q > 0.5
+        const kind = water.sample(i, j, l, o, r, q, elev)
+        const wet = water.marine
+        const sea = kind === waterTypes.sea
+        const waterDepth = natural && kind === waterTypes.river ? water.depth : 0
+        const lake = kind === waterTypes.lake
         let val
         if (categorical) {
           val = field[nearest ? nearest[k] : o >= r && o >= q ? i : r >= q ? j : l]

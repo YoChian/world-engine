@@ -89,12 +89,15 @@ export function editor(onGenerate: (config: WorldConfig) => void) {
 }
 export type Format = FileFormat | 'recipe' | 'screenshot'
 const formats: Record<Format, [string, string, string]> = {
+  archive: ['archive', '整套地形数据 · ZIP', '配方、贴图、高程、水体、河网、三维模型、原始网格和清单'],
   recipe: ['file', '世界配方 · JSON', '记录参数、路径、演化时间与最后选点，可重新导入'],
   map: ['map', '整幅地图 · PNG', '平面投影，包含所选图层和叠加线，无界面标记'],
   screenshot: ['image', '当前视角 · PNG', '保留相机方向、缩放与背景，隐藏选点框和界面'],
   texture: ['layers', '地表贴图 · PNG', '整幅底图，保留所选地形阴影，不叠加河流线或河道水面'],
   tiff: ['layers', '浮点高程 · GeoTIFF', '32 位，含坐标系和以米计的真实模型高程'],
   png16: ['peak', '灰度高度图 · PNG', '16 位，米制范围写入文件名和描述块'],
+  depth: ['river', '水深 · GeoTIFF', '32 位，干地为零。水域高程加水深得到水面高度'],
+  mask: ['layers', '水体分类 · GeoTIFF', '8 位，0 干地、1 海、2 湖、3 可分辨的河道'],
   rivers: ['river', '河流线网 · GeoJSON', '有向河段、分流量、河序与河宽估值'],
   glb: ['terrain', '三维地形 · GLB', '网格、顶点颜色与法线，保留海底和重建河床，原比例'],
   fields: ['grid', '原始网格与过程场 · JSON', '降水、径流、地壳、全部流向占比等，文件较大'],
@@ -136,6 +139,7 @@ export function exportDialog(save: (format: Format, width: number) => void) {
       .join('')
     widths.value = current
     dialog('exporter').showModal()
+    dialog('exporter').querySelector('.dialog-body')!.scrollTop = 0
   }
 }
 export function modalActions() {

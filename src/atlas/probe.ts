@@ -3,6 +3,7 @@ import type { Camera, Tile } from './camera.ts'
 import { type Place, direction, clamp, dot, cross, vec } from '../planet/geo.ts'
 import { type Blend, dominant, mix } from '../planet/sphere.ts'
 import { globeHeight } from '../planet/interpolation.ts'
+import { SurfaceWater, waterTypes } from '../cartography/water.ts'
 
 /** Locate a point in the actual mesh. Continuous values are interpolated,
  * channel and plate attributes always refer to one named site. */
@@ -77,13 +78,14 @@ export function readSite(f: Frame, c: Camera, site: Place) {
   const z = f.xyz ? globeHeight(w, s.z) : mix(w, s.z)
   const orig = s.solverZ ?? s.z
   const solverZ = s.solverZ ? mix(w, orig) : z
-  const above = (orig[w.i] > 0 ? w.a : 0) + (orig[w.j] > 0 ? w.b : 0) + (orig[w.k] > 0 ? w.c : 0)
-  const marine = solverZ <= 0 && mix(w, s.ocean) > 0 && 2 * mix(w, s.ocean) >= 1 - above
+  const column = new SurfaceWater(f)
+  const kind = column.sample(w.i, w.j, w.k, w.a, w.b, w.c, z)
+  const marine = kind === waterTypes.sea
   const d = s.riverDepth,
     q = s.riverFlow
-  const water = d ? mix(w, d) : 0
-  const river = !marine && water > 0.01
-  const lake = !marine && !river && mix(w, s.lake) > 0.5
+  const water = column.depth
+  const river = kind === waterTypes.river
+  const lake = kind === waterTypes.lake
   const channelQ =
     river && d && q ? (w.a * d[w.i] * q[w.i] + w.b * d[w.j] * q[w.j] + w.c * d[w.k] * q[w.k]) / water : 0
   const land = [w.i, w.j, w.k].find((j) => s.biome[j] > 0 && s.biome[j] < 12)
@@ -104,7 +106,7 @@ export function readSite(f: Frame, c: Camera, site: Place) {
     river,
     solverZ,
     channelQ,
-    depth: marine ? -z : lake ? mix(w, s.depth) + solverZ - z : river ? water : 0,
+    depth: water,
     temperature: mix(w, s.temperature),
     rain: mix(w, s.rain),
     runoff: mix(w, s.runoff),

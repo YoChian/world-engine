@@ -17,7 +17,8 @@ export function join(buffers: Uint8Array[]) {
   }
   return out
 }
-function check({ width, height, values }: Elevation) {
+type Raster = Omit<Elevation, 'values'> & { values: Float32Array | Uint8Array }
+function check({ width, height, values }: Raster) {
   if (
     !Number.isInteger(width) ||
     !Number.isInteger(height) ||
@@ -29,9 +30,9 @@ function check({ width, height, values }: Elevation) {
     throw Error('高程数据无效')
 }
 
-/** Float32, single-band, PixelIsArea, explicit custom spherical datum, meters.
+/** Float32 or categorical byte, single-band, PixelIsArea, explicit spherical datum.
  * The plane is expressed in easting/northing relative to the first tangent point. */
-export function geotiff(input: Elevation, description = 'World Engine elevation in metres') {
+export function geotiff(input: Raster, description = 'World Engine elevation in metres') {
   check(input)
   const { width, height, values, window: p } = input
   const radius = p?.radius ?? EARTH
@@ -86,7 +87,7 @@ export function geotiff(input: Elevation, description = 'World Engine elevation 
   }
   add(256, 4, [width])
   add(257, 4, [height])
-  add(258, 3, [32])
+  add(258, 3, [8 * values.BYTES_PER_ELEMENT])
   add(259, 3, [1])
   add(262, 3, [1])
   add(270, 2, description.replace(/[^\x20-\x7e]/g, ' '))
@@ -96,7 +97,7 @@ export function geotiff(input: Elevation, description = 'World Engine elevation 
   add(279, 4, [values.byteLength])
   add(284, 3, [1])
   add(305, 2, 'World Engine')
-  add(339, 3, [3])
+  add(339, 3, [values instanceof Uint8Array ? 1 : 3])
   add(33550, 12, modelScale)
   add(33922, 12, [0, 0, 0, ...origin, 0])
   add(34735, 3, [1, 1, 0, shorts.length / 4, ...shorts])
@@ -133,15 +134,18 @@ const crcTable = Uint32Array.from({ length: 256 }, (_, n) => {
   for (let i = 0; i < 8; i++) n = n & 1 ? (n >>> 1) ^ 0xedb88320 : n >>> 1
   return n
 })
+export function crc32(data: Uint8Array) {
+  let crc = -1
+  for (let i = 0; i < data.length; i++) crc = crcTable[(crc ^ data[i]) & 255] ^ (crc >>> 8)
+  return ~crc >>> 0
+}
 function chunk(type: string, value: Uint8Array) {
   const data = new Uint8Array(12 + value.length),
     view = new DataView(data.buffer)
   view.setUint32(0, value.length)
   data.set(encoder.encode(type), 4)
   data.set(value, 8)
-  let crc = -1
-  for (let i = 4; i < data.length - 4; i++) crc = crcTable[(crc ^ data[i]) & 255] ^ (crc >>> 8)
-  view.setUint32(data.length - 4, ~crc)
+  view.setUint32(data.length - 4, crc32(data.subarray(4, data.length - 4)))
   return data
 }
 

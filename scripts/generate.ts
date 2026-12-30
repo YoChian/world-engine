@@ -14,16 +14,14 @@ import { SPINUP, MAX_LOCAL_STEP } from '../src/nesting/patch.ts'
 import { MAX_LEVEL, nodePosition, scaleNames } from '../src/nesting/window.ts'
 import { bankSite, riverSite } from '../src/nesting/inspect.ts'
 import { mouth } from '../src/analysis/coast.ts'
-import { gates } from '../src/nesting/transfer.ts'
-import meta from '../package.json' with { type: 'json' }
+import { manifest } from '../src/export/manifest.ts'
 export * from '../src/api.ts'
-export const version = meta.version
 
 const help = `World Engine · 离线批量生成
 node world-engine.mjs --out 目录 [--recipe 文件.world.json] [选项]
   --seed 2026 --quality quick|standard|fine --step 12 --pattern continents|islands|supercontinent
   --at=经度,纬度[,步数] 或 --at peak|river|mouth|bank    可重复，最多进入四层
-  --formats texture,tiff,rivers,glb  可加 png16,fields 或指定 all、recipe
+  --formats texture,tiff,rivers,glb  可加 png16,depth,mask,fields 或指定 all、recipe
   --width 2048  --layer natural  --density 1  --flat-shading
 支持的图层为 ${Object.keys(layers).join(', ')}
 必须提供新的输出目录。默认生成世界配方及文件清单。
@@ -150,20 +148,9 @@ async function generate() {
     const item = await files.encode(f)
     record(item.suffix, item.contents)
   }
-  const manifest = {
-    engine: 'world-engine',
-    version,
-    recipe: r,
-    options,
-    level: p.level,
-    nodes: p.mesh.n,
-    spacing_m: p.spacing,
-    projection: p.projection?.spec ?? 'lon-lat',
-    river_cutoff_m3_s: gates[p.level] * options.density,
-    statistics: statistics(p),
-    files: entries,
-  }
-  writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', { flag: 'wx' })
+  writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest(files, entries), null, 2) + '\n', {
+    flag: 'wx',
+  })
   console.log('生成完毕 ' + out)
 }
 if (

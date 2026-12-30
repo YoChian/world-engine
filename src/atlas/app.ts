@@ -141,7 +141,11 @@ function fail(e: unknown) {
 }
 function progress(m: Result) {
   const el = get('pending').querySelector('span')!
-  if (m.kind === 'progress') {
+  if (m.kind === 'packing') {
+    el.textContent = '打包地形数据 · ' + m.index + ' / ' + m.total
+    label('phase-note', el.textContent)
+    get('fill').style.width = (100 * m.index) / m.total + '%'
+  } else if (m.kind === 'progress') {
     const a = m.progress,
       name = scaleNames[a.level]
     const desc = a.building
@@ -229,6 +233,7 @@ async function receive(msg: Result) {
   try {
     switch (msg.kind) {
       case 'progress':
+      case 'packing':
       case 'drawing':
         return progress(msg)
       case 'error':

@@ -5,7 +5,7 @@ import type { Progress } from './session.ts'
 import type { Trace } from './tracing.ts'
 import type { Asset } from '../export/files.ts'
 
-export type FileFormat = 'map' | Asset
+export type FileFormat = 'map' | 'archive' | Asset
 export type Settings = { recipe: Recipe; layer: Layer; relief: boolean; density: number; gauge?: number }
 export type Job = { id: number } & Settings &
   (
@@ -16,6 +16,7 @@ export type Job = { id: number } & Settings &
 export type Result = { id: number } & (
   | { kind: 'progress'; progress: Progress }
   | { kind: 'drawing' }
+  | { kind: 'packing'; index: number; total: number }
   | { kind: 'ready'; frame: Frame }
   | { kind: 'trace'; trace: Trace }
   | { kind: 'image'; map: MapImage; mask?: Uint8ClampedArray }

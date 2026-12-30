@@ -262,6 +262,8 @@ async function check({ mobile = false, cpu = false } = {}) {
     await save('screenshot', 'planet')
     await save('glb', 'planet')
     await save('tiff', 'planet')
+    await save('depth', 'planet')
+    await save('mask', 'planet')
     await save('rivers', 'planet')
     await save('png16', 'planet')
     await save('map', 'planet')
@@ -346,8 +348,19 @@ async function check({ mobile = false, cpu = false } = {}) {
     await click('#report .dismiss')
     await page.mouse.click(595, 355)
     const focus = await text('#coord')
+    await click('#export')
+    assert.equal(await el('#exporter .dialog-body').evaluate((node) => node.scrollTop), 0)
+    await visual('export')
+    await click('#exporter .dismiss')
+    const archive = await save('archive', 'tile')
+    const zip = await readFile(archive)
+    assert.equal(zip.readUInt32LE(0), 0x04034b50)
+    assert.equal(zip.readUInt32LE(zip.length - 22), 0x06054b50)
+    assert.equal(zip.readUInt16LE(zip.length - 12), 10)
     const recipe = await save('recipe', 'tile')
     const raster = await save('tiff', 'tile')
+    await save('depth', 'tile')
+    await save('mask', 'tile')
     await save('png16', 'tile')
     await save('texture', 'tile')
     await save('map', 'tile', '2048')
@@ -449,7 +462,7 @@ async function compareCLI() {
   assert.equal(manifest.version, version)
   assert.equal('tile-' + filename(decode(manifest.recipe)) + '.world.json', file)
   assert.deepEqual(manifest.recipe, await read(join(output, file)))
-  assert.equal(manifest.files.length, 7)
+  assert.equal(manifest.files.length, 9)
   for (const item of manifest.files) {
     const [a, b] = await Promise.all([
       readFile(join(dest, item.name)),
@@ -460,7 +473,7 @@ async function compareCLI() {
     const matches = item.name.endsWith('.png') ? pngBytes(a).equals(pngBytes(b)) : a.equals(b)
     assert.ok(matches, 'Node and browser differ for ' + item.name)
   }
-  console.log('The CLI reproduced all seven browser exports')
+  console.log('The CLI reproduced all nine browser exports')
 }
 await check()
 await check({ mobile: true, cpu: true })
