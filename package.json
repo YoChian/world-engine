@@ -16,6 +16,7 @@
     "large-rivers": "node --experimental-strip-types scripts/large-rivers.ts",
     "planet": "node --experimental-strip-types scripts/planet.ts",
     "nesting": "node --experimental-strip-types scripts/nesting.ts",
+    "coast": "node --experimental-strip-types scripts/coast.ts",
     "compare": "node --experimental-strip-types scripts/compare.ts",
     "stability": "node --experimental-strip-types scripts/stability.ts",
     "validate:alsea": "node --experimental-strip-types scripts/validate.ts && npm run build:alsea",
