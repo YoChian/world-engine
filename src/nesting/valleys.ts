@@ -13,6 +13,7 @@ function pathfinder(
   reserved: Uint8Array,
   spacing: number,
   constrained: boolean,
+  inlets?: Uint8Array,
 ) {
   const { n, xy, neighbors, offsets, lengths } = m
   const queue = new Frontier(n),
@@ -53,7 +54,7 @@ function pathfinder(
       }
       for (let e = offsets[i]; e < offsets[i + 1]; e++) {
         const j = neighbors[e]
-        if (j !== goal && (rim[j] || reserved[j]) && !joins?.has(j)) continue
+        if (j !== goal && (rim[j] || reserved[j] || inlets?.[j]) && !joins?.has(j)) continue
         const x = xy[2 * j],
           y = xy[2 * j + 1]
         const t = clamp(((x - a.x) * dx + (y - a.y) * dy) / (len * len))
@@ -163,6 +164,7 @@ export function valleys(
   rim: Uint8Array,
   spacing: number,
   constrained = false,
+  inlets?: Uint8Array,
 ) {
   const { n } = m
   const inflow = new Float64Array(n),
@@ -216,7 +218,7 @@ export function valleys(
     }
     order.push(...stack.reverse())
   }
-  const route = pathfinder(m, s, rim, reserved, spacing, constrained)
+  const route = pathfinder(m, s, rim, reserved, spacing, constrained, inlets)
   const incoming = new Map<number, number[]>()
   for (const r of order) {
     const { a, b } = r

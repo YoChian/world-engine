@@ -1,5 +1,6 @@
 import { type View } from './view.ts'
 import { type Frame } from './frame.ts'
+import { accent } from './difference.ts'
 import { type Sample } from './probe.ts'
 import { type Place } from '../planet/geo.ts'
 import { biomes } from '../planet/climate.ts'
@@ -239,6 +240,14 @@ export function legend(view: View) {
   if (f.trace) {
     box.innerHTML =
       key('汇入比例 · 越亮越高', '#f7b347') + key('上游主支', '#fff4b8') + key('下游主支', '#63fcff')
+    return
+  }
+  if (view.difference) {
+    box.innerHTML =
+      (view.overlays.rivers ? key('未变', accent.same) : '') +
+      key('原有', accent.before) +
+      key('新增', accent.after) +
+      key('换向点', accent.turn)
     return
   }
   if (view.overlays.borders && !f.level) {

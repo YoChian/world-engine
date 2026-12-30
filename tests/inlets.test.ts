@@ -45,6 +45,36 @@ test('A shoreline sill receives water without flooding an inland lagoon with sea
   assert.deepEqual([...f.ocean], [0, 0, 0, 1])
   assert.equal(f.lakeDepth[1], 1.01)
 })
+test('A bend from another river cannot occupy the last submerged lane of a long-lived coastal window', () => {
+  const globe = new Planet({
+    ...worldDefaults,
+    seed: 960184092,
+    quality: 'quick',
+    pattern: 'supercontinent',
+    sea: -572,
+    plates: 23,
+    crust: 63,
+    warmth: 24,
+    motion: 64,
+    humidity: 69,
+    incision: 25,
+  })
+  globe.advance(9)
+  const province = new Patch(globe, mouth(globe)!)
+  province.advance(64)
+  const p = new Patch(province, mouth(province)!)
+  assert.ok(p.preparation.sea.resampled > 0)
+  for (const t of [0, 16, 64]) {
+    if (t) p.advance(t - p.state.step)
+    const a = p.audit()
+    assert.equal(a.inlets.linked, a.inlets.outlets)
+    assert.equal(a.estuaries.isolated, 0)
+    assert.equal(a.routed, a.trunks)
+    assert.equal(transit(p).connected, a.trunks)
+    assert.ok(a.margin < 1e-7)
+    checkBalance(statistics(p))
+  }
+})
 
 test('A thin parent inlet keeps its submerged outlet after resampling and erosion', () => {
   const root = new Planet({

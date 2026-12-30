@@ -82,9 +82,41 @@ async function check({ mobile = false, cpu = false } = {}) {
       await act('#previous-map')
       assert.match(await text('#seed'), /2026/)
       assert.equal(await el('body').getAttribute('data-mode'), 'globe')
+      await click('#compare')
+      for (const [width, height] of [
+        [320, 580],
+        [360, 770],
+        [510, 340],
+        [844, 390],
+        [390, 844],
+      ]) {
+        await page.setViewportSize({ width, height })
+        const obstructed = await page.evaluate(() => {
+          const items = document.querySelectorAll(
+            '#navigation button, #mobile-bar button, #timeline, footer button, header button',
+          )
+          return [...items]
+            .filter((b) => {
+              if (!b.offsetWidth) return false
+              const { left, right, top, bottom } = b.getBoundingClientRect()
+              const hit = document.elementFromPoint((left + right) / 2, (top + bottom) / 2)
+              return left < 0 || right > innerWidth || bottom > innerHeight || !b.contains(hit)
+            })
+            .map((b) => b.id || b.dataset.mode)
+        })
+        assert.deepEqual(obstructed, [], 'Obstructed control at ' + width + '×' + height)
+      }
+      await act('#next')
+      await click('#change-bar')
+      await visual('changes')
+      await click('#changes .dismiss')
+      await act('#previous')
+      assert.ok(await el('#change-bar').isDisabled())
       await click('#toggle-tools')
       await act('[data-layer=rain]')
       await act('#mobile-enter')
+      assert.equal(await el('#compare').getAttribute('aria-pressed'), 'false')
+      assert.equal(await el('#change-bar').isVisible(), false)
       await click('[data-mode=terrain]')
       await visual('terrain')
       await click('#summary')
@@ -157,8 +189,56 @@ async function check({ mobile = false, cpu = false } = {}) {
     await act('[data-layer=natural]')
     await click('[data-site=peak]')
     assert.equal(await text('#metrics'), old)
+    await click('#compare')
+    assert.ok(await el('#change-bar').isDisabled())
     await act('#next')
+    await visual('comparison')
+    await click('#change-bar')
+    await visual('changes')
+    const comparisonDownload = page.waitForEvent('download')
+    await click('#save-changes')
+    const comparison = await comparisonDownload
+    const destination = join(output, comparison.suggestedFilename())
+    await comparison.saveAs(destination)
+    const delta = JSON.parse(await readFile(destination, 'utf8'))
+    assert.equal(delta.format, 'world-engine-river-comparison')
+    assert.equal(delta.reference.worldStep, 12)
+    assert.equal(delta.current.worldStep, 13)
+    const shown = (await el('#comparison-counts strong').allTextContents()).map((s) =>
+      Number(s.replaceAll(',', '')),
+    )
+    assert.deepEqual(
+      shown,
+      ['turned', 'moved', 'appeared', 'disappeared'].map((k) => delta.counts[k]),
+    )
+    assert.ok(shown.every((x) => x > 0))
+    assert.equal(shown[0], delta.changes.filter((x) => x.state === 'turn').length)
+    assert.equal(
+      shown[1],
+      delta.changes.filter(
+        (x) =>
+          x.outlet_distance_m > delta.outlet_shift_over_m &&
+          x.before.primary_m3_s >= delta.primary_gate_m3_s &&
+          x.after.primary_m3_s >= delta.primary_gate_m3_s &&
+          !x.before.lake_over_half &&
+          !x.after.lake_over_half,
+      ).length,
+    )
+    await el('#event-type').selectOption('8')
+    const threshold = delta.changes.find((x) => x.threshold_only)
+    assert.equal(
+      await el('#event-list button:first-child').getAttribute('data-event'),
+      String(threshold.node),
+    )
+    await el('#event-type').selectOption('4')
+    const nextSite = await text('#event-list button:first-child span')
+    await click('#event-list button:first-child')
+    assert.equal(await text('#coord'), nextSite)
+    await click('#change-bar')
+    await click('#unpin')
+    assert.equal(await el('#change-bar').isVisible(), false)
     await act('#previous')
+    await click('[data-site=peak]')
     assert.equal(await text('#metrics'), old)
     const clock = await text('#time')
     await click('#play')

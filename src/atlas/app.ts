@@ -1,5 +1,6 @@
 import { type Result, type Job, type Settings } from './protocol.ts'
 import { gallery, type Sample } from './gallery.ts'
+import { compareReport, compareState } from './comparison.ts'
 import {
   type Recipe,
   recipe,
@@ -75,6 +76,7 @@ function refresh() {
     'mobile-enter',
     'examples',
     'guide-examples',
+    'compare',
   ])
     button(id).disabled = locked
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-layer],#trail button'))
@@ -83,6 +85,7 @@ function refresh() {
   if (ready && !busy && !tracing && view.probe?.marine) button('trace').disabled = true
   button('previous').disabled = locked || !current()
   button('next').disabled = locked || current() === mode()
+  button('change-bar').disabled = locked || !view.difference
   slider.disabled = !ready || (!!busy && (busy.kind !== 'render' || reset))
   select('density').disabled = locked
   input('o-relief').disabled = locked
@@ -194,6 +197,7 @@ function ready(f: Frame, job: Job) {
   syncOptions(view)
   names(f)
   if (!scrubbing && pendingStep === undefined) timeScale(f)
+  compareState(view)
   legend(view)
   modes(view)
   hover(view)
@@ -248,7 +252,7 @@ async function receive(msg: Result) {
         return
       case 'image': {
         const id = busy.id,
-          blob = await canvasFile(compose(frame(), view.overlays, msg.map, msg.mask))
+          blob = await canvasFile(compose(frame(), view.overlays, msg.map, msg.mask, view.difference))
         if (busy?.id !== id) return
         download(blob, filename() + '-' + frame().layer + '.png')
         complete()
@@ -454,6 +458,22 @@ button('help').onclick = () => {
 button('summary').onclick = () => {
   halt()
   summaryReport(view)
+}
+button('compare').onclick = () => {
+  if (busy || playing || !view.frame) return
+  fold()
+  if (!view.reference && tracing) {
+    tracing = false
+    frame().trace = null
+    inspector(view)
+  }
+  view.toggleComparison()
+  compareState(view)
+  legend(view)
+  refresh()
+}
+button('change-bar').onclick = () => {
+  if (!busy && !playing && view.difference) compareReport(view, filename())
 }
 button('more').onclick = () => {
   halt()

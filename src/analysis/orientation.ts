@@ -99,7 +99,14 @@ function interior(m: Mesh, i: number, buffer: number) {
  * Returns one tangent per resolved crest neighbourhood, not skeleton pixels.
  * Negative transverse curvature, weak along-axis curvature and a nearby
  * transverse maximum are all required. The test is rotation invariant. */
-export function crestAngles(m: Mesh, z: ArrayLike<number>, land: Uint8Array, spacing: number) {
+export type AxisVisitor = (i: number, angle: number, weight: number) => void
+export function crestAngles(
+  m: Mesh,
+  z: ArrayLike<number>,
+  land: Uint8Array,
+  spacing: number,
+  visit?: AxisVisitor,
+) {
   const bearings = new Bearings()
   const seen = new Uint32Array(m.n),
     queue = new Uint32Array(m.n)
@@ -163,6 +170,7 @@ export function crestAngles(m: Mesh, z: ArrayLike<number>, land: Uint8Array, spa
     const slope = -Math.sin(a) * normal[5] + Math.cos(a) * normal[11]
     if (Math.abs(slope) > -0.5 * transverse) continue
     bearings.add(a, m.area[i])
+    visit?.(i, a, m.area[i])
   }
   return bearings
 }
@@ -171,10 +179,10 @@ function bearing(m: Mesh, i: number, e: number) {
   const j = m.neighbors[e]
   return Math.atan2(m.xy[j * 2 + 1] - m.xy[i * 2 + 1], m.xy[j * 2] - m.xy[i * 2])
 }
-export function orientation(p: Domain) {
+export function orientation(p: Domain, collect?: { ridge: AxisVisitor; river: AxisVisitor }) {
   const { mesh: m, flow: f, state: s, spacing } = p
   const land = Uint8Array.from(f.ocean, (v, i) => (v === 0 && f.lakeFraction[i] < 0.5 ? 1 : 0))
-  const ridges = crestAngles(m, s.z, land, spacing)
+  const ridges = crestAngles(m, s.z, land, spacing, collect?.ridge)
   const channels = new Bearings(),
     snapped = new Bearings()
   const out = new Int32Array(m.n).fill(-1)
@@ -183,6 +191,7 @@ export function orientation(p: Domain) {
       continue
     const a = bearing(m, i, edge)
     channels.add(a, m.lengths[edge])
+    collect?.river(i, a, m.lengths[edge])
     snapped.add(snap8(a), m.lengths[edge])
     out[i] = edge
   }

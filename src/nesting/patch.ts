@@ -70,7 +70,7 @@ export class Patch implements Domain {
       Math.imul(0x7fc541, Math.round(win.center.lat * 10000))
     const build = (reinforce: Reach[], sea: InletSample[] = []) => {
       const reaches = crossings(parent, win)
-      const { m, spacing, rim, inserted } = patchMesh(
+      const { m, spacing, rim, inserted, inlets } = patchMesh(
         win,
         seed,
         n ?? levels[this.config.quality].patch,
@@ -81,7 +81,7 @@ export class Patch implements Domain {
       const state = initialState(m.n),
         climate = climateState(m.n)
       const inherited = inherit(parent, win, m, state, climate, spacing)
-      const boundary = valleys(m, state, inherited, reaches, rim, spacing, reinforce.length > 0)
+      const boundary = valleys(m, state, inherited, reaches, rim, spacing, reinforce.length > 0, inlets)
       const flow = flowState(m.n, m.neighbors.length)
       const preparation = condition(m, state, flow, inherited, boundary, spacing, rim, reaches)
       preparation.sea.resampled = inserted
@@ -103,6 +103,22 @@ export class Patch implements Domain {
     if (result.boundary.missed.length) {
       const refined = build(result.boundary.missed)
       if (refined.boundary.missed.length < result.boundary.missed.length) result = refined
+    }
+    // At a crowded confluence the successful adjacent branch can occupy
+    // the last approach to a junction. Give both branches alternative edges.
+    if (result.boundary.missed.length) {
+      const { missed } = result.boundary
+      const near = (a: Reach['a'], b: Reach['a']) =>
+        (a.x - b.x) ** 2 + (a.y - b.y) ** 2 <= (3 * result.spacing) ** 2
+      const group = result.reaches.filter(
+        (r) =>
+          r.trunk &&
+          missed.some((t) => near(t.a, r.a) || near(t.a, r.b) || near(t.b, r.a) || near(t.b, r.b)),
+      )
+      if (group.length > missed.length) {
+        const refined = build(group)
+        if (refined.boundary.missed.length < missed.length) result = refined
+      }
     }
     const outlets = result.preparation.sea
     if (outlets.linked < outlets.outlets) {

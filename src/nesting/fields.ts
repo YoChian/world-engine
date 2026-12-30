@@ -92,7 +92,17 @@ export function basinFloor(m: Mesh, height: Float64Array, freedom: Float64Array)
   }
   return out
 }
-export function inherit(parent: Domain, win: WindowPlan, m: Mesh, s: State, w: Climate, spacing: number) {
+/** The untapered option is used only to measure boundary effects on the
+ * initial relief. A live patch always matches the parent at its perimeter. */
+export function inherit(
+  parent: Domain,
+  win: WindowPlan,
+  m: Mesh,
+  s: State,
+  w: Climate,
+  spacing: number,
+  taper = true,
+) {
   const sample = sampler(parent, win)
   const field = spectrum(parent.config.seed, win.spec.radius, parent.spacing, spacing)
   const rough = roughness(parent)
@@ -117,7 +127,7 @@ export function inherit(parent: Domain, win: WindowPlan, m: Mesh, s: State, w: C
       p = win.projection.fromXY(x, y)
     const loc = sample(x, y)
     const z = (height[i] = parent.projection ? mix(loc, base.z) : globeHeight(loc, base.z))
-    fade[i] = smooth(0, 3.6 * spacing, Math.min(x, width - x, y, h - y))
+    fade[i] = taper ? smooth(0, 3.6 * spacing, Math.min(x, width - x, y, h - y)) : 1
     rain[i] = mix(loc, base.rainfall)
     temp[i] = mix(loc, air.temp)
     parentLake[i] = mix(loc, parent.flow.lakeDepth)

@@ -78,6 +78,11 @@ export function patchMesh(
   const preSea = xy.length
   for (const p of sea) if (!p.rim) mark(p.x, p.y, 0.08)
   const inserted = (xy.length - preSea + addedRim) / 2
+  // On retry only, preserve a continuous lane of sea soundings through
+  // the A* valley solve. Pinning coordinates alone still lets a bend
+  // of another river occupy and raise every vertex across the inlet.
+  const inletBegin = preSea / 2,
+    inletEnd = xy.length / 2
   // Give consecutive branches distinct approaches at a crowded junction or inlet.
   for (const r of reaches)
     if (r.trunk) {
@@ -120,5 +125,6 @@ export function patchMesh(
   const rim = new Uint8Array(m.n)
   rim.fill(1, 0, perimeter)
   m.boundary.set(rim)
-  return { m, rim, spacing, perimeter, inserted }
+  const inlets = sea.length ? new Uint8Array(m.n).fill(1, inletBegin, inletEnd) : undefined
+  return { m, rim, spacing, perimeter, inserted, inlets }
 }

@@ -957,6 +957,215 @@ footer {
   border-top: 1px solid #263a47;
   gap: 26px;
 }
+.reports {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex: none;
+}
+#compare {
+  height: 40px;
+  gap: 6px;
+  padding: 0 12px;
+}
+#compare[aria-pressed='true'] {
+  background: #432e1f;
+  color: #ffd4a7;
+  border-color: #ad8055;
+}
+#reference-mark {
+  position: absolute;
+  top: 4px;
+  pointer-events: none;
+  width: 3px;
+  border-radius: 2px;
+  height: 18px;
+  transform: translateX(-50%);
+  background: #ffb572;
+  box-shadow: 0 0 0 1px #573721;
+}
+#change-bar {
+  position: absolute;
+  top: 47px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0b202ffa;
+  color: #f3f6fa;
+  border: 1px solid #608393;
+  border-radius: 18px;
+  padding: 6px 12px;
+  font-size: 12px;
+  gap: 6px;
+  white-space: nowrap;
+  box-shadow: 0 3px 13px #0004;
+}
+#change-bar:before {
+  content: '';
+  display: inline-block;
+  background: #ffb572;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+#change-bar:disabled {
+  opacity: 1;
+  cursor: default;
+}
+#change-bar.pinned .ico {
+  display: none;
+}
+#change-bar .ico {
+  width: 13px;
+  height: 13px;
+}
+#change-bar:hover:not(:disabled) {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+#changes {
+  width: min(545px, 94vw);
+}
+#comparison-times,
+.change-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+#comparison-times {
+  color: #a3b8c7;
+}
+#comparison-times b {
+  font-size: 15px;
+  display: block;
+  color: #f7c797;
+}
+#comparison-times span:last-child {
+  text-align: right;
+}
+#comparison-times span:last-child b {
+  color: var(--mint);
+}
+#comparison-counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0 0 19px;
+}
+#comparison-counts div {
+  padding: 10px 8px;
+  background: #1a3040;
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#comparison-counts small {
+  font-size: 12px;
+  color: #c9dce7;
+}
+#comparison-counts strong {
+  font-size: 23px;
+}
+#comparison-counts span {
+  font-size: 10px;
+  color: #9fb7c6;
+}
+#comparison-counts div:first-child strong {
+  color: #ff9ebb;
+}
+.change-filter {
+  margin: 0 0 7px;
+  white-space: nowrap;
+}
+.change-filter select {
+  min-width: 0;
+  font-size: 12px;
+}
+#event-list button {
+  display: grid;
+  grid-template-columns: 1fr 78px minmax(116px, auto) 15px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  gap: 8px;
+  padding: 10px 5px;
+  border-top: 1px solid #263d4d;
+  border-radius: 0;
+  font-size: 12px;
+}
+#event-list button:hover {
+  background: #1a3141;
+}
+#event-list b {
+  text-align: right;
+  font-weight: 500;
+  color: #bde6ed;
+}
+#event-list small {
+  font-size: 11px;
+  color: var(--mint);
+}
+#event-list .ico {
+  width: 14px;
+  height: 14px;
+}
+#change-notes {
+  margin: 13px 0 0;
+}
+@media (max-width: 1040px) {
+  #compare span {
+    display: none;
+  }
+  #compare {
+    width: 36px;
+    padding: 0;
+  }
+  .reports {
+    gap: 6px;
+  }
+}
+@media (max-width: 570px) {
+  #change-bar {
+    top: 42px;
+    font-size: 11px;
+  }
+  #compare {
+    width: 34px;
+    height: 33px;
+  }
+  #comparison-counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #comparison-counts div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  #comparison-counts strong {
+    grid-row: 1/3;
+    grid-column: 2;
+    font-size: 19px;
+  }
+  #event-list button {
+    grid-template-columns: 1fr auto 15px;
+    gap: 2px 5px;
+    padding: 6px 3px;
+  }
+  #event-list b {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  #event-list small {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #event-list .ico {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+}
 #clock {
   display: flex;
   align-items: center;
@@ -995,6 +1204,7 @@ footer {
   letter-spacing: -0.25px;
 }
 .ruler {
+  position: relative;
   flex: auto;
   display: grid;
   gap: 3px;
@@ -1993,12 +2203,31 @@ input[type='number']:hover {
     font-size: 10px;
   }
 }
+@media (max-width: 375px) {
+  .time-display small {
+    display: none;
+  }
+  #clock {
+    gap: 6px;
+  }
+  footer {
+    column-gap: 6px;
+  }
+  #toggle-info {
+    min-width: 0;
+  }
+  #toggle-info span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
 @media (max-width: 359px) {
   #examples {
     display: none;
   }
 }
-@media (max-height: 600px) and (max-width: 880px) {
+@media (max-height: 600px) and (min-width: 510px) and (max-width: 880px) {
   :root {
     --head: 46px;
     --foot: 54px;

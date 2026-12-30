@@ -19,7 +19,10 @@ import { prng } from '../src/engine/mesh.ts'
 
 /** Independent of the fixed regression seeds. Include arbitrary coastlines,
  * edge-clamped projections, extreme settings, and ages other than 24 Myr. */
-const random = prng(918359142)
+// Keep the first cases as regressions. A separate deterministic draw can be
+// run without changing either the scenario mix or the acceptance criteria.
+const holdout = process.argv.includes('--holdout')
+const random = prng(holdout ? 156595303 : 918359142)
 function draw(name: keyof typeof LIMITS) {
   const [a, b] = LIMITS[name]
   return a + Math.floor(random() * (b - a + 1))
@@ -181,7 +184,10 @@ function run(c: Case) {
   return { globe, windows }
 }
 function batch() {
-  const ids = process.argv.slice(2).map(Number)
+  const ids = process.argv
+    .slice(2)
+    .filter((a) => a !== '--holdout')
+    .map(Number)
   const selected = ids.length ? cases.filter((c) => ids.includes(c.id)) : cases
   if (!selected.length || (ids.length && selected.length !== ids.length))
     throw Error('请输入不同的案例编号 1–54')
@@ -220,7 +226,10 @@ function batch() {
   }
   console.log(summary)
   if (!ids.length)
-    writeFileSync('validation/sweep.json', JSON.stringify({ summary, failed, good }, null, 2) + '\n')
+    writeFileSync(
+      holdout ? 'validation/sweep-holdout.json' : 'validation/sweep.json',
+      JSON.stringify({ summary, failed, good }, null, 2) + '\n',
+    )
   if (failed.length || summary.flagged) process.exitCode = 1
 }
 batch()

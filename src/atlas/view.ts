@@ -6,6 +6,7 @@ import { Software } from './software.ts'
 import { space } from './background.ts'
 import { marker } from './marker.ts'
 import { compose, initialOverlays } from './overlays.ts'
+import { changes, type Difference, type Reference } from './difference.ts'
 import { readSite, type Sample, tileElevation } from './probe.ts'
 import {
   Camera,
@@ -22,6 +23,8 @@ import {
 export class View {
   camera = new Camera()
   frame?: Frame
+  reference?: Reference
+  difference?: Difference
   tile?: Tile
   selected?: Place
   probe?: Sample
@@ -205,6 +208,13 @@ export class View {
   }
   show(frame: Frame, reset: boolean, selection?: Place) {
     const c = this.camera
+    // The mesh is fixed along the local timeline. A different window,
+    // parent time or recipe gets new site identities on successful entry.
+    if (reset) this.reference = undefined
+    this.difference =
+      this.reference && this.reference.epoch.step !== frame.epoch.step
+        ? changes(frame, this.reference)
+        : undefined
     this.frame = frame
     c.configure(frame, reset)
     this.prepareTile(reset)
@@ -229,7 +239,19 @@ export class View {
   private recompose() {
     const exposed = this.camera.mode === 'terrain' && !this.water
     if (this.frame)
-      this.surface = compose(this.frame, exposed ? { ...this.overlays, surface: false } : this.overlays)
+      this.surface = compose(
+        this.frame,
+        exposed ? { ...this.overlays, surface: false } : this.overlays,
+        undefined,
+        undefined,
+        this.difference,
+      )
+  }
+  toggleComparison() {
+    const f = this.frame!
+    this.reference = this.reference ? undefined : { recipe: f.recipe, epoch: f.epoch }
+    this.difference = undefined
+    this.redraw()
   }
   redraw() {
     if (!this.frame) return

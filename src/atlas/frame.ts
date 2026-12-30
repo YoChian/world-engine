@@ -6,6 +6,7 @@ import { rivers, segmentEnds } from '../cartography/rivers.ts'
 import { gates } from '../nesting/transfer.ts'
 import { transit, riverSite, bankSite } from '../nesting/inspect.ts'
 import { mouth } from '../analysis/coast.ts'
+import { riverEpoch } from '../analysis/difference.ts'
 import { nodePosition } from '../nesting/window.ts'
 import { type MarginType } from '../planet/margins.ts'
 import { type Vec, basis, cross, dot, minus, place, unit, vec } from '../planet/geo.ts'
@@ -60,12 +61,14 @@ function borders(p: Planet) {
 function channels(p: Model, gate: number) {
   const list = rivers(p, gate)
   const points = new Float32Array(4 * list.length),
+    source = new Int32Array(list.length),
     q = new Float32Array(list.length),
     flags = new Uint8Array(list.length)
   const { width, height, xy } = p.mesh
   for (let a = 0; a < list.length; a++) {
     const item = list[a],
       { i, j, t, primary } = item
+    source[a] = i
     q[a] = item.q
     flags[a] =
       (primary ? 1 : 0) |
@@ -85,7 +88,7 @@ function channels(p: Model, gate: number) {
       points[4 * a + 3] = (y + (xy[2 * j + 1] - y) * t) / height
     }
   }
-  return { points, q, flags, gate }
+  return { points, q, flags, gate, source }
 }
 export function frame(
   model: Model,
@@ -98,6 +101,7 @@ export function frame(
 ) {
   const { mesh: m, flow: f, state: s, climate: c, level } = model
   const summary = statistics(model)
+  const epoch = riverEpoch(model)
   const channel = 'channel' in model ? model.channel : null
   const z = channel?.bed ?? s.z
   let peak = 0,
@@ -161,6 +165,7 @@ export function frame(
     wind,
     tectonics: 'tectonics' in model ? borders(model) : null,
     rivers: channels(model, gates[level] * density),
+    epoch,
     sites: {
       peak: site(peak),
       river,
@@ -182,10 +187,10 @@ export function frame(
       eroded: Float32Array.from(s.eroded),
       rock: Float32Array.from(s.lithology),
       uplift: Float32Array.from(s.forcing),
-      ocean: f.ocean.slice(),
+      ocean: epoch.ocean,
       lake: Float32Array.from(f.lakeFraction),
       depth: Float32Array.from(f.lakeDepth),
-      receiver: f.receiver.slice(),
+      receiver: epoch.receiver,
       share: Float32Array.from(f.primaryEdge, (e) => (e < 0 ? 0 : f.weights[e])),
       inherited: f.guided.slice(),
       evap: Float32Array.from(c.evap),

@@ -39,6 +39,8 @@ const icons: Record<string, string> = {
   erosion: 'M2 6h6l4 7 4-7h6M2 12h5l5 8 5-8h5',
   sediment: 'm2 7 5-1 9 2 6-2M2 12l5-1 9 2 6-2M2 17l5-1 9 2 6-2',
   age: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2',
+  compare:
+    'M12 2v20M9 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5m6 0h5a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-5M6 10l2 2-2 2m12-4-2 2 2 2',
   uplift: 'M3 18h18M3 13l5-1 4-4 4 4 5 1M12 8V2m-4 3 4-3 4 3',
   image: 'M3 4h18v16H3ZM3 18l6-6 4 4 3-3 5 4M17 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
   file: 'M5 2h9l5 5v15H5Zm9 0v6h5M9 13h6m-6 4h6',

@@ -2,6 +2,7 @@ import { margins } from '../cartography/colors.ts'
 import { section } from '../cartography/rivers.ts'
 import { clamp, smooth } from '../planet/geo.ts'
 import type { Frame, MapImage } from './frame.ts'
+import { accent, type Difference } from './difference.ts'
 export type Overlays = {
   rivers: boolean
   borders: boolean
@@ -225,11 +226,46 @@ function watershed(ctx: Ctx, f: Frame, w: number, h: number, mask: Uint8ClampedA
   ctx.stroke()
   ctx.restore()
 }
+function comparison(ctx: Ctx, d: Difference, w: number, h: number, wrap: boolean, background: boolean) {
+  const k = w / (wrap ? 2048 : 1536)
+  ctx.save()
+  ctx.lineCap = 'round'
+  ctx.lineJoin = 'round'
+  ctx.fillStyle = 'rgba(5,16,29,.34)'
+  ctx.fillRect(0, 0, w, h)
+  const draw = (array: Float32Array, color: string, width: number, opacity: number) => {
+    ctx.beginPath()
+    for (let i = 0; i < array.length; i += 4) strokeUV(ctx, array, i, w, h, wrap)
+    ctx.strokeStyle = color
+    ctx.globalAlpha = opacity
+    ctx.lineWidth = width * k
+    ctx.stroke()
+  }
+  if (background) draw(d.same, accent.same, wrap ? 1.9 : 1.35, 0.7)
+  for (const paths of [d.beforeLine, d.afterLine]) draw(paths, '#09243b', wrap ? 6.4 : 4.8, 0.72)
+  draw(d.beforeLine, accent.before, wrap ? 4 : 2.9, 1)
+  draw(d.afterLine, accent.after, wrap ? 4 : 2.9, 1)
+  ctx.beginPath()
+  const radius = (wrap ? 5.2 : 3.6) * k
+  for (let i = 0; i < d.turns.length; i += 2) {
+    const x = d.turns[i] * w,
+      y = d.turns[i + 1] * h
+    ctx.moveTo(x + radius, y)
+    ctx.arc(x, y, radius, 0, Math.PI * 2)
+  }
+  ctx.lineWidth = 1.9 * k
+  ctx.strokeStyle = '#371629'
+  ctx.stroke()
+  ctx.fillStyle = accent.turn
+  ctx.fill()
+  ctx.restore()
+}
 export function compose(
   f: Frame,
   overlays: Overlays,
   map: MapImage = f.map,
   mask: Uint8ClampedArray | undefined = f.trace?.mask,
+  difference?: Difference,
 ) {
   const canvas = document.createElement('canvas')
   const { width: w, height: h, rgb } = map
@@ -237,7 +273,8 @@ export function compose(
   canvas.height = h
   const ctx = canvas.getContext('2d')!
   ctx.putImageData(new ImageData(rgb, w, h), 0, 0)
-  if (overlays.rivers) streams(ctx, f, w, h)
+  const diff = mask ? undefined : difference
+  if (overlays.rivers && !diff) streams(ctx, f, w, h)
   if (overlays.surface && map.surface) {
     const water = document.createElement('canvas')
     water.width = w
@@ -249,6 +286,7 @@ export function compose(
   if (overlays.borders) plates(ctx, f, w, h)
   if (overlays.velocity) vectors(ctx, f, w, h, true)
   if (overlays.wind) vectors(ctx, f, w, h, false)
+  if (diff) comparison(ctx, diff, w, h, !f.level, overlays.rivers)
   if (mask) watershed(ctx, f, w, h, mask)
   return canvas
 }

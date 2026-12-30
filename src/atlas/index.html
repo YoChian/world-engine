@@ -95,6 +95,7 @@
       </div>
       <div id="scrim" hidden></div>
       <div id="trail" aria-label="地图层级"></div>
+      <button id="change-bar" data-end="right" hidden><span></span></button>
       <aside id="tools" class="panel" aria-label="地图设置">
         <div class="handle"></div>
         <div class="seedline">
@@ -234,12 +235,52 @@
       </div>
       <div class="ruler">
         <input id="timeline" type="range" min="0" max="30" value="12" aria-label="演化时间" disabled />
+        <i id="reference-mark" aria-hidden="true" hidden></i>
         <div id="ticks" aria-hidden="true"></div>
       </div>
-      <button id="summary" class="summary-btn" data-icon="chart" data-end="right" disabled>
-        <span>世界概览</span>
-      </button>
+      <div class="reports">
+        <button
+          id="compare"
+          class="outlined"
+          data-icon="compare"
+          aria-label="固定时间对比河网"
+          aria-pressed="false"
+          title="固定时间对比河网"
+          disabled
+        >
+          <span>对比</span>
+        </button>
+        <button id="summary" class="summary-btn" data-icon="chart" data-end="right" disabled>
+          <span>世界概览</span>
+        </button>
+      </div>
     </footer>
+    <dialog id="changes" aria-labelledby="changes-title">
+      <div class="dialog-head">
+        <h2 id="changes-title">河网变化</h2>
+        <button class="icon-btn dismiss" data-icon="close" aria-label="关闭"></button>
+      </div>
+      <div class="dialog-body">
+        <div id="comparison-times"></div>
+        <div id="comparison-counts"></div>
+        <div class="change-filter">
+          <strong>定位河段</strong>
+          <select id="event-type" aria-label="筛选河网变化">
+            <option value="4">主流向改变</option>
+            <option value="16">入海终点偏移</option>
+            <option value="8">只越过流量门槛</option>
+            <option value="1">进入显示范围</option>
+            <option value="2">退出显示范围</option>
+          </select>
+        </div>
+        <div id="event-list"></div>
+        <p class="note" id="change-notes"></p>
+      </div>
+      <div class="dialog-foot">
+        <button id="unpin" class="bare">结束对比</button>
+        <button id="save-changes" class="primary" data-icon="download">导出变化 JSON</button>
+      </div>
+    </dialog>
     <dialog id="config">
       <form id="editor">
         <div class="dialog-head">
@@ -381,6 +422,9 @@
       </div>
       <div class="dialog-body prose">
         <button id="guide-examples" class="outlined" data-icon="gallery" disabled>打开地貌示例</button>
+        <p>
+          点击时间轴旁的「对比」固定参照，拖动时间轴或播放。点地图上方的变化数字，可定位主流向改变、流量跨过门槛或入海终点偏移的河段。换层后自动结束对比。
+        </p>
         <h3>从星球到一片山谷</h3>
         <p>
           拖动星球，滚轮或双指缩放。点一处地表，虚线框标出下一层范围。点击「进入大区」开始细化，再依次进入区域、局部和地块。顶部路径可以返回任意上层。想看水系，可以在每一层用「干流」找到一条大河。
